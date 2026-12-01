@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { stills, stillSrc, timecode } from '../content/media'
+import { stills, stillSrc, timecode, video as media } from '../content/media'
 import { gsap, ScrollTrigger, ease } from '../lib/gsap'
 import { isCompactViewport, useReducedMotion } from '../lib/motion'
 import { useSmoothScroll } from '../lib/smooth-scroll'
@@ -25,6 +25,7 @@ export function Hero({ videoUrl, started }: Props) {
   const reduced = useReducedMotion()
   const scroll = useSmoothScroll()
   const [ended, setEnded] = useState(false)
+  const [blobFailed, setBlobFailed] = useState(false)
   const compact = isCompactViewport()
 
   // Intro choreography — runs once the loader has lifted
@@ -69,7 +70,7 @@ export function Hero({ videoUrl, started }: Props) {
       cancelAnimationFrame(raf)
       v.removeEventListener('play', onPlay)
     }
-  }, [started, videoUrl, reduced])
+  }, [started, videoUrl, reduced, blobFailed])
 
   // Exit parallax: copy rises faster than the image
   useLayoutEffect(() => {
@@ -95,13 +96,14 @@ export function Hero({ videoUrl, started }: Props) {
           <video
             ref={vid}
             className={s.media}
-            src={videoUrl}
+            src={blobFailed ? (compact ? media.hero.src.compact : media.hero.src.desktop) : videoUrl}
             poster={poster}
             muted
             playsInline
             preload="auto"
             disablePictureInPicture
             onEnded={() => setEnded(true)}
+            onError={() => videoUrl?.startsWith('blob:') && !blobFailed && setBlobFailed(true)}
             aria-hidden="true"
           />
         ) : (

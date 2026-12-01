@@ -1,10 +1,11 @@
 import type { AnchorHTMLAttributes, MouseEvent } from 'react'
 import { useGo } from '../../lib/transition'
+import { toHref } from '../../lib/href'
 
 /** Internal link that runs the site transition. Still a real <a href> (works with new-tab / no-JS semantics). */
 export function Link({ to, onClick, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   const go = useGo()
-  const href = to.startsWith('#') ? `/${to}` : to
+  const href = toHref(to)
   return (
     <a
       href={href}

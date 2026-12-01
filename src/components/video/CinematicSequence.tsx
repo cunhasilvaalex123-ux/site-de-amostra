@@ -9,6 +9,34 @@ import { Overlay } from './Overlays'
 import { Picture } from '../ui/Picture'
 import s from './CinematicSequence.module.css'
 
+/**
+ * Downloads a scrub film into memory once it is needed. Seeking inside a blob
+ * never depends on the host supporting HTTP Range requests. Falls back to the
+ * plain URL if the download or blob playback is not allowed.
+ */
+function useBlobSource(url: string, enabled: boolean) {
+  const [src, setSrc] = useState<string | undefined>(undefined)
+  useEffect(() => {
+    if (!enabled) return
+    const ctrl = new AbortController()
+    let objectUrl: string | null = null
+    fetch(url, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => {
+        objectUrl = URL.createObjectURL(b.type.startsWith('video') ? b : new Blob([b], { type: 'video/mp4' }))
+        setSrc(objectUrl)
+      })
+      .catch((e) => {
+        if ((e as Error).name !== 'AbortError') setSrc(url)
+      })
+    return () => {
+      ctrl.abort()
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
+  }, [url, enabled])
+  return { src, fallback: () => setSrc(url) }
+}
+
 const total = chapters.reduce((a, c) => a + c.length, 0)
 const starts = chapters.map((_, i) => chapters.slice(0, i).reduce((a, c) => a + c.length, 0) / total)
 const ends = chapters.map((c, i) => starts[i] + c.length / total)
@@ -36,6 +64,9 @@ export function CinematicSequence() {
   const [failed, setFailed] = useState(false)
   const compact = isCompactViewport()
   const useVideo = !reduced && !failed
+  const pick = (k: 'seqMain' | 'seqFinale') => (compact ? media[k].src.compact : media[k].src.desktop)
+  const mainSrc = useBlobSource(pick('seqMain'), useVideo && load.main)
+  const finSrc = useBlobSource(pick('seqFinale'), useVideo && load.finale)
 
   // Lazy-load: main film when the track approaches, finale when the story gets close to it.
   useEffect(() => {
@@ -89,7 +120,7 @@ export function CinematicSequence() {
       sMain?.dispose()
       sFin?.dispose()
     }
-  }, [useVideo, load.main, load.finale])
+  }, [useVideo, mainSrc.src, finSrc.src])
 
   // Chapter text choreography
   useLayoutEffect(() => {
@@ -115,7 +146,6 @@ export function CinematicSequence() {
     setReady((r) => ({ ...r, finale: true }))
     if (vFin.current) primeVideo(vFin.current)
   }
-  const src = (k: 'seqMain' | 'seqFinale') => (compact ? media[k].src.compact : media[k].src.desktop)
   const jump = (i: number) => scroll.scrollTo(`#${chapters[i].id}`, { offset: 2 })
 
   return (
@@ -150,26 +180,30 @@ export function CinematicSequence() {
                   ref={vMain}
                   className={s.video}
                   style={{ opacity: ready.main ? 1 : 0 }}
-                  src={load.main ? src('seqMain') : undefined}
-                  preload={load.main ? 'auto' : 'none'}
+                  src={mainSrc.src}
+                  preload={mainSrc.src ? 'auto' : 'none'}
                   muted
                   playsInline
                   disablePictureInPicture
                   aria-hidden="true"
                   onLoadedData={onMainData}
-                  onError={() => load.main && setFailed(true)}
+                  onError={() => {
+                    if (mainSrc.src?.startsWith('blob:')) mainSrc.fallback()
+                    else if (mainSrc.src) setFailed(true)
+                  }}
                 />
                 <video
                   ref={vFin}
                   className={s.video}
                   style={{ opacity: 0 }}
-                  src={load.finale ? src('seqFinale') : undefined}
-                  preload={load.finale ? 'auto' : 'none'}
+                  src={finSrc.src}
+                  preload={finSrc.src ? 'auto' : 'none'}
                   muted
                   playsInline
                   disablePictureInPicture
                   aria-hidden="true"
                   onLoadedData={onFinData}
+                  onError={() => finSrc.src?.startsWith('blob:') && finSrc.fallback()}
                 />
               </>
             )}

@@ -3,6 +3,9 @@
  * media-source/video (see MEDIA-MANIFEST.md). Byte sizes are used by the loader
  * to report REAL download progress.
  */
+/** Public-folder prefix: '/' normally, './' in the static (relative) build. */
+export const BASE = import.meta.env.BASE_URL
+
 export type FilmId = 'f694' | '3a94' | '1f31'
 
 export const films: Record<FilmId, { file: string; title: string; duration: number }> = {
@@ -23,17 +26,17 @@ export interface VideoDerivative {
 export const video = {
   hero: {
     film: 'f694', in: 0, out: 2.125,
-    src: { desktop: '/media/video/hero-f694-1280.mp4', compact: '/media/video/hero-f694-960.mp4' },
+    src: { desktop: `${BASE}media/video/hero-f694-1280.mp4`, compact: `${BASE}media/video/hero-f694-960.mp4` },
     bytes: { desktop: 1643154, compact: 655589 },
   },
   seqMain: {
     film: 'f694', in: 2.125, out: 10.0,
-    src: { desktop: '/media/video/seq-f694-1280.mp4', compact: '/media/video/seq-f694-960.mp4' },
+    src: { desktop: `${BASE}media/video/seq-f694-1280.mp4`, compact: `${BASE}media/video/seq-f694-960.mp4` },
     bytes: { desktop: 6039147, compact: 4583215 },
   },
   seqFinale: {
     film: '3a94', in: 6.75, out: 10.0,
-    src: { desktop: '/media/video/seq-3a94-1280.mp4', compact: '/media/video/seq-3a94-960.mp4' },
+    src: { desktop: `${BASE}media/video/seq-3a94-1280.mp4`, compact: `${BASE}media/video/seq-3a94-960.mp4` },
     bytes: { desktop: 2168088, compact: 1761631 },
   },
 } satisfies Record<string, VideoDerivative>
@@ -66,7 +69,7 @@ export const stills = {
   architectureDesert: S('architecture-desert', '1f31', 7.8, 'Edifício térreo contemporâneo com caminho de acesso em paisagem árida'),
 } satisfies Record<string, Still>
 
-export const stillSrc = (s: Still, w: 640 | 1280 = 1280, ext: 'webp' | 'jpg' = 'webp') => `/media/stills/${s.id}-${w}.${ext}`
+export const stillSrc = (s: Still, w: 640 | 1280 = 1280, ext: 'webp' | 'jpg' = 'webp') => `${BASE}media/stills/${s.id}-${w}.${ext}`
 export const timecode = (t: number) => {
   const sec = Math.floor(t)
   const fr = Math.round((t - sec) * 24)

@@ -6,6 +6,7 @@ import { prefersReducedMotion } from '../../lib/motion'
 import { useSmoothScroll } from '../../lib/smooth-scroll'
 import { useGo } from '../../lib/transition'
 import { company } from '../../config/company'
+import { toHref } from '../../lib/href'
 import s from './MapMenu.module.css'
 
 interface Props {
@@ -143,7 +144,7 @@ export function MapMenu({ open, active, onClose }: Props) {
           {destinations.map((d) => (
             <li key={d.id}>
               <a
-                href={d.to.startsWith('#') ? `/${d.to}` : d.to}
+                href={toHref(d.to)}
                 aria-current={active === d.id ? 'location' : undefined}
                 onClick={(e) => {
                   e.preventDefault()

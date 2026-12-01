@@ -20,6 +20,7 @@ export function QuotationWizard({ service }: { service: ServiceDef }) {
   const { answers, step, reached, set, toggle, goto, reset } = useQuoteState(service.id)
   const [showErrors, setShowErrors] = useState(false)
   const [confirmed, setConfirmed] = useState(false)
+  const [armReset, setArmReset] = useState(false)
   const root = useRef<HTMLElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -75,18 +76,30 @@ export function QuotationWizard({ service }: { service: ServiceDef }) {
             Configurador · <em>{service.name}</em>
           </h2>
         </div>
-        <button
-          type="button"
-          className={`mono ${s.reset}`}
-          onClick={() => {
-            if (window.confirm('Apagar todas as respostas deste serviço e recomeçar?')) {
-              reset()
-              setShowErrors(false)
-            }
-          }}
-        >
-          Recomeçar
-        </button>
+        {/* Two-step confirmation built into the page (no window.confirm) */}
+        {armReset ? (
+          <div className={s.resetAsk} role="group" aria-label="Confirmar recomeço">
+            <span className="mono">Apagar as respostas deste serviço?</span>
+            <button
+              type="button"
+              className={`mono ${s.reset} ${s.resetYes}`}
+              onClick={() => {
+                reset()
+                setShowErrors(false)
+                setArmReset(false)
+              }}
+            >
+              Apagar
+            </button>
+            <button type="button" className={`mono ${s.reset}`} onClick={() => setArmReset(false)} autoFocus>
+              Cancelar
+            </button>
+          </div>
+        ) : (
+          <button type="button" className={`mono ${s.reset}`} onClick={() => setArmReset(true)}>
+            Recomeçar
+          </button>
+        )}
       </div>
 
       <WizardProgress labels={labels} current={step} reached={reached} onGo={goto} />

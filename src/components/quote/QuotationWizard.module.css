@@ -6,6 +6,9 @@
 .name em { color: var(--ember-deep); }
 .reset { padding: 10px 12px; border: 1px solid var(--line-strong); color: var(--muted); background: var(--paper); }
 .reset:hover { color: var(--ink); border-color: var(--ink); }
+.resetAsk { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.resetAsk > span { color: var(--ink); }
+.resetYes { background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important; }
 .grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: start; }
 .form { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 32px; background: var(--paper); padding: clamp(20px, 3vw, 40px); border: 1px solid var(--line-strong); }
 .panel { display: flex; flex-direction: column; gap: 22px; }
