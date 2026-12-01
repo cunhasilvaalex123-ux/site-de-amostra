@@ -35,6 +35,7 @@ export function Hero({ videoUrl, started }: Props) {
   const [paused, setPaused] = useState(false)
   const [blocked, setBlocked] = useState(false)
   const [scene, setScene] = useState(0)
+  const [stalled, setStalled] = useState(false)
   const userPaused = useRef(false)
 
   const src = blobFailed || !videoUrl ? (compact ? media.hero.src.compact : media.hero.src.desktop) : videoUrl
@@ -73,8 +74,10 @@ export function Hero({ videoUrl, started }: Props) {
       if (tc.current) tc.current.textContent = timecode(t)
       if (bar.current) bar.current.style.setProperty('--p', String(t / FILM))
       const d = Math.min(t, FILM - t)
-      if (dip.current) dip.current.style.opacity = String(d < DIP ? (1 - d / DIP) * 0.92 : 0)
-      if (reticle.current) reticle.current.style.opacity = t < 1.9 ? '1' : '0'
+      // dip only while the film is genuinely running (never darken a stalled or paused frame)
+      const running = !v.paused && v.readyState >= 3 && t > 0
+      if (dip.current) dip.current.style.opacity = String(running && d < DIP ? (1 - d / DIP) * 0.92 : 0)
+      if (reticle.current) reticle.current.style.opacity = running && t < 1.9 ? '1' : '0'
       let i = 0
       for (let k = 0; k < heroScenes.length; k++) if (t >= heroScenes[k].at) i = k
       if (i !== last) {
@@ -97,6 +100,32 @@ export function Hero({ videoUrl, started }: Props) {
     }
   }, [started, src, reduced])
 
+  // Watchdog: if the film is not actually advancing, first retry from the direct URL,
+  // then fall back to a moving still sequence so the opening is never frozen.
+  useEffect(() => {
+    const v = vid.current
+    if (!v || !started || reduced || stalled) return
+    let lastT = -1
+    let still = 0
+    const id = window.setInterval(() => {
+      if (userPaused.current || document.hidden) return
+      const r = root.current?.getBoundingClientRect()
+      if (r && (r.bottom < 0 || r.top > innerHeight)) return // off-screen: paused on purpose
+      if (v.currentTime !== lastT) {
+        lastT = v.currentTime
+        still = 0
+        return
+      }
+      still += 1
+      if (still === 3) {
+        if (src.startsWith('blob:')) setBlobFailed(true)
+        else v.play().catch(() => undefined)
+      }
+      if (still >= 6) setStalled(true)
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [started, reduced, src, stalled])
+
   // Exit parallax: copy rises faster than the image
   useLayoutEffect(() => {
     const el = root.current
@@ -115,8 +144,9 @@ export function Hero({ videoUrl, started }: Props) {
   const toggle = () => {
     const v = vid.current
     if (!v) return
-    if (v.paused) {
+    if (v.paused || stalled) {
       userPaused.current = false
+      setStalled(false)
       v.play().then(() => setBlocked(false)).catch(() => setBlocked(true))
     } else {
       userPaused.current = true
@@ -131,10 +161,19 @@ export function Hero({ videoUrl, started }: Props) {
     <section ref={root} id="abertura" data-dest="abertura" className={s.hero} aria-labelledby="hero-title">
       <div className={s.mediaWrap} data-media>
         <div className={s.frame} data-frame>
+          {/* Moving-still fallback: always underneath, animated only if the film cannot play */}
+          {!reduced && (
+            <div className={`${s.slides} ${stalled ? s.slidesOn : ''}`} aria-hidden="true">
+              {[stills.heroHold, stills.contourModel, stills.architectureHills].map((st) => (
+                <img key={st.id} src={stillSrc(st, compact ? 640 : 1280, 'webp')} alt="" />
+              ))}
+            </div>
+          )}
           {!reduced ? (
             <video
               ref={vid}
               className={s.media}
+              style={{ opacity: stalled ? 0 : 1 }}
               src={src}
               poster={poster}
               muted
@@ -144,6 +183,7 @@ export function Hero({ videoUrl, started }: Props) {
               preload="auto"
               disablePictureInPicture
               onPlay={() => setPaused(false)}
+              onPlaying={() => setStalled(false)}
               onPause={() => setPaused(true)}
               onError={() => videoUrl?.startsWith('blob:') && !blobFailed && setBlobFailed(true)}
               aria-label="Filme de abertura: drone, equipe de campo, instrumento, modelo digital e arquitetura"
@@ -160,7 +200,7 @@ export function Hero({ videoUrl, started }: Props) {
           </div>
         </div>
       </div>
-      <div ref={dip} className={s.dip} aria-hidden="true" />
+      <div ref={dip} className={s.dip} style={stalled ? { display: 'none' } : undefined} aria-hidden="true" />
       <div className={s.grain} aria-hidden="true" />
       <div className={s.shade} aria-hidden="true" />
 
@@ -204,8 +244,8 @@ export function Hero({ videoUrl, started }: Props) {
                   <b key={sc.label}>{sc.label}</b>
                   <small key={sc.sub} className="mono">{sc.sub}</small>
                 </p>
-                <button className={s.play} onClick={toggle} aria-label={paused ? 'Reproduzir filme de abertura' : 'Pausar filme de abertura'} data-cursor={paused ? 'Play' : 'Pausar'}>
-                  {paused ? (
+                <button className={s.play} onClick={toggle} aria-label={paused || stalled ? 'Reproduzir filme de abertura' : 'Pausar filme de abertura'} data-cursor={paused || stalled ? 'Play' : 'Pausar'}>
+                  {paused || stalled ? (
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>
                   ) : (
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" /></svg>
@@ -218,7 +258,7 @@ export function Hero({ videoUrl, started }: Props) {
                   return <i key={h.label} style={{ flexGrow: end - h.at, ['--a' as string]: h.at / FILM, ['--b' as string]: end / FILM }} className={i === scene ? s.segOn : undefined} />
                 })}
               </div>
-              {blocked && <p className="mono muted">Toque em ▶ para iniciar o filme.</p>}
+              {(blocked || stalled) && <p className="mono muted">Toque em ▶ para iniciar o filme.</p>}
             </div>
           )}
         </div>

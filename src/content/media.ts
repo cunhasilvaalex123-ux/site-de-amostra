@@ -6,6 +6,15 @@
 /** Public-folder prefix: '/' normally, './' in the static (relative) build. */
 export const BASE: string = import.meta.env?.BASE_URL ?? '/'
 
+/**
+ * Optional host overrides for media URLs, keyed by public path (e.g. "media/video/clips/dtm.mp4").
+ * A host that serves video from a dedicated store (such as an artifact asset store) sets
+ * window.__MEDIA_URLS__ in an inline script before the app loads. Without it, files are
+ * served from the site's own public folder.
+ */
+const overrides: Record<string, string> = (typeof window !== 'undefined' && (window as unknown as { __MEDIA_URLS__?: Record<string, string> }).__MEDIA_URLS__) || {}
+export const mediaUrl = (path: string) => overrides[path] ?? `${BASE}${path}`
+
 export type FilmId = 'f694' | '3a94' | '1f31'
 
 export const films: Record<FilmId, { file: string; title: string; duration: number }> = {
@@ -27,17 +36,17 @@ export const video = {
   /** Continuous hero loop: the complete f694 film (drone → field → instrument → model → architecture). */
   hero: {
     film: 'f694', in: 0, out: 10.0,
-    src: { desktop: `${BASE}media/video/hero-loop-f694-1280.mp4`, compact: `${BASE}media/video/hero-loop-f694-960.mp4` },
+    src: { desktop: mediaUrl('media/video/hero-loop-f694-1280.mp4'), compact: mediaUrl('media/video/hero-loop-f694-960.mp4') },
     bytes: { desktop: 4883080, compact: 2219470 },
   },
   seqMain: {
     film: 'f694', in: 2.125, out: 10.0,
-    src: { desktop: `${BASE}media/video/seq-f694-1280.mp4`, compact: `${BASE}media/video/seq-f694-960.mp4` },
+    src: { desktop: mediaUrl('media/video/seq-f694-1280.mp4'), compact: mediaUrl('media/video/seq-f694-960.mp4') },
     bytes: { desktop: 6039147, compact: 4583215 },
   },
   seqFinale: {
     film: '3a94', in: 6.75, out: 10.0,
-    src: { desktop: `${BASE}media/video/seq-3a94-1280.mp4`, compact: `${BASE}media/video/seq-3a94-960.mp4` },
+    src: { desktop: mediaUrl('media/video/seq-3a94-1280.mp4'), compact: mediaUrl('media/video/seq-3a94-960.mp4') },
     bytes: { desktop: 2168088, compact: 1761631 },
   },
 } satisfies Record<string, VideoDerivative>
@@ -77,7 +86,7 @@ export interface Clip {
   in: number
   out: number
 }
-const C = (name: string, film: FilmId, a: number, b: number): Clip => ({ src: `${BASE}media/video/clips/${name}.mp4`, film, in: a, out: b })
+const C = (name: string, film: FilmId, a: number, b: number): Clip => ({ src: mediaUrl(`media/video/clips/${name}.mp4`), film, in: a, out: b })
 export const clips = {
   valley: C('valley', '3a94', 0, 2.0),
   surveyor: C('surveyor', '3a94', 2.05, 4.25),

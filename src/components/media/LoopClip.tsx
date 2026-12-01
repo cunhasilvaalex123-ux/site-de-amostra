@@ -47,7 +47,8 @@ export function LoopClip({ still, clip, sizes = '100vw', priority, className = '
     let raf = 0
     const tick = () => {
       const d = Number.isFinite(v.duration) ? Math.min(v.currentTime, v.duration - v.currentTime) : 1
-      if (dip.current) dip.current.style.opacity = String(d < DIP ? (1 - d / DIP) * 0.9 : 0)
+      const running = !v.paused && v.readyState >= 3 && v.currentTime > 0
+      if (dip.current) dip.current.style.opacity = String(running && d < DIP ? (1 - d / DIP) * 0.9 : 0)
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
