@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import type { Still } from '../../content/media'
 import { Picture } from '../ui/Picture'
+import { Reveal } from '../ui/Reveal'
 import s from './Hotspots.module.css'
 
 export interface Hotspot {
@@ -25,7 +26,9 @@ export function Hotspots({ still, points, caption }: { still: Still; points: Hot
   return (
     <figure className={s.wrap}>
       <div className={s.image}>
-        <Picture still={still} sizes="(max-width: 900px) 100vw, 64vw" />
+        <Reveal className={s.reveal}>
+          <Picture still={still} sizes="(max-width: 900px) 100vw, 64vw" />
+        </Reveal>
         <svg className={s.leader} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <line x1={shown.x} y1={shown.y} x2={shown.x < 50 ? shown.x + 8 : shown.x - 8} y2={shown.y < 50 ? shown.y + 10 : shown.y - 10} />
         </svg>

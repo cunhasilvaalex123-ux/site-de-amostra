@@ -1,4 +1,4 @@
-import { stills } from '../media'
+import { clips, stills } from '../media'
 import { areaField, contactStep, UF } from './common'
 import type { ServiceDef } from './types'
 
@@ -13,6 +13,7 @@ export const naoSei: ServiceDef = {
     { label: 'Dica', text: 'Fotos e a localização exata ajudam muito na primeira análise.' },
   ],
   media: stills.surveyorRidge,
+  clip: clips.surveyor,
   preview: 'brief',
   steps: [
     {

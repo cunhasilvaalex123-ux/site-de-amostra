@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Loader } from './components/Loader'
 import { Header } from './components/nav/Header'
@@ -22,8 +22,13 @@ export default function App() {
   const scroll = useSmoothScroll()
   const { pathname } = useLocation()
 
-  const onReady = useCallback((r: PreloadResult) => setHero(r.heroVideoUrl), [])
+  const entered = useRef(false)
+  // If the visitor skipped the loader, the hero is already streaming — don't swap its source mid-play.
+  const onReady = useCallback((r: PreloadResult) => {
+    if (!entered.current) setHero(r.heroVideoUrl)
+  }, [])
   const onDone = useCallback(() => {
+    entered.current = true
     setReady(true)
     scroll.start()
   }, [scroll])

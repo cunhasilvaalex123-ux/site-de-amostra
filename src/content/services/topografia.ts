@@ -1,4 +1,4 @@
-import { stills } from '../media'
+import { clips, stills } from '../media'
 import { areaField, contactStep, deadline, locationFields, yesNoUnknown } from './common'
 import { has, type ServiceDef } from './types'
 
@@ -13,6 +13,7 @@ export const topografia: ServiceDef = {
     { label: 'O que ajuda na conversa', text: 'Localização exata, área aproximada, documentos do imóvel e a finalidade do levantamento.' },
   ],
   media: stills.valleyContours,
+  clip: clips.valley,
   preview: 'terrain',
   steps: [
     {

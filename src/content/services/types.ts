@@ -1,4 +1,4 @@
-import type { Still } from '../media'
+import type { Clip, Still } from '../media'
 
 export type Value = string | string[] | undefined
 export type Answers = Record<string, Value>
@@ -55,6 +55,8 @@ export interface ServiceDef {
   intro: string
   facts: { label: string; text: string }[]
   media: Still
+  /** Optional looping clip shown over the still. */
+  clip?: Clip
   preview: PreviewKind
   steps: Step[]
   /** Disclaimer shown on the service page. */

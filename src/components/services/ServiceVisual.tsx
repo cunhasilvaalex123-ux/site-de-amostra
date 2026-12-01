@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { ServiceDef } from '../../content/services/types'
 import { Picture } from '../ui/Picture'
+import { LoopClip } from '../media/LoopClip'
 import { ContourField } from '../topo/ContourField'
 import { gsap, ease } from '../../lib/gsap'
 import { prefersReducedMotion } from '../../lib/motion'
@@ -23,7 +24,11 @@ export function ServiceVisual({ service, priority }: { service: ServiceDef; prio
   return (
     <div ref={root} className={s.vis}>
       <div data-img className={s.img}>
-        <Picture still={service.media} sizes="(max-width: 900px) 100vw, 55vw" priority={priority} />
+        {service.clip ? (
+          <LoopClip still={service.media} clip={service.clip} sizes="(max-width: 900px) 100vw, 55vw" priority={priority} />
+        ) : (
+          <Picture still={service.media} sizes="(max-width: 900px) 100vw, 55vw" priority={priority} />
+        )}
       </div>
       <svg data-ov className={s.ov} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         {service.preview === 'boundary' && (

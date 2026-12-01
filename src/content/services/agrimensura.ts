@@ -1,4 +1,4 @@
-import { stills } from '../media'
+import { clips, stills } from '../media'
 import { areaField, contactStep, deadline, locationFields } from './common'
 import { has, type ServiceDef } from './types'
 
@@ -14,6 +14,7 @@ export const agrimensura: ServiceDef = {
   ],
   scopeNote: 'Procedimentos de registro, cartório ou certificação dependem de análise de cada caso e não são confirmados por este formulário.',
   media: stills.dtmDesert,
+  clip: clips.dtm,
   preview: 'boundary',
   steps: [
     {

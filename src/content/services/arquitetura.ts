@@ -1,4 +1,4 @@
-import { stills } from '../media'
+import { clips, stills } from '../media'
 import { contactStep, deadline, yesNoUnknown } from './common'
 import type { ServiceDef } from './types'
 
@@ -15,6 +15,7 @@ export const arquitetura: ServiceDef = {
     { label: 'O que ajuda na conversa', text: 'Área aproximada, programa de necessidades, referências de estilo e documentos do imóvel.' },
   ],
   media: stills.houseContours,
+  clip: clips.house,
   preview: 'architecture',
   steps: [
     {

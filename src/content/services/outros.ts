@@ -1,4 +1,4 @@
-import { stills } from '../media'
+import { clips, stills } from '../media'
 import { areaField, contactStep, deadline, locationFields, yesNoUnknown } from './common'
 import { type ServiceDef } from './types'
 
@@ -16,6 +16,7 @@ export const outros: ServiceDef = {
   ],
   scopeNote: 'Serviços listados a partir das áreas de atuação informadas. A disponibilidade de cada um é confirmada pela equipe no retorno.',
   media: stills.droneDesert,
+  clip: clips.drone,
   preview: 'geo',
   steps: [
     {

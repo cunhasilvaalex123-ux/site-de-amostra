@@ -18,9 +18,7 @@ enc() { # in start end out width gop crf
     -c:v libx264 -preset slow -crf "$7" -g "$6" -keyint_min "$6" -sc_threshold 0 \
     -pix_fmt yuv420p -movflags +faststart "$OUT/video/$4"
 }
-# Hero: plays through once (normal GOP is fine)
-enc "$A" 0 2.125 hero-f694-1280.mp4 1280 48 20
-enc "$A" 0 2.125 hero-f694-960.mp4 960 48 23
+# (hero is the continuous loop below)
 # Scroll-scrubbed sequences
 enc "$A" 2.125 10.03 seq-f694-1280.mp4 1280 4 21
 enc "$A" 2.125 10.03 seq-f694-960.mp4 960 2 24
@@ -52,3 +50,21 @@ still "$C" 4.6   dtm-desert
 still "$C" 7.8   architecture-desert
 rm -f /tmp/_still.png
 ls -la $OUT/video $OUT/stills | head -60
+
+# ---- v2: continuous hero loop + "living image" clips (all separate derivatives) ----
+loopenc() { # in start end out width crf
+  ffmpeg -v error -y -ss "$2" -to "$3" -i "$1" -an -vf "scale=$4:-2:flags=lanczos" \
+    -c:v libx264 -preset slow -crf "$5" -g 24 -pix_fmt yuv420p -movflags +faststart "$OUT/video/$6"
+}
+loopenc "$A" 0 10.0 1280 22 hero-loop-f694-1280.mp4
+loopenc "$A" 0 10.0 960 25 hero-loop-f694-960.mp4
+mkdir -p "$OUT/video/clips"
+loopenc "$B" 0 2.0 960 24 clips/valley.mp4
+loopenc "$B" 2.05 4.25 960 24 clips/surveyor.mp4
+loopenc "$B" 4.35 6.7 960 24 clips/lens.mp4
+loopenc "$B" 6.8 10.0 960 24 clips/house.mp4
+loopenc "$C" 3.35 5.6 960 24 clips/dtm.mp4
+loopenc "$C" 6.4 7.9 960 24 clips/arch-desert.mp4
+loopenc "$A" 7.0 8.3 960 24 clips/model.mp4
+loopenc "$A" 0 2.1 960 24 clips/drone.mp4
+ls -la $OUT/video $OUT/video/clips

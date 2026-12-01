@@ -14,6 +14,9 @@ const ok = (cond: boolean, msg: string) => {
   if (!cond) fail++
 }
 
+const configured = company.whatsapp
+ok(configured === '' || /^\d{10,15}$/.test(configured), `configured number is digits-only with country code (${configured || 'none'})`)
+company.whatsapp = ''
 ok(whatsappUrl('x') === null, 'no WhatsApp URL while number is not configured')
 company.whatsapp = '5500000000000' // test value only (in memory)
 

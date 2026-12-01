@@ -4,7 +4,7 @@
  * to report REAL download progress.
  */
 /** Public-folder prefix: '/' normally, './' in the static (relative) build. */
-export const BASE = import.meta.env.BASE_URL
+export const BASE: string = import.meta.env?.BASE_URL ?? '/'
 
 export type FilmId = 'f694' | '3a94' | '1f31'
 
@@ -24,10 +24,11 @@ export interface VideoDerivative {
 }
 
 export const video = {
+  /** Continuous hero loop: the complete f694 film (drone → field → instrument → model → architecture). */
   hero: {
-    film: 'f694', in: 0, out: 2.125,
-    src: { desktop: `${BASE}media/video/hero-f694-1280.mp4`, compact: `${BASE}media/video/hero-f694-960.mp4` },
-    bytes: { desktop: 1643154, compact: 655589 },
+    film: 'f694', in: 0, out: 10.0,
+    src: { desktop: `${BASE}media/video/hero-loop-f694-1280.mp4`, compact: `${BASE}media/video/hero-loop-f694-960.mp4` },
+    bytes: { desktop: 4883080, compact: 2219470 },
   },
   seqMain: {
     film: 'f694', in: 2.125, out: 10.0,
@@ -68,6 +69,35 @@ export const stills = {
   dtmDesert: S('dtm-desert', '1f31', 4.6, 'Relevo árido com modelo digital de terreno ilustrado: curvas e marcadores de pontos'),
   architectureDesert: S('architecture-desert', '1f31', 7.8, 'Edifício térreo contemporâneo com caminho de acesso em paisagem árida'),
 } satisfies Record<string, Still>
+
+/** Short looping clips that bring section imagery to life (960p, muted). */
+export interface Clip {
+  src: string
+  film: FilmId
+  in: number
+  out: number
+}
+const C = (name: string, film: FilmId, a: number, b: number): Clip => ({ src: `${BASE}media/video/clips/${name}.mp4`, film, in: a, out: b })
+export const clips = {
+  valley: C('valley', '3a94', 0, 2.0),
+  surveyor: C('surveyor', '3a94', 2.05, 4.25),
+  lens: C('lens', '3a94', 4.35, 6.7),
+  house: C('house', '3a94', 6.8, 10.0),
+  dtm: C('dtm', '1f31', 3.35, 5.6),
+  archDesert: C('arch-desert', '1f31', 6.4, 7.9),
+  model: C('model', 'f694', 7.0, 8.3),
+  drone: C('drone', 'f694', 0, 2.1),
+} satisfies Record<string, Clip>
+
+/** Scene labels along the hero film (original f694 time). */
+export const heroScenes = [
+  { at: 0, label: 'Levantamento aéreo', sub: 'VANT sobre o relevo' },
+  { at: 2.17, label: 'Campo', sub: 'Estação total e GNSS' },
+  { at: 3.7, label: 'Instrumento', sub: 'Leitura de ângulos e distâncias' },
+  { at: 4.7, label: 'Medição', sub: 'Retículo e coordenadas (ilustrativas)' },
+  { at: 6.6, label: 'Modelo digital', sub: 'Curvas de nível e MDT' },
+  { at: 8.45, label: 'Projeto', sub: 'Arquitetura implantada no terreno' },
+]
 
 export const stillSrc = (s: Still, w: 640 | 1280 = 1280, ext: 'webp' | 'jpg' = 'webp') => `${BASE}media/stills/${s.id}-${w}.${ext}`
 export const timecode = (t: number) => {

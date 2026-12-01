@@ -56,8 +56,16 @@ Paleta divergente dos outros dois filmes → não entra na sequência em movimen
 
 | Derivado | Origem | Trecho original | Config. | Tamanho | Uso |
 |---|---|---|---|---|---|
-| `video/hero-f694-1280.mp4` | f694 | 00:00–02:125 | CRF 20, GOP 48 | 1,6 MB | Abertura (desktop) |
-| `video/hero-f694-960.mp4` | f694 | 00:00–02:125 | 960p, CRF 23 | 0,66 MB | Abertura (mobile) |
+| `video/hero-loop-f694-1280.mp4` | f694 | 00:00–10:00 (filme completo) | CRF 22, GOP 24 | 4,9 MB | Abertura em loop contínuo (desktop) |
+| `video/hero-loop-f694-960.mp4` | f694 | 00:00–10:00 | 960p, CRF 25 | 2,2 MB | Abertura em loop contínuo (mobile) |
+| `video/clips/valley.mp4` | 3a94 | 00:00–02:00 | 960p, CRF 24 | 0,3 MB | Serviço Topografia |
+| `video/clips/surveyor.mp4` | 3a94 | 02:05–04:25 | 960p | 0,3 MB | Arquivo · "Não sei qual serviço" |
+| `video/clips/lens.mp4` | 3a94 | 04:35–06:70 | 960p | 0,2 MB | Arquivo |
+| `video/clips/house.mp4` | 3a94 | 06:80–10:00 | 960p | 0,6 MB | Serviço Arquitetura |
+| `video/clips/dtm.mp4` | 1f31 | 03:35–05:60 | 960p | 0,8 MB | Arquivo · Serviço Agrimensura |
+| `video/clips/arch-desert.mp4` | 1f31 | 06:40–07:90 | 960p | 0,5 MB | Arquivo |
+| `video/clips/model.mp4` | f694 | 07:00–08:30 | 960p | 0,6 MB | Arquivo |
+| `video/clips/drone.mp4` | f694 | 00:00–02:10 | 960p | 0,7 MB | Serviço Geoespacial |
 | `video/seq-f694-1280.mp4` | f694 | 02:125–10:03 | CRF 21, GOP 4 | 6,0 MB | Sequência por scroll (desktop) |
 | `video/seq-f694-960.mp4` | f694 | 02:125–10:03 | 960p, CRF 24, GOP 2 | 4,6 MB | Sequência por scroll (mobile) |
 | `video/seq-3a94-1280.mp4` | 3a94 | 06:75–10:03 | CRF 21, GOP 4 | 2,2 MB | Capítulo final (desktop) |
@@ -70,8 +78,8 @@ Regenerar: `npm run media` (requer ffmpeg).
 
 | Seção | Fonte | Trecho | Controle |
 |---|---|---|---|
-| 01 Abertura | f694 | 00:00 → 02:125 | toca 1× (0,8×) e congela no último quadro |
-| 02 Campo | f694 | 02:20 → 03:95 | scroll (reversível) — continua exatamente de onde a abertura parou |
+| 01 Abertura | f694 | 00:00 → 10:00 | **loop contínuo** (0,85×), legenda de cena e barra de progresso sincronizadas, botão pausar/reproduzir, pausa fora da tela |
+| 02 Campo | f694 | 02:20 → 03:95 | scroll (reversível) |
 | 03 Precisão | f694 | 03:95 → 06:60 | scroll |
 | 04 Modelo | f694 | 06:60 → 08:45 | scroll |
 | 05 Projeto | f694 | 08:45 → 10:00 | scroll |
@@ -82,4 +90,6 @@ Regenerar: `npm run media` (requer ffmpeg).
 | 09 Arquivo | 3a94 05:00, 03:00 · f694 07:10 · 1f31 04:14, 00:02, 07:19 | — | lightbox com zoom |
 | Serviços | um quadro por serviço | — | imagens dos configuradores |
 
-Carregamento: só a abertura (≤1,6 MB) entra no loader; a sequência f694 carrega quando a seção se aproxima; o trecho 3a94 só quando o visitante chega ao capítulo "Modelo".
+Clipes ("imagens vivas"): carregam só perto da tela, tocam só quando visíveis, transição suave no ponto de loop; com movimento reduzido ficam os quadros estáticos.
+
+Carregamento: só a abertura (4,9 MB desktop / 2,2 MB mobile) entra no loader — com botão "Entrar agora" após 2,5 s; a sequência f694 carrega quando a seção se aproxima; o trecho 3a94 só quando o visitante chega ao capítulo "Modelo".
