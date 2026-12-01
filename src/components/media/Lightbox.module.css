@@ -1,0 +1,17 @@
+.box { position: fixed; inset: 0; z-index: 150; background: color-mix(in oklab, var(--night) 96%, transparent); display: grid; grid-template-rows: 1fr auto; animation: in 0.5s var(--ease-out); }
+@keyframes in { from { opacity: 0; } }
+.stage { position: relative; overflow: hidden; display: grid; place-items: center; touch-action: none; padding: calc(var(--header-h) - 20px) var(--pad) 0; cursor: zoom-in; }
+.stage img { max-width: 100%; max-height: calc(100svh - 190px); width: auto; height: auto; object-fit: contain; transition: transform 0.25s var(--ease-out); will-change: transform; animation: rise 0.7s var(--ease-out); }
+@keyframes rise { from { opacity: 0; transform: scale(0.96); } }
+.bar { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 18px var(--pad) 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.info { display: flex; flex-direction: column; gap: 6px; }
+.info h2 { font-size: var(--t-m); }
+.count { color: var(--ember); margin-right: 12px; }
+.src { color: var(--faint); }
+.controls { display: flex; align-items: center; gap: 4px; }
+.controls button { min-width: 44px; height: 44px; border: 1px solid var(--line-strong); font-family: var(--f-mono); font-size: 15px; display: grid; place-items: center; padding: 0 12px; transition: background 0.3s, color 0.3s; }
+.controls button:hover:not(:disabled) { background: var(--bone); color: var(--ink); }
+.controls button:disabled { opacity: 0.3; cursor: default; }
+.controls span { width: 52px; text-align: center; }
+.controls i { width: 12px; }
+.close { font-size: 12px !important; }

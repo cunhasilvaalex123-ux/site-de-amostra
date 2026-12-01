@@ -1,0 +1,7 @@
+.ring { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; width: 0; height: 0; opacity: 0; transition: opacity 0.3s; }
+.ring::before { content: ''; position: absolute; width: 28px; height: 28px; left: -14px; top: -14px; border: 1px solid color-mix(in oklab, var(--ember) 80%, transparent); border-radius: 50%; transition: transform 0.45s var(--ease-out), background 0.3s; }
+.on { opacity: 1; }
+.hover::before { transform: scale(1.55); }
+.labelled::before { transform: scale(3.1); background: color-mix(in oklab, var(--night) 70%, transparent); backdrop-filter: blur(4px); }
+.label { position: absolute; left: 0; top: 0; translate: -50% -50%; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.06em; color: var(--bone); white-space: nowrap; opacity: 0; transition: opacity 0.25s; }
+.labelled .label { opacity: 1; }

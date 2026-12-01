@@ -1,0 +1,51 @@
+.box { margin: 0; border: 1px solid var(--line-strong); background: color-mix(in oklab, var(--paper-2) 50%, var(--paper)); display: flex; flex-direction: column;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 24px 24px; }
+.head { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line-strong); background: var(--paper); }
+.head span:first-child { color: var(--ember-deep); }
+.head span:first-child::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ember-deep); margin-right: 8px; animation: blink 1.8s infinite; vertical-align: 1px; }
+@keyframes blink { 50% { opacity: 0.2; } }
+.canvas { padding: 18px 18px 10px; }
+.note { padding: 10px 14px; border-top: 1px solid var(--line-strong); color: var(--muted); background: var(--paper); }
+
+.canvas :global(.pv) { width: 100%; height: auto; overflow: visible; }
+.canvas :global(.pv *) { vector-effect: non-scaling-stroke; }
+.canvas :global(.pv-t) { font-family: var(--f-mono); font-size: 10px; fill: var(--muted); }
+.canvas :global(.pv-strong) { fill: var(--ink); }
+.canvas :global(.pv-warn) { fill: var(--ember-deep); }
+.canvas :global(.pv-frame) { fill: none; stroke: var(--line-strong); }
+.canvas :global(.pv-line) { fill: none; stroke: color-mix(in oklab, var(--ink) 20%, transparent); stroke-width: 0.8; }
+.canvas :global(.pv-strongline) { fill: none; stroke: color-mix(in oklab, var(--ink) 45%, transparent); stroke-width: 0.9; }
+.canvas :global(.pv-idx) { fill: none; stroke: var(--ember-deep); stroke-width: 1.1; }
+.canvas :global(.pv-profile) { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.canvas :global(.pv-ground) { fill: url(#none); fill: color-mix(in oklab, var(--ink) 7%, transparent); }
+.canvas :global(.pv-tree) { fill: color-mix(in oklab, var(--sage) 70%, var(--ink)); opacity: 0.8; transition: cy 1s var(--ease-out); }
+.canvas :global(.pv-dash) { fill: none; stroke: var(--ember-deep); stroke-dasharray: 4 3; }
+.canvas :global(.pv-block) { fill: color-mix(in oklab, var(--ink) 25%, transparent); }
+.canvas :global(.pv-area) { fill: color-mix(in oklab, var(--ember) 30%, transparent); stroke: var(--ember-deep); transition: width 0.8s var(--ease-out), height 0.8s var(--ease-out); }
+.canvas :global(.pv-parcel) { fill: color-mix(in oklab, var(--ember) 8%, transparent); stroke: var(--ink); stroke-width: 1.6; }
+.canvas :global(.pv-draw) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pvdraw 1.6s var(--ease-out) forwards; }
+@keyframes pvdraw { to { stroke-dashoffset: 0; } }
+.canvas :global(.pv-hatch) { stroke: color-mix(in oklab, var(--ember-deep) 45%, transparent); stroke-width: 1; }
+.canvas :global(.pv-alert) { stroke: var(--ember-deep); stroke-width: 2.4; }
+.canvas :global(.pv-ghost) { stroke-dasharray: 3 3; stroke-width: 1.2; }
+.canvas :global(.pv-split) { stroke: var(--ember-deep); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.canvas :global(.pv-vertex) { fill: var(--paper); stroke: var(--ink); }
+.canvas :global(.pv-mark) { fill: var(--ember-deep); }
+.canvas :global(.pv-iso) { animation: pvrise 0.7s var(--ease-out) both; }
+@keyframes pvrise { from { opacity: 0; transform: translateY(10px); } }
+.canvas :global(.pv-face-t) { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.canvas :global(.pv-face-l) { fill: color-mix(in oklab, var(--ink) 18%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
+.canvas :global(.pv-face-r) { fill: color-mix(in oklab, var(--ink) 32%, var(--paper)); stroke: var(--ink); stroke-width: 1; }
+.canvas :global(.pv-existing .pv-face-t), .canvas :global(.pv-existing .pv-face-l), .canvas :global(.pv-existing .pv-face-r) { stroke-dasharray: 3 2; }
+.canvas :global(.pv-new polygon) { fill: color-mix(in oklab, var(--ember) 30%, var(--paper)); stroke: var(--ember-deep); }
+.canvas :global(.pv-wall) { fill: none; stroke: var(--ink); stroke-width: 3; }
+.canvas :global(.pv-flight) { fill: none; stroke: var(--ember-deep); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: pvdraw 2.4s var(--ease-in-out) forwards; }
+.canvas :global(.pv-foot) { fill: color-mix(in oklab, var(--ember) 7%, transparent); stroke: color-mix(in oklab, var(--ember-deep) 40%, transparent); }
+.canvas :global(.pv-pt) { fill: var(--ink); }
+.canvas :global(.pv-stake) { stroke: var(--ember-deep); stroke-width: 1.6; }
+.canvas :global(.pv-slope) { fill: var(--ember-deep); }
+@media (max-width: 1000px) {
+  .canvas { padding: 8px 10px 4px; }
+  .canvas :global(.pv) { max-height: 30svh; }
+  .note { padding: 8px 12px; font-size: 10px; }
+}

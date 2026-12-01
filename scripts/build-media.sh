@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Generates web-delivery DERIVATIVES from the original Google Flow videos.
+# Originals in media-source/video are only READ, never modified (see SHA256SUMS).
+# Why derivatives: originals have 2–4 keyframes per clip, so scroll-driven seeking
+# (video.currentTime) would decode from distant keyframes and stutter. The scrub
+# derivatives use a short GOP; audio is dropped (site video is always muted).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+SRC=media-source/video
+OUT=public/media
+A=$SRC/f694f7f9-cinematic-geospatial-engineering.mp4
+B=$SRC/3a947a9a-surveyor-land-architecture.mp4
+C=$SRC/1f310cc2-advanced-topographic-surveying.mp4
+(cd $SRC && sha256sum -c SHA256SUMS)
+
+enc() { # in start end out width gop crf
+  ffmpeg -v error -y -ss "$2" -to "$3" -i "$1" -an -vf "scale=$5:-2:flags=lanczos" \
+    -c:v libx264 -preset slow -crf "$7" -g "$6" -keyint_min "$6" -sc_threshold 0 \
+    -pix_fmt yuv420p -movflags +faststart "$OUT/video/$4"
+}
+# Hero: plays through once (normal GOP is fine)
+enc "$A" 0 2.125 hero-f694-1280.mp4 1280 48 20
+enc "$A" 0 2.125 hero-f694-960.mp4 960 48 23
+# Scroll-scrubbed sequences
+enc "$A" 2.125 10.03 seq-f694-1280.mp4 1280 4 21
+enc "$A" 2.125 10.03 seq-f694-960.mp4 960 2 24
+enc "$B" 6.75 10.03 seq-3a94-1280.mp4 1280 4 21
+enc "$B" 6.75 10.03 seq-3a94-960.mp4 960 2 24
+
+still() { # in time name
+  ffmpeg -v error -y -ss "$2" -i "$1" -frames:v 1 -q:v 2 "/tmp/_still.png" 2>/dev/null || ffmpeg -v error -y -ss "$2" -i "$1" -frames:v 1 /tmp/_still.png
+  for w in 1280 640; do
+    ffmpeg -v error -y -i /tmp/_still.png -vf "scale=$w:-2:flags=lanczos" -c:v libwebp -quality 84 "$OUT/stills/$3-$w.webp"
+    ffmpeg -v error -y -i /tmp/_still.png -vf "scale=$w:-2:flags=lanczos" -q:v 3 "$OUT/stills/$3-$w.jpg"
+  done
+}
+still "$A" 0.0   hero-first
+still "$A" 2.08  hero-hold
+still "$A" 2.9   field-crew
+still "$A" 4.4   instrument
+still "$A" 5.6   lens-hud
+still "$A" 7.4   contour-model
+still "$A" 9.95  architecture-hills
+still "$B" 0.0   valley-raw
+still "$B" 1.95  valley-contours
+still "$B" 3.0   surveyor-ridge
+still "$B" 5.0   lens-contours
+still "$B" 7.0   house-contours
+still "$B" 9.95  house-gnss
+still "$C" 0.1   drone-desert
+still "$C" 4.6   dtm-desert
+still "$C" 7.8   architecture-desert
+rm -f /tmp/_still.png
+ls -la $OUT/video $OUT/stills | head -60

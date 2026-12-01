@@ -1,0 +1,8 @@
+.alt { position: fixed; right: 18px; top: 50%; translate: 0 -50%; height: 38vh; width: 30px; z-index: calc(var(--z-header) - 1); pointer-events: none; mix-blend-mode: difference; }
+.scale { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+.scale i { display: block; width: 6px; height: 1px; background: #ece6d8; opacity: 0.5; }
+.scale i.major { width: 12px; opacity: 0.9; }
+.marker { --p: 0; position: absolute; right: 0; top: calc(var(--p) * 100%); translate: 0 -50%; display: flex; align-items: center; gap: 6px; }
+.marker::after { content: ''; width: 20px; height: 1px; background: #e8893a; }
+.marker span { color: #ece6d8; font-size: 9px; }
+@media (max-width: 900px) { .alt { display: none; } }

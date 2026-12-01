@@ -1,0 +1,10 @@
+.vis { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--night-3); }
+.img { position: absolute; inset: 0; }
+.img img { width: 100%; height: 100%; object-fit: cover; }
+.ov { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ov * { vector-effect: non-scaling-stroke; }
+.ov polygon, .ov rect, .ov path, .ov circle { fill: none; stroke: var(--ember); stroke-width: 1.6; stroke-dasharray: 1; }
+.ov .fill { fill: var(--ember); stroke: none; }
+.ov text { fill: var(--bone); font-family: var(--f-mono); font-size: 22px; }
+.contours { opacity: 0.5; mix-blend-mode: screen; }
+.tag { position: absolute; left: 14px; bottom: 12px; padding: 6px 9px; background: color-mix(in oklab, var(--night) 70%, transparent); }

@@ -1,0 +1,69 @@
+.seq { position: relative; background: var(--night); }
+.track { position: relative; }
+.anchor { position: absolute; left: 0; width: 1px; pointer-events: none; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.frame { position: absolute; left: 50%; top: 50%; width: max(100%, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; translate: -50% -50%; }
+.video, .poster, .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster { transition: opacity 0.8s var(--ease-out); }
+.reduced .poster { transition: none; }
+.video { transition: opacity 0.6s; }
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.overlay :global(*) { vector-effect: non-scaling-stroke; }
+.ov { transition: opacity 0.9s var(--ease-out); }
+.ov circle, .ov path, .ov line, .ov rect { fill: none; stroke: color-mix(in oklab, var(--bone) 55%, transparent); stroke-width: 1; }
+.ov :global(.soft) { stroke: color-mix(in oklab, var(--bone) 16%, transparent); }
+.ov :global(.fill) { fill: color-mix(in oklab, var(--bone) 70%, transparent); }
+.ov text { fill: color-mix(in oklab, var(--bone) 70%, transparent); font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.06em; }
+.shade { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.9s var(--ease-out); }
+.sh_bl { background: radial-gradient(120% 90% at 0% 100%, color-mix(in oklab, var(--night) 82%, transparent) 0%, color-mix(in oklab, var(--night) 40%, transparent) 38%, transparent 62%); }
+.sh_tr { background: radial-gradient(110% 95% at 100% 0%, color-mix(in oklab, var(--night) 84%, transparent) 0%, color-mix(in oklab, var(--night) 45%, transparent) 38%, transparent 62%); }
+.sh_ml { background: linear-gradient(to right, color-mix(in oklab, var(--night) 82%, transparent) 0%, color-mix(in oklab, var(--night) 45%, transparent) 36%, transparent 60%); }
+.sh_br { background: radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, var(--night) 82%, transparent) 0%, color-mix(in oklab, var(--night) 40%, transparent) 38%, transparent 62%); }
+.sh_tl { background: radial-gradient(110% 95% at 0% 0%, color-mix(in oklab, var(--night) 80%, transparent) 0%, color-mix(in oklab, var(--night) 40%, transparent) 38%, transparent 62%); }
+
+.panel { position: absolute; max-width: min(560px, 86vw); display: flex; flex-direction: column; gap: 18px; pointer-events: none; }
+.kicker { color: var(--bone); display: flex; gap: 10px; }
+.kicker span { color: var(--ember); }
+.title { font-size: var(--t-xl); }
+.body { color: color-mix(in oklab, var(--bone) 86%, transparent); max-width: 40ch; }
+.note { color: var(--muted); max-width: 46ch; border-left: 1px solid var(--ember); padding-left: 10px; }
+.bl { left: calc(var(--pad) + 140px); bottom: 12vh; }
+.tr { right: calc(var(--pad) + 30px); top: calc(var(--header-h) + 8vh); align-items: flex-end; text-align: right; }
+.tr .body, .tr .note { text-align: right; }
+.tr .note { border-left: 0; border-right: 1px solid var(--ember); padding: 0 10px 0 0; }
+.ml { left: calc(var(--pad) + 140px); top: 50%; translate: 0 -50%; }
+.br { right: calc(var(--pad) + 30px); bottom: 12vh; align-items: flex-end; text-align: right; }
+.tl { left: calc(var(--pad) + 140px); top: calc(var(--header-h) + 8vh); }
+
+.rail { position: absolute; left: var(--pad); top: 50%; translate: 0 -50%; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; --local: 0; }
+.rail button { display: grid; grid-template-columns: 22px auto; align-items: center; column-gap: 8px; padding: 6px 0; color: var(--faint); text-align: left; transition: color 0.4s; }
+.rail .railName { font-family: var(--f-sans); font-size: 13px; opacity: 0; transform: translateX(-6px); transition: opacity 0.4s, transform 0.5s var(--ease-out); }
+.railBar { grid-column: 2; height: 1px; width: 64px; background: var(--line-strong); margin-top: 6px; position: relative; overflow: hidden; display: block; }
+.railBar::after { content: ''; position: absolute; inset: 0; background: var(--ember); transform-origin: 0 50%; transform: scaleX(0); }
+.rail .past button { color: var(--muted); }
+.rail .past .railBar::after { transform: scaleX(1); opacity: 0.4; }
+.rail .on button { color: var(--bone); }
+.rail .on .railName { opacity: 1; transform: none; }
+.rail .on .railBar::after { transform: scaleX(var(--local)); }
+.rail button:hover .railName, .rail button:focus-visible .railName { opacity: 1; transform: none; }
+
+.meta { position: absolute; right: calc(var(--pad) + 30px); bottom: 3.5vh; display: flex; gap: 14px; color: var(--muted); }
+.meta span:nth-child(2) { color: var(--bone); font-variant-numeric: tabular-nums; }
+.tr ~ .meta { bottom: 3.5vh; }
+
+@media (max-width: 900px) {
+  .frame { width: max(100%, calc(100svh * 16 / 9)); }
+  .panel { left: var(--pad) !important; right: var(--pad) !important; top: auto !important; bottom: 9vh !important; translate: none !important; align-items: flex-start !important; text-align: left !important; max-width: none; gap: 12px; }
+  .panel .body, .panel .note { text-align: left !important; }
+  .tr .note { border-right: 0; border-left: 1px solid var(--ember); padding: 0 0 0 10px; }
+  .title { font-size: clamp(2.5rem, 11vw, 3.6rem); }
+  .body { font-size: 0.98rem; }
+  .shade { background: linear-gradient(to top, color-mix(in oklab, var(--night) 92%, transparent) 0%, color-mix(in oklab, var(--night) 55%, transparent) 45%, transparent 75%) !important; }
+  .rail { left: auto; right: var(--pad); top: calc(var(--header-h) + 10px); translate: none; flex-direction: row; gap: 6px; }
+  .rail button { grid-template-columns: auto; padding: 10px 2px; }
+  .rail :global(.mono) { display: none; }
+  .rail .railName { display: none; }
+  .railBar { width: 22px; margin: 0; grid-column: 1; }
+  .meta { left: var(--pad); right: auto; bottom: 2.5vh; }
+  .metaSrc { display: none; }
+}

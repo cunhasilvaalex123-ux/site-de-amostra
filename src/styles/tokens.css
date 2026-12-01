@@ -1,0 +1,46 @@
+:root {
+  /* Palette — night field, bone paper, ember contour (sampled from film f694) */
+  --night: #0c0d0a;
+  --night-2: #13140f;
+  --night-3: #1b1c16;
+  --bone: #ece6d8;
+  --paper: #e7e1d2;
+  --paper-2: #ddd6c4;
+  --ink: #12130f;
+  --ember: #e8893a;
+  --ember-deep: #b9611f;
+  --sage: #a6ad8f;
+  --signal: #9fd0b0;
+
+  --fg: var(--bone);
+  --muted: color-mix(in oklab, var(--bone) 62%, transparent);
+  --faint: color-mix(in oklab, var(--bone) 38%, transparent);
+  --line: color-mix(in oklab, var(--bone) 13%, transparent);
+  --line-strong: color-mix(in oklab, var(--bone) 30%, transparent);
+
+  /* Type */
+  --f-display: 'Instrument Serif', 'Times New Roman', serif;
+  --f-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --t-mega: clamp(3.4rem, 9.4vw, 10.5rem);
+  --t-xl: clamp(2.6rem, 6.2vw, 6.6rem);
+  --t-l: clamp(2rem, 4.2vw, 4.2rem);
+  --t-m: clamp(1.45rem, 2.3vw, 2.2rem);
+  --t-body: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --t-small: 0.875rem;
+  --t-label: 0.6875rem;
+
+  /* Space — 12-col editorial grid */
+  --gutter: clamp(16px, 2.4vw, 36px);
+  --pad: clamp(16px, 4vw, 64px);
+  --header-h: 72px;
+
+  --dur: 0.6s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --z-header: 50;
+  --z-menu: 45;
+  --z-transition: 120;
+  --z-loader: 200;
+}

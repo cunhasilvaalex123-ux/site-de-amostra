@@ -1,0 +1,15 @@
+.box { display: flex; flex-direction: column; gap: 14px; }
+.primary { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 22px; background: var(--ink); color: var(--paper); font-weight: 560; font-size: 1.02rem; transition: background 0.3s, transform 0.4s var(--ease-out); min-height: 56px; text-align: center; }
+.primary svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
+.primary:hover { background: var(--ember-deep); }
+.primary:active { transform: scale(0.99); }
+.off { opacity: 0.35; cursor: not-allowed; }
+.off:hover { background: var(--ink); }
+.missing { border: 1px dashed var(--line-strong); padding: 14px 16px; font-size: 0.95rem; }
+.status { border-left: 2px solid var(--ember-deep); padding: 10px 14px; background: color-mix(in oklab, var(--ember) 10%, transparent); font-size: 0.93rem; }
+.secondary { display: flex; gap: 8px; flex-wrap: wrap; }
+.secondary button, .secondary a { padding: 12px 16px; border: 1px solid var(--line-strong); font-family: var(--f-mono); font-size: 12px; min-height: 44px; transition: background 0.25s, color 0.25s; }
+.secondary button:hover:not(:disabled), .secondary a:hover { background: var(--ink); color: var(--paper); }
+.secondary button:disabled { opacity: 0.4; cursor: not-allowed; }
+.preview summary { cursor: pointer; padding: 6px 0; color: var(--muted); }
+.preview pre { white-space: pre-wrap; font-family: var(--f-mono); font-size: 12px; line-height: 1.55; background: color-mix(in oklab, var(--ink) 5%, transparent); padding: 14px; max-height: 320px; overflow: auto; margin: 8px 0 0; }
