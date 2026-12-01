@@ -11,9 +11,9 @@ npm run check:quote  # verificação da lógica de orçamento (28 checagens)
 npm run media        # regenerar derivados de vídeo/imagem (requer ffmpeg)
 ```
 
-## Antes de publicar — preencher `src/config/company.ts`
-Nenhum dado real da empresa foi fornecido. **Todo** nome/contato vem desse arquivo único:
-`name`, `whatsapp` (só dígitos, com DDI+DDD, ex. `55119…`), `email`, `region`, e `isPlaceholder: false`.
+## Configuração — `src/config/company.ts`
+Site de demonstração da marca **VORTEX ESPERIMENT**. **Todo** nome/contato vem desse arquivo único:
+`name`, `whatsapp` (só dígitos, com DDI+DDD), `email`, `region`, `isDemo` (aviso de demonstração no rodapé).
 Sem número configurado, o configurador não finge envio: mostra o aviso e oferece "Copiar mensagem".
 
 ## Rotas

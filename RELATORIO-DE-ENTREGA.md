@@ -33,7 +33,7 @@ Uma única instância Lenis no ticker do GSAP; ScrollTrigger registrado uma vez;
 Bundle principal: 495 kB (165 kB gzip). Abertura: ~1,8 MB de mídia no desktop, ~0,7 MB no mobile.
 
 ## G. Pendências (dependem da empresa)
-1. **Dados da empresa** em `src/config/company.ts`: nome, WhatsApp, e-mail, região (hoje: "Sua Marca", sem contatos; o rodapé sinaliza versão de desenvolvimento).
+1. **Site de demonstração** — marca **VORTEX ESPERIMENT**, WhatsApp +55 33 99843-3621 (configurados em `src/config/company.ts`). E-mail e região não informados (ocultos). O rodapé sinaliza que conteúdo, serviços e imagens são ilustrativos.
 2. **Confirmar a lista de serviços e opções** dos questionários (ex.: georreferenciamento, demarcação, fotogrametria). Agrimensura e geoespacial exibem aviso de escopo.
 3. **Regras de preço**, se algum dia houver estimativa indicativa — a separação coleta/estimativa/orçamento oficial já existe.
 4. **Projetos e Sobre não foram criados**: não há projetos, clientes ou história reais — criar seria inventar conteúdo. Requer material da empresa.
@@ -55,7 +55,7 @@ Bundle principal: 495 kB (165 kB gzip). Abertura: ~1,8 MB de mídia no desktop, 
 | Responsivo sem overflow horizontal | ✅ | 1440 px e iPhone 13 (390 px) |
 | prefers-reduced-motion | ✅ | sem Lenis, sem vídeo, capítulos estáticos |
 | Originais intactos | ✅ | SHA-256 idênticos aos uploads |
-| Envio real por WhatsApp | ⚠️ parcial | URL e codificação verificadas; sem número da empresa não há envio ponta a ponta |
+| Envio por WhatsApp | ✅ (até a abertura) | botão bloqueado até a confirmação; abre `wa.me/5533998433621` com a mensagem completa. A entrega no WhatsApp não foi testada (sem acesso ao serviço no ambiente de teste) |
 | Safari iOS / Android em aparelho real | ⚠️ não testado | só emulação no Chromium; *priming* de vídeo para iOS implementado mas não verificado em aparelho |
 | Páginas Projetos / Sobre | ❌ não criadas | falta conteúdo real (regra: não inventar) |
 | Three.js | — não usado | nenhuma necessidade real de 3D; SVG cobre os casos |

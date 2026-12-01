@@ -18,15 +18,18 @@ export interface CompanyConfig {
   region: string
   /** True while the values above are placeholders. Shows a discreet notice in the footer. */
   isPlaceholder: boolean
+  /** Demonstration site: shows a discreet notice in the footer. */
+  isDemo: boolean
 }
 
 export const company: CompanyConfig = {
-  name: 'Sua Marca', // PENDING — nome oficial da empresa
+  name: 'VORTEX ESPERIMENT',
   descriptor: 'Topografia · Agrimensura · Arquitetura',
   whatsapp: '5533998433621', // +55 33 99843-3621
   email: '', // PENDING
   region: '', // PENDING
-  isPlaceholder: true,
+  isPlaceholder: false,
+  isDemo: true,
 }
 
 export const hasWhatsApp = () => /^\d{10,15}$/.test(company.whatsapp)

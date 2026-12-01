@@ -30,7 +30,8 @@ export function Footer() {
       <div className={`${s.footCol} ${s.footNote}`}>
         <p className="mono muted">Sobre as imagens</p>
         <p>Filmes e quadros do projeto (Google Flow). Dados, coordenadas e curvas exibidos nas imagens e esquemas são ilustrativos.</p>
-        {company.isPlaceholder && <p className={s.pending}>Versão de desenvolvimento: nome oficial da empresa ainda não configurado.</p>}
+        {company.isPlaceholder && <p className={s.pending}>Versão de desenvolvimento: dados da empresa ainda não configurados.</p>}
+        {company.isDemo && <p className={s.pending}>Site de demonstração — conteúdo, serviços e imagens ilustrativos.</p>}
       </div>
     </footer>
   )
