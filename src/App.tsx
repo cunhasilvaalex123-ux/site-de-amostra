@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Loader } from './components/Loader'
 import { Header } from './components/nav/Header'
@@ -7,7 +7,6 @@ import { Cursor } from './components/Cursor'
 import { TransitionProvider } from './lib/transition'
 import { ScrollTrigger } from './lib/gsap'
 import { useSmoothScroll } from './lib/smooth-scroll'
-import type { PreloadResult } from './lib/preload'
 import Home from './pages/Home'
 
 // Secondary routes are code-split so the opening experience stays light.
@@ -17,18 +16,13 @@ const Lab = lazy(() => import('./pages/Lab'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
-  const [hero, setHero] = useState<string | null>(null)
   const [ready, setReady] = useState(false)
   const scroll = useSmoothScroll()
   const { pathname } = useLocation()
 
-  const entered = useRef(false)
-  // If the visitor skipped the loader, the hero is already streaming — don't swap its source mid-play.
-  const onReady = useCallback((r: PreloadResult) => {
-    if (!entered.current) setHero(r.heroVideoUrl)
-  }, [])
+  // The loader only warms the cache for the first hero video; nothing to hand over.
+  const onReady = useCallback(() => undefined, [])
   const onDone = useCallback(() => {
-    entered.current = true
     setReady(true)
     scroll.start()
   }, [scroll])
@@ -55,7 +49,7 @@ export default function App() {
       <Cursor />
       <Suspense fallback={<div style={{ minHeight: '100svh' }} />}>
         <Routes>
-          <Route path="/" element={<Home heroUrl={hero} started={ready} />} />
+          <Route path="/" element={<Home started={ready} />} />
           <Route path="/servicos" element={<Services />} />
           <Route path="/servicos/:slug" element={<ServiceQuote />} />
           <Route path="/laboratorio" element={<Lab />} />

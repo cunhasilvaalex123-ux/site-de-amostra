@@ -68,3 +68,18 @@ loopenc "$C" 6.4 7.9 960 24 clips/arch-desert.mp4
 loopenc "$A" 7.0 8.3 960 24 clips/model.mp4
 loopenc "$A" 0 2.1 960 24 clips/drone.mp4
 ls -la $OUT/video $OUT/video/clips
+
+# ---- v3: two-video hero playlist (public/videos/hero) ----
+# Source resolution is 1280x720: the "1080" tier is the high-quality desktop encode at the
+# native size (upscaling would add bytes, not detail). The "720" tier is lighter for phones.
+HERO=public/videos/hero
+mkdir -p "$HERO"
+heroset() { # index source
+  ffmpeg -v error -y -i "$2" -an -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart "$HERO/hero-$1-1080.mp4"
+  ffmpeg -v error -y -i "$2" -an -c:v libvpx-vp9 -crf 32 -b:v 0 -row-mt 1 -deadline good -cpu-used 2 -pix_fmt yuv420p "$HERO/hero-$1-1080.webm"
+  ffmpeg -v error -y -i "$2" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart "$HERO/hero-$1-720.mp4"
+  ffmpeg -v error -y -ss 0 -i "$2" -frames:v 1 -c:v libwebp -quality 85 "$HERO/hero-$1-poster.webp"
+}
+heroset 1 "$A"   # f694 — strongest opening
+heroset 2 "$C"   # 1f31
+ls -la "$HERO"

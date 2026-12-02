@@ -14,7 +14,7 @@ import { ScrollTrigger } from '../lib/gsap'
 import { usePageMeta } from '../lib/usePageMeta'
 import { company } from '../config/company'
 
-export default function Home({ heroUrl, started }: { heroUrl: string | null; started: boolean }) {
+export default function Home({ started }: { started: boolean }) {
   const location = useLocation()
   const scroll = useSmoothScroll()
   usePageMeta(company.descriptor, 'Topografia, agrimensura, levantamento aéreo e arquitetura — uma leitura técnica do território, do primeiro ponto ao último traço.')
@@ -32,7 +32,7 @@ export default function Home({ heroUrl, started }: { heroUrl: string | null; sta
 
   return (
     <main id="main">
-      <Hero videoUrl={heroUrl} started={started} />
+      <Hero started={started} />
       <CinematicSequence />
       <Instrument />
       <Layers />

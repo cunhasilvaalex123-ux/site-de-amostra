@@ -74,11 +74,33 @@ Paleta divergente dos outros dois filmes → não entra na sequência em movimen
 
 Regenerar: `npm run media` (requer ffmpeg).
 
+## 2b. Hero com dois vídeos (`public/videos/hero/`)
+
+Arquivos de entrada recebidos para a hero (idênticos, por SHA-256, a originais já preservados):
+`daf44c97-Cinematic_geospatial_engineering…mp4` = **f694** · `4aa0091d-Advanced_topographic_surveying…mp4` = **1f31**.
+
+Ordem: **1 = f694** (abertura mais impactante: drone sobre colinas douradas com curvas de nível laranja, na paleta do site) → **2 = 1f31** (deserto, céu azul — contraste) → loop.
+
+| Arquivo | Origem | Codec | Resolução | Tamanho |
+|---|---|---|---|---|
+| `hero-1-1080.mp4` | f694 completo (10,0 s) | H.264 CRF 20, sem áudio | 1280×720 (nativa)* | 5,6 MB |
+| `hero-1-1080.webm` | f694 | VP9 CRF 32, sem áudio | 1280×720* | 3,5 MB |
+| `hero-1-720.mp4` | f694 | H.264 CRF 26 (celular) | 1280×720 | 2,5 MB |
+| `hero-1-poster.webp` | f694 quadro 0 | WebP q85 | 1280×720 | 174 KB |
+| `hero-2-1080.mp4` | 1f31 completo (7,9 s) | H.264 CRF 20, sem áudio | 1280×720* | 4,7 MB |
+| `hero-2-1080.webm` | 1f31 | VP9 CRF 32, sem áudio | 1280×720* | 3,3 MB |
+| `hero-2-720.mp4` | 1f31 | H.264 CRF 26 (celular) | 1280×720 | 2,0 MB |
+| `hero-2-poster.webp` | 1f31 quadro 0 | WebP q85 | 1280×720 | 134 KB |
+
+\* Os originais têm 1280×720. O nível "1080" é a codificação de alta qualidade para desktop na resolução nativa: ampliar para 1920×1080 aumentaria o arquivo sem acrescentar detalhe. O nível "720" usa compressão mais leve para celulares. Ambos os vídeos são 16:9 — sem distorção; `object-fit: cover` com `object-position` por vídeo (em `src/content/heroPlaylist.ts`).
+
+Observação: o vídeo 2 (1f31) contém, entre ~0,6 s e 3,2 s, sobreposições de texto geradas com erros ("Lat/On:"). Ele foi usado inteiro por pedido; os originais não podem ser cortados.
+
 ## 3. Mapa de uso (storyboard)
 
 | Seção | Fonte | Trecho | Controle |
 |---|---|---|---|
-| 01 Abertura | f694 | 00:00 → 10:00 | **loop contínuo** (0,85×), legenda de cena e barra de progresso sincronizadas, botão pausar/reproduzir, pausa fora da tela |
+| 01 Abertura | f694 → 1f31 | completos | **playlist em loop** com crossfade de 0,8 s entre dois players, sistema antitravamento, botão pausar/reproduzir, pausa fora da tela (ver README) |
 | 02 Campo | f694 | 02:20 → 03:95 | scroll (reversível) |
 | 03 Precisão | f694 | 03:95 → 06:60 | scroll |
 | 04 Modelo | f694 | 06:60 → 08:45 | scroll |

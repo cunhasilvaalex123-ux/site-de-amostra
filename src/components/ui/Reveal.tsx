@@ -16,7 +16,8 @@ export function Reveal({ children, className }: { children: ReactNode; className
     return () => ctx.revert()
   }, [])
   return (
-    <div ref={ref} className={className}>
+    // overflow clip: the inner zoom (scale 1.18) must never widen the page
+    <div ref={ref} className={className} style={{ overflow: 'hidden' }}>
       {children}
     </div>
   )

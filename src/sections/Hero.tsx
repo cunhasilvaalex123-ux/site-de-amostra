@@ -1,138 +1,106 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { heroScenes, stills, stillSrc, timecode, video as media } from '../content/media'
+import { heroPlaylist } from '../content/heroPlaylist'
+import { HeroVideoPlaylist, type PlaylistState } from '../lib/heroVideoPlaylist'
 import { gsap, ScrollTrigger, ease } from '../lib/gsap'
-import { isCompactViewport, useReducedMotion } from '../lib/motion'
+import { useReducedMotion } from '../lib/motion'
 import { useSmoothScroll } from '../lib/smooth-scroll'
-import { company } from '../config/company'
+import { company, hasWhatsApp } from '../config/company'
+import { ContourField } from '../components/topo/ContourField'
+import { Link } from '../components/nav/Link'
 import s from './Hero.module.css'
 
-interface Props {
-  videoUrl: string | null
-  started: boolean
+const LINES = ['Medimos o terreno', 'antes que ele', 'vire projeto.']
+const pad = (n: number) => String(n).padStart(2, '0')
+
+const saveData = () => {
+  try {
+    return !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  } catch {
+    return false
+  }
 }
 
-const LINES = ['Medimos o terreno', 'antes que ele', 'vire projeto.']
-const RATE = 0.85
-const DIP = 0.4
-const FILM = media.hero.out
-
 /**
- * Opening scene: the complete f694 film runs in a continuous loop
- * (aerial survey → field → instrument → model → architecture), with a live
- * scene caption and progress bar synced to the footage.
+ * Hero: two videos in sequence, looping forever with crossfades, guarded by an
+ * anti-freeze watchdog (see lib/heroVideoPlaylist.ts). Text and actions sit on top.
+ * Reduced motion / data saver: poster only.
  */
-export function Hero({ videoUrl, started }: Props) {
+export function Hero({ started }: { started: boolean }) {
   const root = useRef<HTMLElement>(null)
-  const vid = useRef<HTMLVideoElement>(null)
-  const tc = useRef<HTMLSpanElement>(null)
-  const bar = useRef<HTMLDivElement>(null)
-  const dip = useRef<HTMLDivElement>(null)
-  const reticle = useRef<HTMLDivElement>(null)
+  const a = useRef<HTMLVideoElement>(null)
+  const b = useRef<HTMLVideoElement>(null)
+  const bars = useRef<HTMLDivElement>(null)
+  const pl = useRef<HeroVideoPlaylist | null>(null)
   const reduced = useReducedMotion()
   const scroll = useSmoothScroll()
-  const compact = isCompactViewport()
-  const [blobFailed, setBlobFailed] = useState(false)
-  const [paused, setPaused] = useState(false)
-  const [blocked, setBlocked] = useState(false)
-  const [scene, setScene] = useState(0)
-  const [stalled, setStalled] = useState(false)
-  const userPaused = useRef(false)
+  const [staticOnly] = useState(() => saveData())
+  const [state, setState] = useState<PlaylistState>('loading')
+  const [index, setIndex] = useState(0)
+  const useVideo = !reduced && !staticOnly
+  const total = heroPlaylist.length
 
-  const src = blobFailed || !videoUrl ? (compact ? media.hero.src.compact : media.hero.src.desktop) : videoUrl
+  // Playlist engine — created once the loader has lifted
+  useEffect(() => {
+    if (!started || !useVideo || !a.current || !b.current) return
+    const compact = window.matchMedia('(max-width: 768px)').matches
+    const p = new HeroVideoPlaylist({
+      players: [a.current, b.current],
+      items: heroPlaylist,
+      compact,
+      onState: (st, i) => {
+        setState(st)
+        setIndex(i)
+      },
+      onProgress: (i, prog) => {
+        const el = bars.current
+        if (!el) return
+        el.style.setProperty('--i', String(i))
+        el.style.setProperty('--p', String(prog))
+      },
+    })
+    pl.current = p
+    p.start()
+    // Off-screen → pause (without tripping the watchdog); back on screen → resume
+    const io = new IntersectionObserver(([e]) => p.setVisible(e.isIntersecting), { threshold: 0.02 })
+    if (root.current) io.observe(root.current)
+    return () => {
+      io.disconnect()
+      p.destroy()
+      pl.current = null
+    }
+  }, [started, useVideo])
 
-  // Intro choreography — runs once the loader has lifted
+  // Entrance: media fades in with a slow zoom-out → title line by line → subtitle and actions
   useLayoutEffect(() => {
     const el = root.current
     if (!el) return
     const ctx = gsap.context(() => {
       if (reduced) return
+      gsap.set('[data-media]', { autoAlpha: 0, scale: 1.08 })
       gsap.set('.line-mask > span', { yPercent: 108 })
-      gsap.set('[data-intro]', { autoAlpha: 0, y: 14 })
+      gsap.set('[data-intro]', { autoAlpha: 0, y: 16 })
       gsap.set('[data-rule]', { scaleX: 0 })
-      gsap.set('[data-frame]', { scale: 1.12 })
       if (!started) return
       gsap
-        .timeline({ delay: 0.1 })
-        .to('[data-frame]', { scale: 1, duration: 2.6, ease: ease.out }, 0)
-        .to('[data-rule]', { scaleX: 1, duration: 1.4, ease: ease.inOut }, 0.1)
-        .to('.line-mask > span', { yPercent: 0, duration: 1.4, ease: ease.out, stagger: 0.11 }, 0.25)
-        .to('[data-intro]', { autoAlpha: 1, y: 0, duration: 1, ease: ease.soft, stagger: 0.08 }, 0.9)
+        .timeline({ delay: 0.05 })
+        .to('[data-media]', { autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0)
+        .to('[data-media]', { scale: 1, duration: 2.8, ease: ease.out }, 0)
+        .to('[data-rule]', { scaleX: 1, duration: 1.4, ease: ease.inOut }, 0.3)
+        .to('.line-mask > span', { yPercent: 0, duration: 1.3, ease: ease.out, stagger: 0.11 }, 0.45)
+        .to('[data-intro]', { autoAlpha: 1, y: 0, duration: 1, ease: ease.soft, stagger: 0.07 }, 1.05)
     }, el)
     return () => ctx.revert()
   }, [started, reduced])
 
-  // Continuous playback + per-frame sync of timecode, progress, scene and loop dip
-  useEffect(() => {
-    const v = vid.current
-    if (!v || !started || reduced) return
-    v.playbackRate = RATE
-    v.play().then(() => setBlocked(false)).catch(() => setBlocked(true))
-    let raf = 0
-    let last = -1
-    const tick = () => {
-      const t = v.currentTime
-      if (tc.current) tc.current.textContent = timecode(t)
-      if (bar.current) bar.current.style.setProperty('--p', String(t / FILM))
-      const d = Math.min(t, FILM - t)
-      // dip only while the film is genuinely running (never darken a stalled or paused frame)
-      const running = !v.paused && v.readyState >= 3 && t > 0
-      if (dip.current) dip.current.style.opacity = String(running && d < DIP ? (1 - d / DIP) * 0.92 : 0)
-      if (reticle.current) reticle.current.style.opacity = running && t < 1.9 ? '1' : '0'
-      let i = 0
-      for (let k = 0; k < heroScenes.length; k++) if (t >= heroScenes[k].at) i = k
-      if (i !== last) {
-        last = i
-        setScene(i)
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    // Pause while off-screen (saves decoding for the scroll sequence below)
-    const io = new IntersectionObserver(([e]) => {
-      if (userPaused.current) return
-      if (e.isIntersecting) v.play().catch(() => undefined)
-      else v.pause()
-    })
-    if (root.current) io.observe(root.current)
-    return () => {
-      cancelAnimationFrame(raf)
-      io.disconnect()
-    }
-  }, [started, src, reduced])
-
-  // Watchdog: if the film is not actually advancing, first retry from the direct URL,
-  // then fall back to a moving still sequence so the opening is never frozen.
-  useEffect(() => {
-    const v = vid.current
-    if (!v || !started || reduced || stalled) return
-    let lastT = -1
-    let still = 0
-    const id = window.setInterval(() => {
-      if (userPaused.current || document.hidden) return
-      const r = root.current?.getBoundingClientRect()
-      if (r && (r.bottom < 0 || r.top > innerHeight)) return // off-screen: paused on purpose
-      if (v.currentTime !== lastT) {
-        lastT = v.currentTime
-        still = 0
-        return
-      }
-      still += 1
-      if (still === 3) {
-        if (src.startsWith('blob:')) setBlobFailed(true)
-        else v.play().catch(() => undefined)
-      }
-      if (still >= 6) setStalled(true)
-    }, 1000)
-    return () => window.clearInterval(id)
-  }, [started, reduced, src, stalled])
-
-  // Exit parallax: copy rises faster than the image
+  // Scroll exit: gentle parallax + darkening, on the site's existing GSAP/ScrollTrigger/Lenis
   useLayoutEffect(() => {
     const el = root.current
     if (!el || reduced) return
     const ctx = gsap.context(() => {
-      gsap.to('[data-copy]', { yPercent: -24, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
-      gsap.to('[data-media]', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
+      const st = { trigger: el, start: 'top top', end: 'bottom top', scrub: true }
+      gsap.to('[data-parallax]', { yPercent: 14, ease: 'none', scrollTrigger: st })
+      gsap.to('[data-darken]', { opacity: 0.65, ease: 'none', scrollTrigger: st })
+      gsap.to('[data-copy]', { yPercent: -18, autoAlpha: 0.15, ease: 'none', scrollTrigger: st })
     }, el)
     return () => ctx.revert()
   }, [reduced])
@@ -141,79 +109,46 @@ export function Hero({ videoUrl, started }: Props) {
     ScrollTrigger.refresh()
   }, [started])
 
-  const toggle = () => {
-    const v = vid.current
-    if (!v) return
-    if (v.paused || stalled) {
-      userPaused.current = false
-      setStalled(false)
-      v.play().then(() => setBlocked(false)).catch(() => setBlocked(true))
-    } else {
-      userPaused.current = true
-      v.pause()
-    }
-  }
-
-  const poster = stillSrc(stills.heroFirst, compact ? 640 : 1280, 'webp')
-  const sc = heroScenes[scene]
+  const first = heroPlaylist[0]
+  const current = heroPlaylist[index] ?? first
+  const showPoster = !useVideo || state === 'failed' || state === 'blocked' || state === 'loading'
+  const isPaused = state === 'paused' || state === 'blocked'
 
   return (
     <section ref={root} id="abertura" data-dest="abertura" className={s.hero} aria-labelledby="hero-title">
-      <div className={s.mediaWrap} data-media>
-        <div className={s.frame} data-frame>
-          {/* Moving-still fallback: always underneath, animated only if the film cannot play */}
-          {!reduced && (
-            <div className={`${s.slides} ${stalled ? s.slidesOn : ''}`} aria-hidden="true">
-              {[stills.heroHold, stills.contourModel, stills.architectureHills].map((st) => (
-                <img key={st.id} src={stillSrc(st, compact ? 640 : 1280, 'webp')} alt="" />
-              ))}
-            </div>
+      <div className={s.parallax} data-parallax>
+        <div className={s.media} data-media>
+          {/* Poster underneath everything: visible until playback starts; Ken Burns if videos fail */}
+          <img
+            className={`${s.poster} ${state === 'failed' || state === 'blocked' || !useVideo ? s.kenburns : ''}`}
+            src={first.poster}
+            alt=""
+            style={{ objectPosition: first.objectPosition, opacity: showPoster ? 1 : 0 }}
+            fetchPriority="high"
+          />
+          {useVideo && (
+            <>
+              <video ref={a} className={s.video} muted playsInline preload="auto" disablePictureInPicture aria-hidden="true" />
+              <video ref={b} className={s.video} muted playsInline preload="auto" disablePictureInPicture aria-hidden="true" />
+            </>
           )}
-          {!reduced ? (
-            <video
-              ref={vid}
-              className={s.media}
-              style={{ opacity: stalled ? 0 : 1 }}
-              src={src}
-              poster={poster}
-              muted
-              loop
-              playsInline
-              autoPlay
-              preload="auto"
-              disablePictureInPicture
-              onPlay={() => setPaused(false)}
-              onPlaying={() => setStalled(false)}
-              onPause={() => setPaused(true)}
-              onError={() => videoUrl?.startsWith('blob:') && !blobFailed && setBlobFailed(true)}
-              aria-label="Filme de abertura: drone, equipe de campo, instrumento, modelo digital e arquitetura"
-            />
-          ) : (
-            <img className={s.media} src={stillSrc(stills.heroHold, compact ? 640 : 1280, 'webp')} alt={stills.heroHold.alt} />
-          )}
-          <div ref={reticle} className={s.reticle} aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="44" />
-              <path d="M60 4v26M60 90v26M4 60h26M90 60h26" />
-            </svg>
-            <span className="mono">VANT · aerolevantamento</span>
-          </div>
         </div>
+        <div className={s.darken} data-darken aria-hidden="true" />
       </div>
-      <div ref={dip} className={s.dip} style={stalled ? { display: 'none' } : undefined} aria-hidden="true" />
       <div className={s.grain} aria-hidden="true" />
       <div className={s.shade} aria-hidden="true" />
+      <div className={s.contours} aria-hidden="true">
+        <ContourField seed={73} levels={18} tone="ember" draw play={started} delay={1.2} />
+      </div>
 
       <div className={s.copy} data-copy>
         <div className={s.topline}>
           <p className="mono" data-intro>
             <span className={s.idx}>01</span> Leitura do território
           </p>
-          {!reduced && (
-            <p className={`mono ${s.film}`} data-intro aria-hidden="true">
-              Filme f694 · <span ref={tc}>{timecode(0)}</span>
-            </p>
-          )}
+          <p className={`mono ${s.coords}`} data-intro aria-hidden="true">
+            Grade A-01 · escala gráfica · N ↑ <span className={s.faint}>(referências ilustrativas)</span>
+          </p>
         </div>
 
         <h1 id="hero-title" className={`display ${s.title}`} aria-label={`${LINES.join(' ')} — ${company.descriptor}`}>
@@ -226,44 +161,61 @@ export function Hero({ videoUrl, started }: Props) {
         <i className={s.rule} data-rule aria-hidden="true" />
 
         <div className={s.bottom}>
-          <p className={s.lede} data-intro>
-            Topografia, agrimensura, levantamento aéreo e arquitetura — uma mesma leitura técnica do território, do primeiro ponto ao último traço.
-          </p>
+          <div className={s.leftCol}>
+            <p className={s.lede} data-intro>
+              Topografia, agrimensura, levantamento aéreo e arquitetura — uma mesma leitura técnica do território, do primeiro ponto ao último traço.
+            </p>
+            <div className={s.actions} data-intro>
+              <Link to="/servicos" className={s.btnPrimary}>
+                Solicitar orçamento →
+              </Link>
+              {hasWhatsApp() && (
+                <a className={s.btnGhost} href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
+              )}
+            </div>
+          </div>
+
           <button className={s.cue} data-intro onClick={() => scroll.scrollTo('#campo', { offset: 2 })} data-cursor="Descer">
             <span className={s.cueLine} aria-hidden="true" />
-            <span className="mono">Role para descer a cota</span>
+            <span className="mono">Role para baixo</span>
           </button>
 
-          {!reduced && (
+          {useVideo && (
             <div className={s.player} data-intro>
-              <div className={s.sceneRow}>
-                <p className={s.scene} aria-live="off">
+              <div className={s.nowRow}>
+                <p className={s.now}>
                   <span className="mono">
-                    Cena {String(scene + 1).padStart(2, '0')}/{String(heroScenes.length).padStart(2, '0')}
+                    {pad(index + 1)} / {pad(total)}
                   </span>
-                  <b key={sc.label}>{sc.label}</b>
-                  <small key={sc.sub} className="mono">{sc.sub}</small>
+                  <b key={current.id}>{current.label}</b>
                 </p>
-                <button className={s.play} onClick={toggle} aria-label={paused || stalled ? 'Reproduzir filme de abertura' : 'Pausar filme de abertura'} data-cursor={paused || stalled ? 'Play' : 'Pausar'}>
-                  {paused || stalled ? (
+                <button
+                  className={s.play}
+                  onClick={() => pl.current?.toggle()}
+                  aria-label={isPaused ? 'Reproduzir vídeos da abertura' : 'Pausar vídeos da abertura'}
+                  data-cursor={isPaused ? 'Play' : 'Pausar'}
+                  disabled={state === 'failed'}
+                >
+                  {isPaused ? (
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>
                   ) : (
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" /></svg>
                   )}
                 </button>
               </div>
-              <div ref={bar} className={s.bar} aria-hidden="true">
-                {heroScenes.map((h, i) => {
-                  const end = heroScenes[i + 1]?.at ?? FILM
-                  return <i key={h.label} style={{ flexGrow: end - h.at, ['--a' as string]: h.at / FILM, ['--b' as string]: end / FILM }} className={i === scene ? s.segOn : undefined} />
-                })}
+              <div ref={bars} className={s.bars} aria-hidden="true">
+                {heroPlaylist.map((h, i) => (
+                  <i key={h.id} className={i === index ? s.barOn : i < index ? s.barDone : undefined} style={{ ['--k' as string]: i }} />
+                ))}
               </div>
-              {(blocked || stalled) && <p className="mono muted">Toque em ▶ para iniciar o filme.</p>}
+              {state === 'blocked' && <p className="mono muted">Toque na tela para iniciar os vídeos.</p>}
             </div>
           )}
         </div>
         <p className={`mono ${s.disclaimer}`} data-intro>
-          Filme gerado para o projeto · dados e curvas exibidos são ilustrativos
+          Filmes gerados para o projeto · dados e curvas exibidos são ilustrativos
         </p>
       </div>
     </section>
