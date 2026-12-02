@@ -1,0 +1,34 @@
+# Render Blueprint for the topography & land-surveying site (folder: topografia/).
+# The persistent disk keeps the SQLite database and the documents clients upload.
+services:
+  - type: web
+    name: topografia-agrimensura
+    runtime: node
+    rootDir: topografia
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: dados
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22.13.1"
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFY_FROM
+        sync: false
+      - key: TEAM_EMAIL
+        sync: false

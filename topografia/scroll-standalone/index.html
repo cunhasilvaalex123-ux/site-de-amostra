@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Do voo ao projeto — sequência de scroll</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="intro">
+    <h1>Role para baixo</h1>
+    <p>A sequência de imagens avança conforme a rolagem.</p>
+  </header>
+
+  <!-- The track is tall; the stage inside it sticks to the viewport while the track scrolls by -->
+  <section class="sequence" id="sequence" aria-label="Sequência: do voo ao projeto">
+    <div class="sequence__stage">
+      <canvas class="sequence__canvas" id="sequence-canvas" aria-hidden="true"></canvas>
+      <img class="sequence__poster" id="sequence-poster" src="frames/frame-0001.webp" alt="" />
+      <div class="sequence__progress" aria-hidden="true"><span id="sequence-bar"></span></div>
+      <p class="sequence__status" id="sequence-status" role="status">Carregando imagens… 0%</p>
+    </div>
+  </section>
+
+  <footer class="outro">
+    <p>Fim da sequência.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

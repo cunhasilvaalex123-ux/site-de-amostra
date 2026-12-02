@@ -1,0 +1,53 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; background: #18201b; color: #f6f4f0; font-family: system-ui, sans-serif; }
+
+.intro, .outro {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.intro h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0 0 .5rem; }
+
+/* Scroll length of the animation: taller track = slower playback */
+.sequence { position: relative; height: 500vh; }
+@media (max-width: 767px) { .sequence { height: 380vh; } }
+
+.sequence__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sequence__canvas,
+.sequence__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sequence__poster { object-fit: cover; transition: opacity .4s; }
+.sequence__poster.is-hidden { opacity: 0; }
+
+.sequence__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(246,244,240,.12); }
+.sequence__progress span { display: block; height: 100%; width: 0; background: #ff4829; }
+
+.sequence__status {
+  position: absolute; left: 1rem; bottom: 1rem; margin: 0;
+  font: 0.8rem/1 ui-monospace, monospace; color: rgba(246,244,240,.75);
+}
+.sequence__status.is-done { opacity: 0; transition: opacity .6s; }
+
+/* Reduced motion: no pinning; the first frame is shown as a still */
+@media (prefers-reduced-motion: reduce) {
+  .sequence { height: auto; }
+  .sequence__stage { position: relative; height: 70svh; }
+  .sequence__canvas { display: none; }
+  .sequence__poster.is-hidden { opacity: 1; }
+}
