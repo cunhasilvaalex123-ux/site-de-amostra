@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Crosshair, Cuboid, Drone, LandPlot, Satellite, Triangle } from 'lucide-react'
 import Forge from '@/components/ui/forge-hardware-hero'
 import type { ForgeProps } from '@/components/ui/forge-hardware-hero'
@@ -101,15 +101,88 @@ const SPLASH_CSS = `@media (max-width: 1023.98px) {
 // The preview renderer photographs the page right after load with ?capture=1; it gets the settled hero (no splash, no entrance)
 const isCapture = () => typeof window !== 'undefined' && /[?&]capture=1/.test(window.location.search)
 
+/**
+ * The forge is only struck once the page is idle: the bench photo and the instrument cut-outs are decoded, the
+ * brand font is in and the tab is visible. Otherwise a phone is still decoding the embedded images while the
+ * letters are struck, and the strikes stutter past instead of landing one by one. Until then the page shows the
+ * splash's own dark background, so nothing visibly changes.
+ */
+const decode = (src: string) => {
+  const image = new Image()
+
+  image.src = src
+
+  return image.decode().catch(() => undefined)
+}
+
+const whenVisible = () =>
+  document.visibilityState === 'visible'
+    ? Promise.resolve()
+    : new Promise< void >(resolve => {
+        const handle = () => {
+          if (document.visibilityState !== 'visible') return
+          document.removeEventListener('visibilitychange', handle)
+          resolve()
+        }
+
+        document.addEventListener('visibilitychange', handle)
+      })
+
+const usePageReady = (skip: boolean) => {
+  const [ready, setReady] = useState(skip)
+
+  useEffect(() => {
+    if (ready) return
+
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      // One more frame after the heavy work, so the first strike lands on a quiet main thread
+      requestAnimationFrame(() => requestAnimationFrame(() => setReady(true)))
+    }
+
+    const assets = Promise.all([
+      decode(BOARD_SRC_SMALL),
+      decode(BOARD_SRC),
+      ...Object.values(TOOL_SRC).map(decode),
+      document.fonts.load('800 100px Archivo').catch(() => undefined),
+      document.fonts.load('400 11px "Geist Mono"').catch(() => undefined)
+    ])
+
+    // Never hold the page longer than this, whatever the device
+    const timeout = window.setTimeout(finish, 4000)
+
+    assets.then(whenVisible).then(finish)
+
+    return () => window.clearTimeout(timeout)
+  }, [ready])
+
+  return ready
+}
+
+// The forge struck letter by letter at a steadier pace than the original's defaults, so each blow reads on its own
+const SPLASH: ForgeProps['splash'] = { skipBelow: 0, firstStrike: 0.55, strikeEvery: 0.24, hold: 0.85, flight: 1.05 }
+
 export default function Demo() {
   const [capture] = useState(isCapture)
+  const ready = usePageReady(capture)
+
+  // The font faces are declared from the first render, so they load while the images decode
+  if (!ready)
+    return (
+      <>
+        <style>{FONT_CSS + SPLASH_CSS}</style>
+        <div aria-hidden style={{ minHeight: '100dvh', background: '#141414' }} />
+      </>
+    )
 
   return (
     <>
       <style>{FONT_CSS + SPLASH_CSS}</style>
       <Forge
         reducedMotion={capture ? true : undefined}
-        splash={{ skipBelow: 0 }}
+        splash={SPLASH}
         brand={{ name: 'GEOFORMA', href: '#' }}
         nav={{
           links: [
