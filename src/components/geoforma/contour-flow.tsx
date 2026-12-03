@@ -5,7 +5,8 @@ import { createNoise3D } from 'simplex-noise'
  * GEOFORMA closing section: a fluid of particles that flows along the contour lines of a slowly moving terrain.
  * Each particle moves across the slope (perpendicular to the height gradient), so the trails draw the isolines
  * the way a surveyor would; the pointer is a hill pushed into that terrain, and the flow bends around it and is
- * stirred by its movement. Canvas 2D, so it runs on any device; it only animates while the section is on screen.
+ * stirred by its movement. Canvas 2D, so it runs on any device. It loops for as long as the section is on screen
+ * (slower under reduced motion, never frozen) and pauses only once it is scrolled away.
  */
 
 type Props = {
@@ -91,7 +92,8 @@ export default function ContourFlow({ eyebrow, lines, accent, caption }: Props) 
       ctx.lineCap = 'round'
 
       const e = 1.5
-      const speed = 70 * Math.min(dt, 0.05) * 60
+      // A calmer drift when the visitor asked for reduced motion, but the field never stops while it is on screen
+      const speed = 70 * Math.min(dt, 0.05) * 60 * (reduced ? 0.45 : 1)
       const reach = Math.min(w, h) * 0.22 + 80
 
       for (let b = 0; b < 4; b++) {
@@ -135,11 +137,11 @@ export default function ContourFlow({ eyebrow, lines, accent, caption }: Props) 
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
       last = now
       step(dt)
-      if (visible && !reduced) raf = requestAnimationFrame(frame)
+      if (visible) raf = requestAnimationFrame(frame)
     }
 
     const start = () => {
-      if (raf || reduced) return
+      if (raf) return
       last = 0
       raf = requestAnimationFrame(frame)
     }
@@ -149,10 +151,28 @@ export default function ContourFlow({ eyebrow, lines, accent, caption }: Props) 
       raf = 0
     }
 
-    // Reduced motion: the field is drawn once, as a still contour map
-    const still = () => {
-      for (let k = 0; k < 140; k++) step(0.016)
+    // The field is pre-drawn, so the section never opens on an empty canvas
+    const warm = () => {
+      for (let k = 0; k < 90; k++) step(0.016)
     }
+
+    // Backup for embedded viewers where the observer is late or never fires: measure on scroll as well
+    const check = () => {
+      const r = root.getBoundingClientRect()
+      const on = r.bottom > 0 && r.top < window.innerHeight
+      if (on === visible) return
+      visible = on
+      if (on) {
+        setShown(true)
+        start()
+      } else stop()
+    }
+
+    // Watchdog: if the browser dropped the loop (tab switch, webview pause), pick it up again
+    const watchdog = window.setInterval(() => {
+      check()
+      if (visible && !raf) start()
+    }, 1000)
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -182,11 +202,13 @@ export default function ContourFlow({ eyebrow, lines, accent, caption }: Props) 
     }
 
     resize()
-    if (reduced) still()
+    warm()
     io.observe(root)
+    window.addEventListener('scroll', check, { passive: true })
+    check()
     const ro = new ResizeObserver(() => {
       resize()
-      if (reduced) still()
+      warm()
     })
     ro.observe(root)
     root.addEventListener('pointermove', move)
@@ -196,6 +218,8 @@ export default function ContourFlow({ eyebrow, lines, accent, caption }: Props) 
 
     return () => {
       stop()
+      window.clearInterval(watchdog)
+      window.removeEventListener('scroll', check)
       io.disconnect()
       ro.disconnect()
       root.removeEventListener('pointermove', move)
