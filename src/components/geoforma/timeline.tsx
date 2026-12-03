@@ -23,28 +23,40 @@ export default function Timeline() {
 
   useEffect(() => {
     const root = rootRef.current!
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // Entrances are driven by the browser's own visibility observer, so they fire whatever the page height does
+    // above (the scroll story and the 3D section settle their heights after load): content is never left hidden
+    const io = new IntersectionObserver(
+      entries => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          e.target.classList.add('is-on')
+          io.unobserve(e.target)
+        }
+      },
+      { rootMargin: '0px 0px -18% 0px' }
+    )
+    root.querySelectorAll('.gf-tl-head, .gf-tl-step').forEach(el => io.observe(el))
+
+    // The traverse line is drawn by the scroll; positions are re-measured whenever the page changes height
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.gf-tl-head > span > span',
-        { yPercent: 115, skewY: 7 },
-        { yPercent: 0, skewY: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.gf-tl-head', start: 'top 85%' } }
-      )
-
-      // The traverse line is drawn by the scroll, the mark rides its tip
-      gsap.fromTo('.gf-tl-line i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.gf-tl-list', start: 'top 70%', end: 'bottom 65%', scrub: 0.6 } })
-      gsap.fromTo('.gf-tl-mark', { top: '0%' }, { top: '100%', ease: 'none', scrollTrigger: { trigger: '.gf-tl-list', start: 'top 70%', end: 'bottom 65%', scrub: 0.6 } })
-
-      gsap.utils.toArray<HTMLElement>('.gf-tl-step').forEach(step => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: step, start: 'top 72%', toggleActions: 'play none none reverse' } })
-        tl.fromTo(step.querySelector('.gf-tl-num'), { xPercent: -40, opacity: 0, scale: 0.6 }, { xPercent: 0, opacity: 1, scale: 1, duration: 0.9, ease: 'back.out(2.2)' })
-          .fromTo(step.querySelector('.gf-tl-body'), { x: 160, skewX: -14, opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { x: 0, skewX: 0, opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'expo.out' }, 0.05)
-          .fromTo(step.querySelector('.gf-tl-tag'), { y: 20, opacity: 0, rotate: -6 }, { y: 0, opacity: 1, rotate: 0, duration: 0.7, ease: 'back.out(3)' }, 0.35)
-          .add(() => step.classList.add('is-on'), 0.1)
-        tl.eventCallback('onReverseComplete', () => step.classList.remove('is-on'))
-      })
+      if (reduced) return
+      const trigger = { trigger: '.gf-tl-list', start: 'top 70%', end: 'bottom 65%', scrub: 0.6 }
+      gsap.fromTo('.gf-tl-line i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: trigger })
+      gsap.fromTo('.gf-tl-mark', { top: '0%' }, { top: '100%', ease: 'none', scrollTrigger: { ...trigger } })
     }, root)
+    const ro = new ResizeObserver(() => ScrollTrigger.refresh())
+    ro.observe(document.body)
+    const onLoad = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onLoad)
 
-    return () => ctx.revert()
+    return () => {
+      io.disconnect()
+      ro.disconnect()
+      window.removeEventListener('load', onLoad)
+      ctx.revert()
+    }
   }, [])
 
   return (
@@ -84,7 +96,17 @@ const TL_CSS = `
 .gf-tl-eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#ff814d}
 .gf-tl-head{margin-top:14px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(38px,6.6vw,104px);line-height:.9}
 .gf-tl-head>span{display:block;overflow:hidden}
-.gf-tl-head>span>span{display:inline-block}
+.gf-tl-head>span>span{display:inline-block;transform:translateY(115%) skewY(7deg);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.gf-tl-head>span:nth-child(2)>span{transition-delay:.1s}
+.gf-tl-head.is-on>span>span{transform:none}
+.gf-tl-num{opacity:0;transform:translateX(-40%) scale(.6)}
+.gf-tl-body{opacity:0;transform:translateX(160px) skewX(-14deg);clip-path:inset(0 100% 0 0)}
+.gf-tl-tag{opacity:0;transform:translateY(20px) rotate(-6deg)}
+.gf-tl-step .gf-tl-num{transition:opacity .5s ease,transform .9s cubic-bezier(.34,1.56,.64,1),color .6s ease .3s,-webkit-text-stroke-color .6s ease .3s}
+.gf-tl-step .gf-tl-body{transition:opacity .6s ease .05s,transform 1s cubic-bezier(.16,1,.3,1) .05s,clip-path 1s cubic-bezier(.16,1,.3,1) .05s}
+.gf-tl-step .gf-tl-tag{transition:opacity .5s ease .35s,transform .7s cubic-bezier(.34,1.56,.64,1) .35s}
+.gf-tl-step.is-on .gf-tl-num,.gf-tl-step.is-on .gf-tl-body,.gf-tl-step.is-on .gf-tl-tag{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.gf-tl-line i{transform:scaleY(1)}.gf-tl-mark{display:none}}
 .gf-tl-line{position:absolute;left:30px;top:0;bottom:0;width:2px;background:rgba(242,237,228,.1)}
 @media (min-width:768px){.gf-tl-line{left:78px}}
 .gf-tl-line i{position:absolute;inset:0;background:linear-gradient(#ff814d,#ffb08a);transform-origin:top;transform:scaleY(0)}
@@ -97,7 +119,7 @@ const TL_CSS = `
 .gf-tl-step{position:relative;display:grid;grid-template-columns:60px 1fr;gap:18px 22px;align-items:start;padding:34px 0 46px}
 @media (min-width:768px){.gf-tl-step{grid-template-columns:156px 1fr auto;gap:40px;padding:48px 0 64px}}
 .gf-tl-step+.gf-tl-step{border-top:1px solid rgba(242,237,228,.08)}
-.gf-tl-num{position:relative;z-index:1;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:115%;font-size:clamp(44px,7vw,110px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(242,237,228,.35);transition:color .6s ease,-webkit-text-stroke-color .6s ease;background:#141414;padding-bottom:6px}
+.gf-tl-num{position:relative;z-index:1;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:115%;font-size:clamp(44px,7vw,110px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(242,237,228,.35);background:#141414;padding-bottom:6px}
 .gf-tl-step.is-on .gf-tl-num{color:#ff814d;-webkit-text-stroke-color:#ff814d}
 .gf-tl-body h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(24px,3vw,42px);line-height:1}
 .gf-tl-body p{margin-top:14px;max-width:520px;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;color:rgba(242,237,228,.68)}

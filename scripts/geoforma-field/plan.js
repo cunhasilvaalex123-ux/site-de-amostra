@@ -41,6 +41,7 @@ const heights = () => {
   const g = new Float32Array(gw * gh)
   for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) g[j * gw + i] = height(i / K, j / K)
   const shade = new Float32Array(W * H)
+  const slope = (SLOPE = new Float32Array(W * H))
   const sun = [-0.55, -0.55, 0.63] // from the north-west, 40 degrees up
   const sl = Math.hypot(...sun)
   for (let j = 0; j < H; j++)
@@ -51,11 +52,12 @@ const heights = () => {
       const n = [-dzx, -dzy, 1]
       const nl = Math.hypot(...n)
       shade[j * W + i] = clamp((n[0] * sun[0] + n[1] * sun[1] + n[2] * sun[2]) / (nl * sl))
+      slope[j * W + i] = 1 / nl
     }
   return { g, gw, shade }
 }
 
-const cover = (x, y) => {
+const cover = (x, y, trees = true) => {
   const dr = Math.abs(y - riverY(x))
   const wob = (fbm(x / 30, y / 30, 3) - 0.5) * 6
   if (dr < 7 + wob * 0.5) return 'water'
@@ -68,6 +70,7 @@ const cover = (x, y) => {
     const dy = y - hy
     const u = dx * Math.cos(-a) - dy * Math.sin(-a)
     const v = dx * Math.sin(-a) + dy * Math.cos(-a)
+    if (!trees && Math.hypot(u / (hw / 2 + 14), v / (hh / 2 + 11)) < 1 + (noise(x / 6, y / 6) - 0.5) * 0.3) return 'yard'
     if (Math.abs(u) < hw / 2 && Math.abs(v) < hh / 2) return v < 0 ? 'roofA' : 'roofB'
     if (Math.abs(u - 3) < hw / 2 && Math.abs(v - 4) < hh / 2) return 'shadow'
   }
@@ -75,6 +78,7 @@ const cover = (x, y) => {
   if (plot) return plot.kind === 0 ? (Math.sin(plot.v * 1.1) > 0.1 ? 'cropA' : 'cropB') : Math.sin(plot.v * 0.9) > 0.4 ? 'tillA' : 'tillB'
   if (dr < 58 + (fbm(x / 90, y / 90, 3) - 0.5) * 60) return 'forest'
   if (fbm(x / 170 + 9, y / 170 + 4, 4) + (noise(x / 9, y / 9) - 0.5) * 0.06 > 0.63) return 'forest'
+  if (!trees) return 'pasture'
   // Lone trees scattered over the pasture, each with its shadow to the south-east
   const cell = 16
   for (let oy = -1; oy <= 1; oy++)
@@ -112,6 +116,217 @@ const C = {
   tree: hex('#34502a')
 }
 
+
+// ---------- The aerial photo ----------
+const P = {
+  dry: hex('#a99e70'), straw: hex('#c2b384'), green: hex('#77874a'), lush: hex('#5f7a3a'),
+  soil: hex('#9a6548'), soilDk: hex('#7a4a34'), dust: hex('#b58a66'), rut: hex('#8c654a'),
+  water: hex('#2c3529'), waterEdge: hex('#4a4b36'), mud: hex('#6f604a'),
+  soy: hex('#4a6330'), soyLt: hex('#6b7c40'), under: hex('#1c2915')
+}
+const fract = v => v - Math.floor(v)
+
+const photoPixel = (x, y, z, s, kind) => {
+  let col
+  if (kind === 'pasture' || kind === 'yard' || kind === 'verge') {
+    const dr = Math.abs(y - riverY(x))
+    const moist = smooth(140, 30, dr) * 0.7 + smooth(0.62, 0.35, fbm(x / 150 + 7, y / 150, 4)) * 0.5
+    col = mix(P.dry, P.straw, smooth(0.4, 0.75, fbm(x / 70 + 2, y / 70, 4)))
+    col = mix(col, P.green, clamp(moist))
+    col = mix(col, P.lush, smooth(0.6, 0.8, fbm(x / 25 + 1, y / 25 + 3, 3)) * moist * 0.7)
+    // grass tussocks and the grain of the sward
+    col = col.map(v => v * (0.86 + noise(x * 2.2, y * 2.2) * 0.12 + noise(x * 0.9 + 4, y * 0.35) * 0.08))
+    // bare patches of red soil where cattle gather
+    const bare = smooth(0.7, 0.8, fbm(x / 45 + 11, y / 45 + 5, 4))
+    col = mix(col, P.soil, bare * 0.55)
+    // cattle trails, terraced along the contours on the slopes
+    const t = z * 1.15 + (fbm(x / 60, y / 60, 3) - 0.5) * 2.2
+    const d = Math.min(fract(t), 1 - fract(t))
+    const steep = smooth(0.94, 0.82, slopeAt(x, y))
+    const trail = (1 - smooth(0.02, 0.09, d)) * smooth(0.45, 0.62, fbm(x / 90 + 3, y / 90 + 8, 3)) * steep
+    col = mix(col, mix(P.straw, P.soil, 0.4), trail * 0.5)
+    if (kind === 'yard') col = mix(P.soil, P.dust, noise(x / 3, y / 3)).map(v => v * (0.9 + noise(x * 2, y * 2) * 0.15))
+    if (kind === 'verge') col = mix(col, P.dust, 0.45)
+  } else if (kind === 'road') {
+    const rd = Math.min(distToPath(x, y, ROAD), distToPath(x, y, ROAD_SPUR))
+    col = mix(P.dust, P.soil, noise(x / 9, y / 9) * 0.35)
+    const rut = 1 - smooth(0.25, 0.7, Math.abs(rd - 1.25))
+    col = mix(col, P.rut, rut * 0.55)
+    col = mix(col, hex('#c9a27e'), smooth(1, 0, rd) * 0.25)
+    col = col.map(v => v * (0.93 + noise(x * 3, y * 3) * 0.1))
+  } else if (kind.startsWith('crop') || kind.startsWith('till')) {
+    const pl = inPlot(x, y)
+    const head = pl.edge < 9
+    const row = head ? pl.u : pl.v
+    const vigor = fbm(x / 60 + 5, y / 60 + 2, 4)
+    if (pl.kind === 0) {
+      col = mix(P.soy, P.soyLt, smooth(0.35, 0.7, vigor))
+      col = mix(col, P.soil, smooth(0.62, 0.78, fbm(x / 30 + 9, y / 30, 3)) * 0.35)
+      col = col.map(v => v * (0.9 + Math.sin(row * 2.4) * 0.07 + noise(x * 2, y * 2) * 0.08))
+      // sprayer tracks every 24 m
+      const tr = Math.abs(((pl.v % 24) + 24) % 24 - 12)
+      if (!head && tr < 0.9) col = mix(col, P.soil, 0.45)
+      if (head) col = mix(col, P.soyLt, 0.15)
+    } else {
+      col = mix(P.soil, P.soilDk, smooth(0.35, 0.7, vigor))
+      col = mix(col, P.straw, smooth(0.6, 0.75, fbm(x / 20 + 2, y / 20 + 6, 3)) * 0.3) // straw left on the ground
+      col = col.map(v => v * (0.9 + Math.sin(row * 1.7) * 0.08 + noise(x * 2.5, y * 2.5) * 0.08))
+    }
+  } else if (kind === 'water') {
+    const dr = Math.abs(y - riverY(x))
+    col = mix(P.water, P.waterEdge, smooth(2, 7, dr))
+    col = col.map(v => v * (0.95 + noise(x / 5, y / 2) * 0.1))
+    return col // water ignores the hillshade
+  } else if (kind === 'sand') {
+    col = mix(P.mud, P.dust, noise(x / 4, y / 4) * 0.5).map(v => v * (0.92 + noise(x * 2, y * 2) * 0.1))
+  } else {
+    col = P.under.map(v => v * (0.8 + noise(x * 1.3, y * 1.3) * 0.4))
+  }
+  const light = 0.66 + s * 0.48
+  return col.map(v => v * light)
+}
+
+let SLOPE = null
+const slopeAt = (x, y) => SLOPE ? SLOPE[Math.min(H - 1, Math.round(y * K)) * W + Math.min(W - 1, Math.round(x * K))] : 1
+
+// Crowns: every tree drawn as a lit, lumpy dome with its shadow thrown to the south-east
+const CROWNS = [hex('#3f5a2a'), hex('#4b6630'), hex('#566c32'), hex('#34502a'), hex('#5f7036'), hex('#455a2c')]
+const crown = (ctx, x, y, r, base, seed) => {
+  const lobes = 3 + Math.floor(seed * 3)
+  for (let i = 0; i < lobes; i++) {
+    const a = seed * 40 + i * 2.3
+    const rr = r * (i === 0 ? 1 : 0.55 + noise(seed * 9, i) * 0.3)
+    const cx = x + (i === 0 ? 0 : Math.cos(a) * r * 0.45)
+    const cy = y + (i === 0 ? 0 : Math.sin(a) * r * 0.45)
+    const g = ctx.createRadialGradient(cx - rr * 0.38, cy - rr * 0.42, rr * 0.05, cx, cy, rr)
+    const lt = base.map(v => Math.min(255, v * 1.22 + 6))
+    const dk = base.map(v => v * 0.5)
+    g.addColorStop(0, `rgb(${lt})`)
+    g.addColorStop(0.5, `rgb(${base})`)
+    g.addColorStop(0.85, `rgb(${base.map(v => v * 0.72)})`)
+    g.addColorStop(1, `rgb(${dk})`)
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.arc(cx, cy, rr, 0, Math.PI * 2)
+    ctx.fill()
+  }
+}
+
+const trees = () => {
+  const list = []
+  // the forests: a jittered grid of crowns, closer and bigger along the river
+  const step = 4.2
+  for (let y = 0; y < SITE.h; y += step)
+    for (let x = 0; x < SITE.w; x += step) {
+      const tx = x + (noise(x * 0.37 + 1, y * 0.41) - 0.5) * step * 1.3
+      const ty = y + (noise(x * 0.29, y * 0.33 + 7) - 0.5) * step * 1.3
+      if (cover(tx, ty, false) !== 'forest') continue
+      const n = noise(tx * 0.71, ty * 0.67)
+      list.push([tx, ty, 1.8 + n * n * 4.2, n, 0])
+    }
+  // lone trees over the pasture (same seeds as the plan's grid)
+  const cell = 16
+  for (let cy = -1; cy <= SITE.h / cell + 1; cy++)
+    for (let cx = -1; cx <= SITE.w / cell + 1; cx++) {
+      const r = noise(cx * 7.13 + 0.5, cy * 3.71 + 0.5)
+      if (r < 0.74) continue
+      const tx = (cx + noise(cx * 1.9 + 0.3, cy * 2.3 + 0.7)) * cell
+      const ty = (cy + noise(cx * 2.7 + 0.1, cy * 1.3 + 0.9)) * cell
+      if (cover(tx, ty, false) !== 'pasture') continue
+      list.push([tx, ty, 2.6 + (r - 0.74) * 14, r, 1])
+    }
+  // around the house, mango and palm trees
+  for (const [hx, hy] of HOUSES)
+    for (let i = 0; i < 7; i++) {
+      const a = i * 0.9 + hx
+      const d = 16 + noise(i, hx) * 12
+      list.push([hx + Math.cos(a) * d, hy + Math.sin(a) * d * 0.8, 3 + noise(hy, i) * 2.5, noise(i, hy), 1])
+    }
+  return list.sort((a, b) => a[1] - b[1])
+}
+
+const drawPhoto = ctx => {
+  const list = trees()
+  // shadows first, all on one layer so overlaps do not stack up
+  const sh = canvas(W, H)
+  const sctx = sh.getContext('2d')
+  sctx.fillStyle = '#000'
+  for (const [x, y, r, , lone] of list) {
+    const len = lone ? 1.25 : 0.7
+    sctx.beginPath()
+    sctx.ellipse((x + r * len * 0.8) * K, (y + r * len * 0.75) * K, r * K * 1.02, r * K * 0.92, 0.7, 0, Math.PI * 2)
+    sctx.fill()
+  }
+  ctx.globalAlpha = 0.5
+  ctx.drawImage(sh, 0, 0)
+  ctx.globalAlpha = 1
+  for (const [x, y, r, n] of list) {
+    let base = CROWNS[Math.floor(fract(n * 13.7) * CROWNS.length)].map(v => v * (0.85 + fract(n * 7.1) * 0.3))
+    if (fract(n * 91.3) > 0.998) base = hex('#b98a9c') // a flowering ipê
+    if (fract(n * 53.9) > 0.9985) base = hex('#b8a444')
+    crown(ctx, x * K, y * K, r * K, base, fract(n * 3.3))
+  }
+  // the farmhouse and sheds: tiled roofs with a ridge, cast shadows, a little dust around
+  for (const [hx, hy, hw, hh, a] of HOUSES) {
+    ctx.save()
+    ctx.translate(hx * K, hy * K)
+    ctx.rotate(a)
+    const w = hw * K
+    const h = hh * K
+    ctx.fillStyle = 'rgba(10,12,6,.55)'
+    ctx.save()
+    ctx.rotate(-a)
+    ctx.translate(3.2 * K, 3 * K)
+    ctx.rotate(a)
+    ctx.fillRect(-w / 2, -h / 2, w, h)
+    ctx.restore()
+    const lit = ctx.createLinearGradient(0, -h / 2, 0, 0)
+    lit.addColorStop(0, '#c7735a')
+    lit.addColorStop(1, '#b5634a')
+    ctx.fillStyle = lit
+    ctx.fillRect(-w / 2, -h / 2, w, h / 2)
+    ctx.fillStyle = '#7f3f2d'
+    ctx.fillRect(-w / 2, 0, w, h / 2)
+    ctx.strokeStyle = 'rgba(60,25,15,.35)'
+    ctx.lineWidth = 1
+    for (let u = -w / 2 + 2; u < w / 2; u += 2.2) {
+      ctx.beginPath()
+      ctx.moveTo(u, -h / 2)
+      ctx.lineTo(u, h / 2)
+      ctx.stroke()
+    }
+    ctx.fillStyle = '#d99a7d'
+    ctx.fillRect(-w / 2, -1, w, 2)
+    ctx.restore()
+  }
+}
+
+// Lens and print: soft focus, a touch of haze and warmth, vignette, grain
+const grade = src => {
+  const out = canvas(W, H)
+  const o = out.getContext('2d')
+  o.filter = 'blur(0.55px) saturate(0.86) contrast(1.06)'
+  o.drawImage(src, 0, 0)
+  o.filter = 'none'
+  const img = o.getImageData(0, 0, W, H)
+  const d = img.data
+  let seed = 7
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) {
+      const k = (j * W + i) * 4
+      const vx = i / W - 0.5
+      const vy = j / H - 0.5
+      const vig = 1 - (vx * vx + vy * vy) * 0.38
+      const gr = (rnd() - 0.5) * 9
+      d[k] = clamp((d[k] * 0.94 + 14) * vig + gr, 0, 255)
+      d[k + 1] = clamp((d[k + 1] * 0.94 + 13) * vig + gr, 0, 255)
+      d[k + 2] = clamp((d[k + 2] * 0.92 + 14) * vig + gr, 0, 255)
+    }
+  o.putImageData(img, 0, 0)
+  return out
+}
+
 const PAPER = hex('#f5f1e8')
 
 const paint = ({ g, gw, shade }) => {
@@ -128,24 +343,11 @@ const paint = ({ g, gw, shade }) => {
       const s = shade[k]
       const z = g[j * gw + i]
       const kind = cover(x, y)
-      let col
-      if (kind === 'pasture') {
-        const a = fbm(x / 120 + 2, y / 120, 4)
-        col = mix(C.pastureA, C.pastureB, smooth(0.45, 0.7, a + (z - 810) / 120))
-        col = mix(col, C.pastureC, smooth(0.55, 0.3, fbm(x / 40, y / 40, 3)) * 0.6)
-        col = col.map(v => v * (0.88 + noise(x * 1.7, y * 1.7) * 0.14 + noise(x * 0.45, y * 0.45) * 0.1))
-      } else if (kind === 'forest' || kind === 'tree') {
-        const crown = noise(x / 3.2 + 50, y / 3.2) * 0.6 + noise(x / 1.4, y / 1.4 + 9) * 0.4
-        col = C.forest.map(v => v * (0.62 + crown * 0.75))
-      } else {
-        col = C[kind].slice()
-        if (kind === 'water') col = mix(col, hex('#5d7d78'), noise(x / 8, y / 8) * 0.5)
-        col = col.map(v => v * (0.94 + noise(x * 2.3, y * 2.3) * 0.12))
-      }
-      const light = kind === 'water' ? 0.92 + s * 0.15 : 0.4 + s * 0.82
-      before.data[k * 4] = clamp(col[0] * light, 0, 255)
-      before.data[k * 4 + 1] = clamp(col[1] * light, 0, 255)
-      before.data[k * 4 + 2] = clamp(col[2] * light, 0, 255)
+      const pk = cover(x, y, false)
+      const col = photoPixel(x, y, z, s, pk)
+      before.data[k * 4] = clamp(col[0], 0, 255)
+      before.data[k * 4 + 1] = clamp(col[1], 0, 255)
+      before.data[k * 4 + 2] = clamp(col[2], 0, 255)
       before.data[k * 4 + 3] = 255
 
       // The plan: paper, a whisper of relief, hypsometric tint, and the vegetation and water as flat fills
@@ -453,8 +655,11 @@ window.renderPlan = async () => {
   await document.fonts.load(`400 12px "Geist Mono"`)
   const grid = heights()
   const { before, after } = paint(grid)
-  const b = canvas(W, H)
-  b.getContext('2d').putImageData(before, 0, 0)
+  const raw = canvas(W, H)
+  const rctx = raw.getContext('2d')
+  rctx.putImageData(before, 0, 0)
+  drawPhoto(rctx)
+  const b = grade(raw)
   const a = canvas(W, H)
   const actx = a.getContext('2d')
   actx.putImageData(after, 0, 0)
