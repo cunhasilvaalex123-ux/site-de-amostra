@@ -10,7 +10,7 @@ import geistMonoLatin from '@fontsource/geist-mono/files/geist-mono-latin-400-no
 import geistMonoLatin500 from '@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2?url'
 
 /**
- * GEOFORMA demo: the original Forge hero, unchanged, with the GEOFORMA brand and a survey-equipment bench.
+ * GEOFORMA demo: the original Forge hero with the GEOFORMA brand, Portuguese copy and a survey-equipment bench.
  * The fonts (Archivo variable, Geist Mono) are bundled from @fontsource under the family names the component
  * expects; the bench photo and the instrument cut-outs are rendered by scripts/geoforma-bench (npm run bench:render)
  * and embedded as base64, like the original demo.
@@ -59,33 +59,34 @@ const FONT_CSS = `@font-face {
 `
 
 const categories: NonNullable< ForgeProps['categories'] > = {
-  stations: { label: 'Total Stations', icon: Crosshair, href: '#total-stations', blurb: 'Total stations and theodolites.' },
-  gnss: { label: 'GNSS & RTK', icon: Satellite, href: '#gnss-rtk', blurb: 'Receivers, collectors and software.' },
-  levels: { label: 'Levels & Staffs', icon: 'ruler', href: '#levels', blurb: 'Automatic levels and staffs.' },
-  mapping: { label: 'Drones & Scanning', icon: Drone, href: '#drones-scanning', blurb: 'Mapping drones and laser scanners.' },
-  accessories: { label: 'Field Accessories', icon: Triangle, href: '#accessories', blurb: 'Tripods, prisms and field kit.' }
+  stations: { label: 'Estações totais', icon: Crosshair, href: '#estacoes-totais', blurb: 'Estações totais e teodolitos.' },
+  gnss: { label: 'GNSS e RTK', icon: Satellite, href: '#gnss-rtk', blurb: 'Receptores, coletoras e software.' },
+  levels: { label: 'Níveis e miras', icon: 'ruler', href: '#niveis', blurb: 'Níveis automáticos e miras.' },
+  mapping: { label: 'Drones e scanner', icon: Drone, href: '#drones-scanner', blurb: 'Drones de mapeamento e scanner 3D.' },
+  accessories: { label: 'Acessórios de campo', icon: Triangle, href: '#acessorios', blurb: 'Tripés, prismas e bastões.' }
 }
 
 const tools: NonNullable< ForgeProps['tools'] > = {
-  tripod: { name: 'Survey Tripod', category: 'accessories', href: '#survey-tripod', box: TOOL_BOX.tripod, image: TOOL_SRC.tripod },
-  staff: { name: 'Levelling Staff', category: 'levels', href: '#levelling-staff', box: TOOL_BOX.staff, image: TOOL_SRC.staff },
-  theodolite: { name: 'Theodolite', category: 'stations', href: '#theodolite', box: TOOL_BOX.theodolite, image: TOOL_SRC.theodolite },
-  totalstation: { name: 'Total Station', category: 'stations', href: '#total-station', box: TOOL_BOX.totalstation, image: TOOL_SRC.totalstation },
-  gnss: { name: 'GNSS RTK Receiver', category: 'gnss', href: '#gnss-receiver', box: TOOL_BOX.gnss, image: TOOL_SRC.gnss },
-  drone: { name: 'Mapping Drone', category: 'mapping', href: '#mapping-drone', box: TOOL_BOX.drone, image: TOOL_SRC.drone },
-  level: { name: 'Automatic Level', category: 'levels', href: '#automatic-level', box: TOOL_BOX.level, image: TOOL_SRC.level },
-  prism: { name: 'Survey Prism', category: 'accessories', href: '#survey-prism', box: TOOL_BOX.prism, image: TOOL_SRC.prism },
-  collector: { name: 'Data Collector', category: 'gnss', href: '#data-collector', box: TOOL_BOX.collector, image: TOOL_SRC.collector },
-  scanner: { name: '3D Laser Scanner', category: 'mapping', href: '#laser-scanner', box: TOOL_BOX.scanner, image: TOOL_SRC.scanner },
-  laptop: { name: 'Field Workstation', category: 'mapping', href: '#field-workstation', box: TOOL_BOX.laptop, image: TOOL_SRC.laptop }
+  tripod: { name: 'Tripé de alumínio', category: 'accessories', href: '#tripe', box: TOOL_BOX.tripod, image: TOOL_SRC.tripod },
+  staff: { name: 'Mira telescópica', category: 'levels', href: '#mira', box: TOOL_BOX.staff, image: TOOL_SRC.staff },
+  theodolite: { name: 'Teodolito', category: 'stations', href: '#teodolito', box: TOOL_BOX.theodolite, image: TOOL_SRC.theodolite },
+  totalstation: { name: 'Estação total', category: 'stations', href: '#estacao-total', box: TOOL_BOX.totalstation, image: TOOL_SRC.totalstation },
+  gnss: { name: 'Receptor GNSS RTK', category: 'gnss', href: '#receptor-gnss', box: TOOL_BOX.gnss, image: TOOL_SRC.gnss },
+  drone: { name: 'Drone de mapeamento', category: 'mapping', href: '#drone', box: TOOL_BOX.drone, image: TOOL_SRC.drone },
+  level: { name: 'Nível automático', category: 'levels', href: '#nivel-automatico', box: TOOL_BOX.level, image: TOOL_SRC.level },
+  prism: { name: 'Prisma topográfico', category: 'accessories', href: '#prisma', box: TOOL_BOX.prism, image: TOOL_SRC.prism },
+  collector: { name: 'Coletora de dados', category: 'gnss', href: '#coletora', box: TOOL_BOX.collector, image: TOOL_SRC.collector },
+  scanner: { name: 'Scanner a laser 3D', category: 'mapping', href: '#scanner-3d', box: TOOL_BOX.scanner, image: TOOL_SRC.scanner },
+  laptop: { name: 'Notebook de campo', category: 'mapping', href: '#notebook', box: TOOL_BOX.laptop, image: TOOL_SRC.laptop }
 }
 
+// Each tab is a survey service: the instruments it needs lift off the bench and the headline says what the client gets
 const projects: NonNullable< ForgeProps['projects'] > = [
-  { id: 'all', label: 'All tools', icon: 'layout-grid', tools: [], title: ['Build', 'Better', 'Every Day.'] },
-  { id: 'boundary', label: 'Boundary survey', icon: LandPlot, tools: ['totalstation', 'theodolite', 'prism', 'tripod', 'collector', 'gnss'], title: ['Mark the', 'Line,', 'Exactly.'] },
-  { id: 'leveling', label: 'Level a site', icon: 'ruler', tools: ['level', 'staff', 'tripod', 'collector'], title: ['Read the', 'Ground', 'Level.'] },
-  { id: 'aerial', label: 'Aerial mapping', icon: Drone, tools: ['drone', 'gnss', 'collector', 'laptop'], title: ['Map It', 'From', 'Above.'] },
-  { id: 'scan', label: '3D scanning', icon: Cuboid, tools: ['scanner', 'tripod', 'prism', 'gnss', 'laptop'], title: ['Capture', 'Every', 'Surface.'] }
+  { id: 'all', label: 'Todos', icon: 'layout-grid', tools: [], title: ['Precisão', 'em Cada', 'Ponto.'] },
+  { id: 'boundary', label: 'Divisas', icon: LandPlot, tools: ['totalstation', 'theodolite', 'prism', 'tripod', 'collector', 'gnss'], title: ['Limites', 'Definidos', 'no Marco.'] },
+  { id: 'leveling', label: 'Nivelamento', icon: 'ruler', tools: ['level', 'staff', 'tripod', 'collector'], title: ['Cotas', 'Exatas', 'no Terreno.'] },
+  { id: 'aerial', label: 'Mapeamento', icon: Drone, tools: ['drone', 'gnss', 'collector', 'laptop'], title: ['O Terreno', 'Visto de', 'Cima.'] },
+  { id: 'scan', label: 'Scanner 3D', icon: Cuboid, tools: ['scanner', 'tripod', 'prism', 'gnss', 'laptop'], title: ['Cada', 'Superfície', 'em 3D.'] }
 ]
 
 // The preview renderer photographs the page right after load with ?capture=1; it gets the settled hero (no splash, no entrance)
@@ -102,25 +103,25 @@ export default function Demo() {
         brand={{ name: 'GEOFORMA', href: '#' }}
         nav={{
           links: [
-            { label: 'Shop', href: '#shop' },
-            { label: 'Categories', href: '#categories', menu: true },
-            { label: 'Brands', href: '#brands' },
-            { label: 'Deals', href: '#deals' },
-            { label: 'Support', href: '#support' }
+            { label: 'Serviços', href: '#servicos' },
+            { label: 'Equipamentos', href: '#equipamentos', menu: true },
+            { label: 'Projetos', href: '#projetos' },
+            { label: 'Sobre', href: '#sobre' },
+            { label: 'Contato', href: '#contato' }
           ],
-          search: { action: '#search', placeholder: 'Search tools, brands…' },
-          account: { label: 'Account', href: '#account' },
-          cart: { label: 'Cart', href: '#cart' },
+          search: { action: '#busca', placeholder: 'Buscar serviços, equipamentos…' },
+          account: { label: 'Área do cliente', href: '#area-do-cliente' },
+          cart: { label: 'Orçamento', href: '#orcamento' },
           frostAfter: 12
         }}
         copy={{
           eyebrow: 'Topografia • Agrimensura • Geotecnologia',
-          subtext: 'Quality tools, trusted brands, and everything you need to bring your ideas to life — at home or on the job.',
-          primary: { label: 'Shop Tools', href: '#shop' },
-          secondary: { label: 'Explore Categories', href: '#categories' },
-          picker: 'What are you building?',
-          hint: 'Tap any tool to add or remove it',
-          trust: ['Trusted brands', 'Secure checkout', 'Expert support']
+          subtext: 'Levantamento topográfico, georreferenciamento e mapeamento aéreo com equipamentos calibrados e ART em cada entrega — do primeiro marco à planta final.',
+          primary: { label: 'Solicitar orçamento', href: '#orcamento' },
+          secondary: { label: 'Ver serviços', href: '#servicos' },
+          picker: 'Qual é o seu levantamento?',
+          hint: 'Toque em um equipamento para incluir ou remover',
+          trust: ['Com ART', 'Calibração em dia', 'Suporte técnico']
         }}
         categories={categories}
         categoryOrder={['stations', 'gnss', 'levels', 'mapping', 'accessories']}
@@ -132,7 +133,7 @@ export default function Demo() {
           small: BOARD_SRC_SMALL,
           width: 1600,
           height: 1066,
-          alt: 'A workbench with a total station, theodolite, GNSS receiver, mapping drone, automatic level, levelling staff, tripod, prism, data collector, laser scanner and field laptop laid out in rows on a topographic survey sheet'
+          alt: 'Bancada com estação total, teodolito, receptor GNSS, drone de mapeamento, nível automático, mira, tripé, prisma, coletora de dados, scanner a laser e notebook de campo organizados sobre uma planta topográfica'
         }}
       />
     </>

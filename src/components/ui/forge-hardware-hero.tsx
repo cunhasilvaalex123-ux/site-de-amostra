@@ -1103,7 +1103,7 @@ const BoardToolBase = ({ id, inKit, active, order, reduceMotion, onToggle, onAct
             </span>
             <span className='text-fg-ink text-[12.5px] font-semibold'>{tool.name}</span>
             <span className='font-fg-mono text-fg-grey text-[9.5px] tracking-[0.14em] uppercase'>
-              {inKit ? 'In kit' : CATEGORIES[tool.category].label}
+              {inKit ? 'No serviço' : CATEGORIES[tool.category].label}
             </span>
           </m.span>
         )}
@@ -1338,12 +1338,12 @@ const KitDockBase = ({ project, kit, customised, onRemove, onReset }: KitDockPro
 
   // Vars
   const count = kit.length
-  const label = `${count} ${count === 1 ? 'tool' : 'tools'}`
+  const label = `${count} ${count === 1 ? 'equipamento' : 'equipamentos'}`
 
   return (
     <div className='fg-dock flex flex-col gap-4 rounded-[20px] p-3 sm:flex-row sm:items-center sm:gap-5 sm:pl-5'>
       <div className='min-w-0 shrink-0'>
-        <p className='font-fg-mono text-fg-accent text-[10px] tracking-[0.18em] uppercase'>Your kit</p>
+        <p className='font-fg-mono text-fg-accent text-[10px] tracking-[0.18em] uppercase'>Seu levantamento</p>
         {/* Read once per change; the rolling digits below are for the eye only */}
         <span className='sr-only' aria-live='polite'>
           {label} in your kit
@@ -1364,9 +1364,9 @@ const KitDockBase = ({ project, kit, customised, onRemove, onReset }: KitDockPro
               </m.span>
             </AnimatePresence>
           </span>
-          &nbsp;{count === 1 ? 'tool' : 'tools'}&nbsp;·&nbsp;
+          &nbsp;{count === 1 ? 'equipamento' : 'equipamentos'}&nbsp;·&nbsp;
           <span className='text-fg-grey truncate font-normal'>
-            {project.id === 'all' ? 'Your picks' : customised ? 'Customised' : project.label}
+            {project.id === 'all' ? 'Sua seleção' : customised ? 'Personalizado' : project.label}
           </span>
         </p>
       </div>
@@ -1386,7 +1386,7 @@ const KitDockBase = ({ project, kit, customised, onRemove, onReset }: KitDockPro
               <button
                 type='button'
                 onClick={() => onRemove(id)}
-                aria-label={`Remove ${TOOLS[id].name} from your kit`}
+                aria-label={`Remover ${TOOLS[id].name} do levantamento`}
                 title={TOOLS[id].name}
                 className="fg-focus group relative grid size-9 cursor-pointer place-items-center rounded-[10px] bg-white/[0.06] transition-colors after:absolute after:-inset-1 after:content-[''] hover:bg-white/[0.12]"
               >
@@ -1406,7 +1406,7 @@ const KitDockBase = ({ project, kit, customised, onRemove, onReset }: KitDockPro
             </m.li>
           ))}
         </AnimatePresence>
-        {count === 0 && <li className='text-fg-grey text-[13px]'>Tap tools on the bench to build a kit.</li>}
+        {count === 0 && <li className='text-fg-grey text-[13px]'>Toque nos equipamentos da bancada para montar o serviço.</li>}
       </ul>
 
       <div className='flex shrink-0 items-center gap-2'>
@@ -1414,7 +1414,7 @@ const KitDockBase = ({ project, kit, customised, onRemove, onReset }: KitDockPro
           <button
             type='button'
             onClick={onReset}
-            aria-label={`Reset to the ${project.label} kit`}
+            aria-label={`Voltar aos equipamentos de ${project.label}`}
             className='fg-focus text-fg-grey hover:text-fg-ink grid size-11 cursor-pointer place-items-center rounded-[12px] transition-colors'
           >
             <RotateCcw aria-hidden className='size-4' />
@@ -1425,7 +1425,7 @@ const KitDockBase = ({ project, kit, customised, onRemove, onReset }: KitDockPro
           disabled={count === 0}
           className='fg-focus fg-sheen group bg-fg-accent text-fg-on-accent hover:bg-fg-accent-deep relative inline-flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-[12px] px-5 text-[14px] font-semibold transition-colors duration-300 disabled:pointer-events-none disabled:opacity-40 sm:flex-none'
         >
-          <span className='relative'>Add {label} to cart</span>
+          <span className='relative'>Orçar com {label}</span>
           <ArrowRight
             aria-hidden
             className='relative size-4 transition-transform duration-300 group-hover:translate-x-1'
@@ -1970,7 +1970,7 @@ const CategoriesMenu = () => {
         onClick={handleClick}
         className='fg-focus fg-underline text-fg-ink/75 hover:text-fg-ink aria-expanded:text-fg-ink flex cursor-pointer items-center gap-1 rounded-md py-2 text-[14.5px] font-medium transition-colors'
       >
-        Categories
+        Equipamentos
         <ChevronDown aria-hidden className={cn('size-3.5 transition-transform duration-300', open && 'rotate-180')} />
       </button>
 
@@ -1986,7 +1986,7 @@ const CategoriesMenu = () => {
               href='#categories'
               className='fg-focus text-fg-accent border-fg-line mt-1 flex items-center justify-between border-t px-2 pt-3 pb-1.5 text-[13px] font-semibold'
             >
-              All categories
+              Todos os equipamentos
               <ArrowRight aria-hidden className='size-4' />
             </a>
           </m.div>
@@ -2058,7 +2058,7 @@ const SearchField = () => {
         <button
           ref={buttonRef}
           type='submit'
-          aria-label={open ? 'Search' : 'Open search'}
+          aria-label={open ? 'Buscar' : 'Abrir busca'}
           className='fg-focus text-fg-ink/80 hover:text-fg-ink grid size-11 shrink-0 cursor-pointer place-items-center rounded-[12px] transition-colors'
         >
           <Search aria-hidden className='size-[19px]' strokeWidth={1.75} />
@@ -2070,7 +2070,7 @@ const SearchField = () => {
           value={query}
           tabIndex={open ? 0 : -1}
           aria-hidden={!open}
-          aria-label='Search products'
+          aria-label='Buscar serviços e equipamentos'
           placeholder={NAV.search.placeholder}
           onChange={event => setQuery(event.target.value)}
           onBlur={handleBlur}
@@ -2154,7 +2154,7 @@ const Navbar = () => {
         transition={{ duration: 0.6, ease: EASE_OUT }}
         className='fg-inset'
       >
-        <nav aria-label='Main' className='fg-container relative flex h-[76px] items-center gap-6'>
+        <nav aria-label='Principal' className='fg-container relative flex h-[76px] items-center gap-6'>
           <Logo />
 
           <ul className='absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex'>
@@ -2198,7 +2198,7 @@ const Navbar = () => {
               type='button'
               aria-expanded={menuOpen}
               aria-controls={menuOpen ? 'fg-menu' : undefined}
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
               onClick={() => setMenuOpen(value => !value)}
               className='fg-focus border-fg-line text-fg-ink ml-1 grid size-11 cursor-pointer place-items-center rounded-[12px] border lg:hidden'
             >
@@ -2235,7 +2235,7 @@ const Navbar = () => {
                   ))}
               </ul>
               <p className='font-fg-mono text-fg-grey mt-4 mb-2 text-[10.5px] tracking-[0.18em] uppercase'>
-                Categories
+                Equipamentos
               </p>
               <CategoryList onPick={() => setMenuOpen(false)} />
             </div>
@@ -2330,7 +2330,7 @@ const HeroSection = () => {
   }, [project.tools])
 
   return (
-    <section aria-label='Build your kit' className='fg-hero relative isolate'>
+    <section aria-label='Monte seu levantamento' className='fg-hero relative isolate'>
       <WorkshopLight reduceMotion={reduceMotion} finePointer={finePointer} lit={opened} />
       <div className='fg-inset'>
         <div className='fg-container grid grid-cols-[minmax(0,1fr)] gap-10 pt-[calc(var(--fg-nav-space)+28px)] pb-10 lg:min-h-[100svh] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.55fr)] lg:items-center lg:gap-12 lg:pt-[calc(var(--fg-nav-space)+12px)] lg:pb-8 xl:gap-16'>
