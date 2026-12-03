@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Crosshair, Cuboid, Drone, LandPlot, Satellite, Triangle } from 'lucide-react'
 import Forge from '@/components/ui/forge-hardware-hero'
 import FlooLandingScroll from '@/components/ui/floo-landing-scroll'
+import ContourFlow from './contour-flow'
 import type { ForgeProps } from '@/components/ui/forge-hardware-hero'
 import { BOARD_SRC, BOARD_SRC_SMALL, TOOL_BOX, TOOL_SRC } from './assets'
 import fieldSky from './field/sky.webp'
@@ -274,6 +275,13 @@ export default function Demo() {
       />
       {/* The scroll story below the hero: from the field to the office, on the page's own scroll */}
       <FlooLandingScroll still={still} images={{ sky: fieldSky, grass: fieldGrass, rock: fieldRock, rockfg: fieldRockFg }} />
+      {/* Closing: the message for the audience, over particles that flow along the contours of a living terrain */}
+      <ContourFlow
+        eyebrow='Topografia • Agrimensura • Geotecnologia'
+        lines={['Toda grande obra', 'começa com um', 'ponto bem medido.']}
+        accent={2}
+        caption='Antes do concreto, da estrada e da colheita, alguém mediu o chão. A gente transforma território em decisão — e é isso que fica de pé.'
+      />
     </>
   )
 }
