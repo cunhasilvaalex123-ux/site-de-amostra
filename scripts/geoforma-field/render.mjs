@@ -3,7 +3,9 @@
  * as WebP: sky (opaque) and grass (transparent) for the scroll story's hero, rock (opaque) and rockfg
  * (transparent) for its picture panel.
  *
- *   node scripts/geoforma-field/render.mjs [hero|pic]
+ *   node scripts/geoforma-field/render.mjs [hero|pic|plan]
+ *
+ * plan renders the before / after pair (aerial photo and survey plan of the same site) from plan.html.
  */
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -16,7 +18,7 @@ const { chromium } = require('playwright')
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const which = process.argv[2] ?? 'all'
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.woff2': 'font/woff2' }
 
 const server = createServer(async (req, res) => {
   try {
@@ -37,9 +39,16 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: 1200, height: 800 } })
 page.on('console', m => console.log('[page]', m.text()))
 page.on('pageerror', e => console.error('[page error]', e))
-await page.goto(`http://127.0.0.1:${port}/scripts/geoforma-field/index.html`)
-await page.waitForFunction(() => window.fieldReady === true)
-const out = await page.evaluate(w => window.renderField(w), which)
+let out
+if (which === 'plan') {
+  await page.goto(`http://127.0.0.1:${port}/scripts/geoforma-field/plan.html`)
+  await page.waitForFunction(() => window.planReady === true)
+  out = await page.evaluate(() => window.renderPlan())
+} else {
+  await page.goto(`http://127.0.0.1:${port}/scripts/geoforma-field/index.html`)
+  await page.waitForFunction(() => window.fieldReady === true)
+  out = await page.evaluate(w => window.renderField(w), which)
+}
 
 const dir = join(root, 'src/components/geoforma/field')
 await mkdir(dir, { recursive: true })

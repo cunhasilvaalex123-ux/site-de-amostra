@@ -3,6 +3,11 @@ import { Crosshair, Cuboid, Drone, LandPlot, Satellite, Triangle } from 'lucide-
 import Forge from '@/components/ui/forge-hardware-hero'
 import FlooLandingScroll from '@/components/ui/floo-landing-scroll'
 import ContourFlow from './contour-flow'
+import Stats from './stats'
+import Terrain3D from './terrain-3d'
+import BeforeAfter from './before-after'
+import Timeline from './timeline'
+import ContactFooter from './contact-footer'
 import type { ForgeProps } from '@/components/ui/forge-hardware-hero'
 import { BOARD_SRC, BOARD_SRC_SMALL, TOOL_BOX, TOOL_SRC } from './assets'
 import fieldSky from './field/sky.webp'
@@ -275,6 +280,10 @@ export default function Demo() {
       />
       {/* The scroll story below the hero: from the field to the office, on the page's own scroll */}
       <FlooLandingScroll still={still} images={{ sky: fieldSky, grass: fieldGrass, rock: fieldRock, rockfg: fieldRockFg }} />
+      <Stats />
+      <Terrain3D />
+      <BeforeAfter />
+      <Timeline />
       {/* Closing: the message for the audience, over particles that flow along the contours of a living terrain */}
       <ContourFlow
         eyebrow='Topografia • Agrimensura • Geotecnologia'
@@ -282,6 +291,7 @@ export default function Demo() {
         accent={2}
         caption='Antes do concreto, da estrada e da colheita, alguém mediu o chão. A gente transforma território em decisão — e é isso que fica de pé.'
       />
+      <ContactFooter />
     </>
   )
 }
