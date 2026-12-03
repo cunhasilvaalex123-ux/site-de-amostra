@@ -1,13 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Crosshair, Cuboid, Drone, LandPlot, Satellite, Triangle } from 'lucide-react'
 import Forge from '@/components/ui/forge-hardware-hero'
+import FlooLandingScroll from '@/components/ui/floo-landing-scroll'
 import type { ForgeProps } from '@/components/ui/forge-hardware-hero'
 import { BOARD_SRC, BOARD_SRC_SMALL, TOOL_BOX, TOOL_SRC } from './assets'
+import fieldSky from './field/sky.webp'
+import fieldGrass from './field/grass.webp'
+import fieldRock from './field/rock.webp'
+import fieldRockFg from './field/rockfg.webp'
 
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url'
 import archivoLatinExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url'
 import geistMonoLatin from '@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2?url'
 import geistMonoLatin500 from '@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2?url'
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url'
+import jetbrainsLatin from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url'
 
 /**
  * GEOFORMA demo: the original Forge hero with the GEOFORMA brand, Portuguese copy and a survey-equipment bench.
@@ -54,6 +62,33 @@ const FONT_CSS = `@font-face {
   font-weight: 500;
   font-display: swap;
   src: url(${geistMonoLatin500}) format('woff2');
+  unicode-range: ${LATIN};
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(${interLatin}) format('woff2');
+  unicode-range: ${LATIN};
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(${newsreaderLatin}) format('woff2');
+  unicode-range: ${LATIN};
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(${jetbrainsLatin}) format('woff2');
   unicode-range: ${LATIN};
 }
 `
@@ -128,8 +163,24 @@ const whenVisible = () =>
         document.addEventListener('visibilitychange', handle)
       })
 
+// In an embedded viewer the page can load while its frame is still hidden or off screen, and a splash
+// that plays there is over before anyone sees it: wait until the frame actually shows on the screen
+const whenOnScreen = (el: Element | null) =>
+  !el || typeof IntersectionObserver === 'undefined'
+    ? Promise.resolve()
+    : new Promise< void >(resolve => {
+        const io = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return
+          io.disconnect()
+          resolve()
+        })
+
+        io.observe(el)
+      })
+
 const usePageReady = (skip: boolean) => {
   const [ready, setReady] = useState(skip)
+  const gateRef = useRef< HTMLDivElement >(null)
 
   useEffect(() => {
     if (ready) return
@@ -150,15 +201,16 @@ const usePageReady = (skip: boolean) => {
       document.fonts.load('400 11px "Geist Mono"').catch(() => undefined)
     ])
 
-    // Never hold the page longer than this, whatever the device
-    const timeout = window.setTimeout(finish, 4000)
+    // Slow devices wait at most this long for the images; being seen is always waited for
+    const enough = new Promise< void >(resolve => window.setTimeout(resolve, 4000))
 
-    assets.then(whenVisible).then(finish)
-
-    return () => window.clearTimeout(timeout)
+    Promise.race([assets, enough])
+      .then(whenVisible)
+      .then(() => whenOnScreen(gateRef.current))
+      .then(finish)
   }, [ready])
 
-  return ready
+  return [ready, gateRef] as const
 }
 
 // The forge struck letter by letter at a steadier pace than the original's defaults, so each blow reads on its own
@@ -166,14 +218,15 @@ const SPLASH: ForgeProps['splash'] = { skipBelow: 0, firstStrike: 0.55, strikeEv
 
 export default function Demo() {
   const [capture] = useState(isCapture)
-  const ready = usePageReady(capture)
+  const [still] = useState(() => capture || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches))
+  const [ready, gateRef] = usePageReady(capture)
 
   // The font faces are declared from the first render, so they load while the images decode
   if (!ready)
     return (
       <>
         <style>{FONT_CSS + SPLASH_CSS}</style>
-        <div aria-hidden style={{ minHeight: '100dvh', background: '#141414' }} />
+        <div ref={gateRef} aria-hidden style={{ minHeight: '100dvh', background: '#141414' }} />
       </>
     )
 
@@ -219,6 +272,8 @@ export default function Demo() {
           alt: 'Bancada com estação total, teodolito, receptor GNSS, drone de mapeamento, nível automático, mira, tripé, prisma, coletora de dados, scanner a laser e notebook de campo organizados sobre uma planta topográfica'
         }}
       />
+      {/* The scroll story below the hero: from the field to the office, on the page's own scroll */}
+      <FlooLandingScroll still={still} images={{ sky: fieldSky, grass: fieldGrass, rock: fieldRock, rockfg: fieldRockFg }} />
     </>
   )
 }
