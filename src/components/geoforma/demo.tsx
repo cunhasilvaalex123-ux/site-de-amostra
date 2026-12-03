@@ -7,6 +7,7 @@ import Stats from './stats'
 import Terrain3D from './terrain-3d'
 import BeforeAfter from './before-after'
 import Timeline from './timeline'
+import Services from './services/services'
 import ContactFooter from './contact-footer'
 import type { ForgeProps } from '@/components/ui/forge-hardware-hero'
 import { BOARD_SRC, BOARD_SRC_SMALL, TOOL_BOX, TOOL_SRC } from './assets'
@@ -284,6 +285,7 @@ export default function Demo() {
       <Terrain3D />
       <BeforeAfter />
       <Timeline />
+      <Services />
       {/* Closing: the message for the audience, over particles that flow along the contours of a living terrain */}
       <ContourFlow
         eyebrow='Topografia • Agrimensura • Geotecnologia'
