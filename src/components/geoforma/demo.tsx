@@ -89,6 +89,15 @@ const projects: NonNullable< ForgeProps['projects'] > = [
   { id: 'scan', label: 'Scanner 3D', icon: Cuboid, tools: ['scanner', 'tripod', 'prism', 'gnss', 'laptop'], title: ['Cada', 'Superfície', 'em 3D.'] }
 ]
 
+// The original skips the forging splash below 1024px; GEOFORMA plays it at every width, so the
+// wordmark is sized to fit narrow screens and the artifact viewer as well
+const SPLASH_CSS = `@media (max-width: 1023.98px) {
+  .fg-root .fg-splash-word { font-size: min(12.6vw, 140px); }
+}
+@media (max-width: 640px) {
+  .fg-root .fg-splash p { width: 88vw; white-space: normal; text-align: center; line-height: 2; }
+}`
+
 // The preview renderer photographs the page right after load with ?capture=1; it gets the settled hero (no splash, no entrance)
 const isCapture = () => typeof window !== 'undefined' && /[?&]capture=1/.test(window.location.search)
 
@@ -97,9 +106,10 @@ export default function Demo() {
 
   return (
     <>
-      <style>{FONT_CSS}</style>
+      <style>{FONT_CSS + SPLASH_CSS}</style>
       <Forge
         reducedMotion={capture ? true : undefined}
+        splash={{ skipBelow: 0 }}
         brand={{ name: 'GEOFORMA', href: '#' }}
         nav={{
           links: [

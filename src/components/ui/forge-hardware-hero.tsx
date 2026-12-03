@@ -1291,7 +1291,7 @@ const KitBoard = ({ project, kit, preview, active, finePointer, reduceMotion, on
               className='font-fg-mono bg-fg-ink text-fg-page pointer-events-none absolute top-3 right-3 z-30 flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] tracking-[0.14em] uppercase'
             >
               <Eye aria-hidden className='size-3.5' />
-              Preview · {preview.label} · {preview.tools.length} tools
+              Prévia · {preview.label} · {preview.tools.length} {preview.tools.length === 1 ? 'equipamento' : 'equipamentos'}
             </m.p>
           )}
         </AnimatePresence>
