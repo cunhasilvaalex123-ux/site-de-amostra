@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>GEOFORMA bench renderer</title>
+    <style>
+      @font-face {
+        font-family: 'Archivo';
+        font-weight: 400 900;
+        font-stretch: 100% 125%;
+        src: url('/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Geist Mono';
+        src: url('/node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2') format('woff2');
+      }
+      html, body { margin: 0; background: #111; }
+      canvas { display: block; max-width: 100%; height: auto; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module" src="./scene.js"></script>
+  </body>
+</html>
