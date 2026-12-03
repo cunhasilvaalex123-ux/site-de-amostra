@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 dist-static
 dist-preview
+
+# Demo video (deliverable, not source)
+geoforma-demo.mp4
