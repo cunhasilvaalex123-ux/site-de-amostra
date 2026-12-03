@@ -387,7 +387,7 @@ const Chapter = ({ word, n, line, sub }: { word: string; n: string; line: string
     const ctx = gsap.context(() => {
       if (reduced) return
       const st = { trigger: root, start: 'top bottom', end: 'bottom top', scrub: 0.5 }
-      gsap.fromTo('.gf-sv-word', { xPercent: 18 }, { xPercent: -22, ease: 'none', scrollTrigger: st })
+      gsap.fromTo('.gf-sv-word', { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger: st })
       gsap.fromTo('.gf-sv-word b', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: root, start: 'top 85%', end: 'center 40%', scrub: 0.5 } })
     }, root)
     return () => {
@@ -465,7 +465,7 @@ const SV_CSS = `
 .gf-sv-head[data-shown] .gf-sv-intro{opacity:1;transform:none}
 
 .gf-sv-chap{border-top:1px solid rgba(242,237,228,.08)}
-.gf-sv-word{position:relative;white-space:nowrap;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.05em;font-size:clamp(90px,19vw,330px);line-height:.8;will-change:transform}
+.gf-sv-word{position:relative;white-space:nowrap;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.05em;font-size:clamp(34px,8vw,170px);line-height:.85;width:max-content;margin:0 auto;will-change:transform}
 .gf-sv-word span{color:transparent;-webkit-text-stroke:1.5px rgba(242,237,228,.22)}
 .gf-sv-word b{position:absolute;left:0;top:0;color:#ff814d;font-weight:inherit;clip-path:inset(0 100% 0 0)}
 .gf-sv-chap-line{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:clamp(24px,3vw,44px);letter-spacing:-.02em;line-height:1;text-wrap:balance;opacity:0;transform:translateY(30px);transition:all 1s cubic-bezier(.16,1,.3,1)}
