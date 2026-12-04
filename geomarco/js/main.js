@@ -654,6 +654,8 @@
       }
       // compatibilidade Leaflet.draw 1.0.4 × Leaflet 1.9 (evita aviso de função depreciada)
       if (L.LineUtil && L.LineUtil.isFlat) { L.LineUtil._flat = L.LineUtil.isFlat; if (L.Polyline) L.Polyline._flat = L.LineUtil.isFlat; }
+      // no toque, o Leaflet 1.9 já gera o clique: o tratador de toque do Leaflet.draw duplicava o evento e apagava o 1º canto ao fechar
+      if (L.Draw && L.Draw.Polyline) L.Draw.Polyline.prototype._onTouch = L.Util.falseFn;
       const { lat, lng } = CFG.empresa.sede;
       map = L.map("mapa", { zoomControl: true, tap: true }).setView([lat, lng], 15);
       const satelite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
