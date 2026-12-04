@@ -1,6 +1,7 @@
 import json, sys, subprocess
 d = json.load(open('frames.json'))
 fr = d['frames']; fim = d['fim']
+if len(sys.argv) > 2: fim = fr[0][1] + float(sys.argv[2])
 saida = sys.argv[1] if len(sys.argv) > 1 else 'demo.mp4'
 with open('lista.txt', 'w') as f:
     for i, (nome, ts) in enumerate(fr):
