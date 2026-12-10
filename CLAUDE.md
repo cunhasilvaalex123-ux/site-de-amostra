@@ -34,6 +34,19 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 - TROCAR O ENGENHEIRO GENÉRICO PELA FOTO REAL DO PROFISSIONAL DA M3T (pendente: foto em alta, fundo removido, autorização de uso de imagem).
 - Adaptar à identidade da M3T: azul-marinho + verde do logo, curvas de nível, slogan "A Medida certa para avanços precisos".
 
+## DECISÃO 4 — ANIMAÇÕES DO SITE "GEOFORMA" VÃO PARA O SITE DA M3T
+- ORIGEM: https://geoforma.onrender.com (React + Three.js/WebGL; bundle compilado salvo em `media-source/referencias/geoforma/` + capturas `sheet-0..4.jpg`). O código-fonte original NÃO está aqui: reconstruir a partir do bundle e das capturas.
+- REAPROVEITAR:
+  1. ANIMAÇÃO DE ABERTURA (letras do nome acendendo com brilho, uma a uma, sobre fundo escuro) → com o nome M3T. [Pendente: o dono começou a dizer "eu só não quero que..." — confirmar o que ele não quer.]
+  2. CENA 3D DO DRONE (levantamento aéreo): drone sobrevoa o terreno com cone de captura → nuvem de pontos colorida → curvas de nível → "planta pronta". Contadores (altitude, pontos, fotos, GSD). Avança com a rolagem.
+  3. CENA 3D DOS SATÉLITES (georreferenciamento / "medição da Terra"): satélites GNSS → marcos com coordenadas → perímetro fechado → "imóvel certificado SIGEF/INCRA". Contadores (satélites, solução FLOAT→FIX RTK, precisão, marcos).
+- CRIAR NO MESMO ESTILO UMA CENA PARA CADA SERVIÇO QUE FALTA:
+  - TOPOGRAFIA: estação total/GNSS medindo pontos → planialtimétrico/curvas (pode usar também a "locação de obra" do GeoForma).
+  - BATIMETRIA: BARCO NA ÁGUA EMITINDO FEIXES/LASERS DE SONAR PARA O FUNDO → fundo do rio/reservatório revelado → curvas batimétricas/volume. (DESTAQUE — "uma das poucas da região".)
+  - LEVANTAMENTO HÍBRIDO: várias técnicas juntas no mesmo terreno (GNSS + estação total + drone + scanner) se fundindo num só modelo.
+  - LASER SCANNER 3D: scanner no tripé girando e "pintando" uma estrutura (barragem/usina) com nuvem de pontos → modelo 3D.
+- Adaptar às cores da M3T (azul-marinho + verde), não o laranja do GeoForma. Respeitar prefers-reduced-motion, desempenho no celular (fallback leve) e textos dos estudos `docs/servicos/`.
+
 ## DECISÃO 3 — MASCOTE FORMIGUINHA NO BOTÃO DO WHATSAPP
 - A FORMIGUINHA (chapéu de palha, camisa azul com logo M3T, calça jeans, botina) É O MASCOTE OFICIAL DA M3T. Arquivo com fundo transparente: `media-source/m3t/site-atual/assets/mascote.png` (294×609 — pedir original em alta). Referência enviada: `media-source/m3t/mascote-referencia-whatsapp.jpg`.
 - USO: JUNTO AO BOTÃO FLUTUANTE DO WHATSAPP — a formiguinha aparece com um BALÃO DE FALA em cima dela ("Fale com o Renato!", "Entre em contato com a gente", "Pede seu orçamento aqui?"...), com animação sutil (entrada, aceno/respiração), balão que pode ser fechado, sem atrapalhar no celular, respeitando prefers-reduced-motion.
