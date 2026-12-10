@@ -14,7 +14,7 @@ const erros = []
 page.on('console', m => m.type() === 'error' && erros.push(m.text()))
 page.on('pageerror', e => erros.push(String(e)))
 await page.goto(`http://localhost:${porta}/cenas.html?cena=${cena}`)
-await page.waitForSelector('body[data-ready="1"]', { timeout: 60000 })
+await page.waitForSelector('body[data-ready="1"]', { timeout: 60000 }).catch(e => { console.log('NÃO CARREGOU:\n' + erros.join('\n')); process.exit(1) })
 for (const p of [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1]) {
   await page.evaluate(v => window.setP(v), p)
   await page.waitForTimeout(700)
