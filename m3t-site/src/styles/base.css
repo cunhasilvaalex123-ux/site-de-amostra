@@ -1,0 +1,178 @@
+/* =====================================================================
+   BASE — cores, tipografia e peças comuns do site da M3T
+   Para trocar uma cor da marca no site todo, mude a variável aqui.
+   ===================================================================== */
+:root {
+  /* cores do logo */
+  --navy: #033968;
+  --green: #258d19;
+  /* derivadas */
+  --navy-900: #061726; /* fundo das cenas e seções escuras */
+  --navy-800: #0a2238;
+  --navy-700: #0f3050;
+  --green-lit: #5bd14a; /* verde do logo aceso, para fundo escuro */
+  --cyan: #4fd1e8; /* água, sinais, laser */
+  --paper: #eef3f5; /* papel de planta: branco frio */
+  --paper-2: #e2eaee;
+  --ink: #0b2236;
+  --ink-2: #48607a;
+  --line: rgba(3, 57, 104, 0.14);
+  --line-dark: rgba(238, 245, 247, 0.14);
+  --white: #ffffff;
+  --whats: #1fa855;
+
+  --f-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --wrap: min(1240px, 100% - 2 * var(--gutter));
+  --gutter: clamp(18px, 4vw, 48px);
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+body {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-variation-settings: 'wdth' 100;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 3px solid var(--green-lit);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+/* ---------- títulos de seção: largos (wdth 112–125), como letreiro de planta */
+.titulo-secao {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-stretch: 118%;
+  font-variation-settings: 'wdth' 118;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+}
+.lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.escuro {
+  background: var(--navy-900);
+  color: #e8f0f4;
+}
+.escuro .lead {
+  color: #a9bccb;
+}
+
+/* ---------- botões */
+.btn {
+  --bg: var(--navy);
+  --fg: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.btn--whats {
+  --bg: var(--whats);
+}
+.btn--verde {
+  --bg: var(--green);
+}
+.btn--claro {
+  --bg: #fff;
+  --fg: var(--navy);
+}
+.btn--contorno {
+  --bg: transparent;
+  --fg: currentColor;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
