@@ -56,6 +56,14 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 - LOGO DA M3T: USAR A LOGO ORIGINAL DA M3T (a mesma do PDF/site atual: `media-source/m3t/site-atual/assets/logo-m3t.png`). Não redesenhar. Pedir versão vetorial (SVG/AI/PDF) para nitidez.
 - LOGOS DOS CLIENTES NA SEÇÃO "CASES": USO AUTORIZADO (COPASA, Fundação Renova — como cliente histórico, TJMG, CEMIG, CSN, Ster Engenharia, Ello Ambiental, Toledo Mineração, Imobiliária São Bernardo).
 
+## DECISÃO 5 — A "PRÉVIA" É O SITE DE VERDADE (APRESENTAÇÃO AO CLIENTE NA SEXTA)
+- NÃO É RASCUNHO: QUALIDADE FINAL, NO NÍVEL DO QUE FOI ESTUDADO. Depois recebe atualizações conforme o cliente pedir.
+- SITE ABERTO A MODIFICAÇÕES: código organizado, textos/serviços/contatos/perguntas do formulário em arquivos de configuração fáceis de editar, componentes reaproveitáveis, documentação de como alterar.
+- FOTO DO RENATO NA ABERTURA (no lugar do engenheiro genérico): `media-source/m3t/renato/renato-original.jpg` (selfie com boné M3T, camisa azul, paisagem de montanhas ao fundo) → recortar sem fundo.
+- ORÇAMENTO = CHECKLIST SEM PREÇO: o cliente só DIGITA nome, WhatsApp e localização; TODO O RESTO É MARCAÇÃO (checklist/opções clicáveis) com as perguntas de cada serviço tiradas dos estudos (`docs/servicos/00-indice-e-revisao.md`, seção 6 — campos do formulário). Resultado vai pronto para o WhatsApp do Renato. Nenhum preço.
+- ANIMAÇÕES: as do GeoForma (abertura, drone, satélites) + NOVAS no mesmo padrão para cada serviço (barco de batimetria medindo com feixes, etc.), também na área de orçamento/serviços.
+- INCLUIR TUDO O QUE FOI COMBINADO: carrossel, orçamento, mascote com balão no WhatsApp, logos (M3T original + cases), abertura com a foto, cenas 3D dos 6 serviços, conteúdo dos estudos, WhatsApp correto.
+
 ## REGRAS PERMANENTES
 - Nunca inventar dados da M3T (CNPJ, CREA, equipamentos, números, clientes, prazos, preços). Pendências → perguntar.
 - Fundação Renova = cliente histórico (extinta em 2025).
