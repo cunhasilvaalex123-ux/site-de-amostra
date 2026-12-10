@@ -5,7 +5,8 @@
 ## CLIENTE (FECHADO NA PALESTRA — PRIMEIRO SITE OFICIAL)
 - M3T Engenharia e Agrimensura (antiga Mensur, desde 2013), Mantena-MG. Domínio já existente: **m3t.com.br** (manter).
 - Contato: Renato — WhatsApp (31) 99866-9491 → `5531998669491` | renato@m3t.com.br | Rua Hayda de Souza 195, Santos Prates I, Mantena-MG.
-- ⚠️ O site atual tem o link do WhatsApp ERRADO (`5531988669491`). No site novo usar SEMPRE `5531998669491`.
+- **WHATSAPP DOS BOTÕES (DECIDIDO PELO DONO EM 10/12/2026): (31) 99174-5368 → `5531991745368`.** Todos os botões/links de WhatsApp do site novo (orçamento, mascote, CTAs, cards) vão para esse número. Fica em `m3t-site/src/config/empresa.ts`.
+- ⚠️ O site atual tem o link do WhatsApp ERRADO (`5531988669491`). O número (31) 99866-9491 do Renato aparece nos marcos de concreto da M3T.
 - Material: `media-source/m3t/` (PDF, imagens, cópia do site atual). Pesquisa: `reports/Base de conhecimento M3T topografia.md`, `research_notes/`, `docs/servicos/`.
 
 ## "NOSSOS SERVIÇOS" — O OURO DO SITE (NESTA ORDEM)
@@ -50,7 +51,7 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 ## DECISÃO 3 — MASCOTE FORMIGUINHA NO BOTÃO DO WHATSAPP
 - A FORMIGUINHA (chapéu de palha, camisa azul com logo M3T, calça jeans, botina) É O MASCOTE OFICIAL DA M3T. Arquivo com fundo transparente: `media-source/m3t/site-atual/assets/mascote.png` (294×609 — pedir original em alta). Referência enviada: `media-source/m3t/mascote-referencia-whatsapp.jpg`.
 - USO: JUNTO AO BOTÃO FLUTUANTE DO WHATSAPP — a formiguinha aparece com um BALÃO DE FALA em cima dela ("Fale com o Renato!", "Entre em contato com a gente", "Pede seu orçamento aqui?"...), com animação sutil (entrada, aceno/respiração), balão que pode ser fechado, sem atrapalhar no celular, respeitando prefers-reduced-motion.
-- Clique na formiguinha/balão → WhatsApp do Renato `5531998669491`.
+- Clique na formiguinha/balão → WhatsApp dos botões `5531991745368`.
 
 ## LOGOS (AUTORIZADO PELO DONO DO PROJETO EM 10/12/2026)
 - LOGO DA M3T: USAR A LOGO ORIGINAL DA M3T (a mesma do PDF/site atual: `media-source/m3t/site-atual/assets/logo-m3t.png`). Não redesenhar. Pedir versão vetorial (SVG/AI/PDF) para nitidez.
@@ -68,3 +69,6 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 - Nunca inventar dados da M3T (CNPJ, CREA, equipamentos, números, clientes, prazos, preços). Pendências → perguntar.
 - Fundação Renova = cliente histórico (extinta em 2025).
 - Prazos legais e normas: usar só o que está verificado na base de conhecimento; marcar [VERIFICAR] o resto.
+
+## SITE NOVO — ONDE ESTÁ
+- Código: `m3t-site/` (Vite + React + TS + three + GSAP). Textos, serviços, perguntas do orçamento, contatos: `m3t-site/src/config/`. Cenas 3D: `m3t-site/src/scenes/`. Guia de edição: `m3t-site/README.md`. Pendências a confirmar com a M3T: `m3t-site/PENDENCIAS.md`.
