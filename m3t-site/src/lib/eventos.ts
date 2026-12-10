@@ -15,4 +15,4 @@ export const aoAbrirOrcamento = (fn: (slug?: string) => void) => {
 export const reduzMovimento = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Caminho de arquivo em public/ respeitando a base do site */
-export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
+export const asset = (p: string) => (p.startsWith("data:") ? p : `${import.meta.env.BASE_URL}${p}`)
