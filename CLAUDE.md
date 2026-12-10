@@ -1,0 +1,35 @@
+# MEMÓRIA DO PROJETO — SITE OFICIAL DA M3T ENGENHARIA E AGRIMENSURA
+
+> Lido automaticamente pelo Claude em toda sessão neste repositório. Decisões do dono do projeto.
+
+## CLIENTE (FECHADO NA PALESTRA — PRIMEIRO SITE OFICIAL)
+- M3T Engenharia e Agrimensura (antiga Mensur, desde 2013), Mantena-MG. Domínio já existente: **m3t.com.br** (manter).
+- Contato: Renato — WhatsApp (31) 99866-9491 → `5531998669491` | renato@m3t.com.br | Rua Hayda de Souza 195, Santos Prates I, Mantena-MG.
+- ⚠️ O site atual tem o link do WhatsApp ERRADO (`5531988669491`). No site novo usar SEMPRE `5531998669491`.
+- Material: `media-source/m3t/` (PDF, imagens, cópia do site atual). Pesquisa: `reports/Base de conhecimento M3T topografia.md`, `research_notes/`, `docs/servicos/`.
+
+## "NOSSOS SERVIÇOS" — O OURO DO SITE (NESTA ORDEM)
+1. TOPOGRAFIA
+2. GEORREFERENCIAMENTO RURAL E URBANO
+3. LEVANTAMENTO AÉREO (drones)
+4. LEVANTAMENTO BATIMÉTRICO — DESTAQUE: A M3T É UMA DAS ÚNICAS DA REGIÃO QUE FAZ
+5. LEVANTAMENTO HÍBRIDO
+6. LASER SCANNER 3D
+Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
+
+## DECISÃO 1 — O SISTEMA DE ORÇAMENTO DO GEOMARCO VAI PARA O SITE DA M3T
+- ORIGEM: https://geomarco-chi6.onrender.com (código salvo em `media-source/referencias/geomarco/`; lógica em `js/main.js` → `calcularOrcamento`, `linkWhats`; dados em `js/config.js`).
+- REAPROVEITAR O FLUXO: O CLIENTE ESCOLHE O SERVIÇO, INFORMA ÁREA/TAMANHO DO TERRENO (m², ha, alqueire), DESENHA NO MAPA SE QUISER, CARACTERÍSTICAS, LOCAL, NOME, CIDADE E WHATSAPP → TUDO VAI PRONTO PARA O WHATSAPP DO PROFISSIONAL DA M3T.
+- **SEM PREÇOS. NENHUM VALOR, FAIXA, ESTIMATIVA OU "A PARTIR DE" APARECE NO SITE.** QUEM DÁ O PREÇO É O PROFISSIONAL, PELO WHATSAPP. REMOVER tabela de preços, `cobranca`, faixa estimada, detalhamento do cálculo e qualquer texto que fale em "estimativa de preço". Prazos também não são prometidos sem confirmação da M3T.
+- Serviços do formulário = os 6 serviços da M3T (não os do GeoMarco).
+
+## DECISÃO 2 — ANIMAÇÃO DE ENTRADA DO SITE "TOPOGRAFIA E AGRIMENSURA"
+- ORIGEM: https://topografia-agrimensura.onrender.com (Next.js; código-fonte NÃO está neste repositório — reconstruir a partir da referência `media-source/referencias/topografia-agrimensura/abertura-sequencia.jpg`).
+- REAPROVEITAR: abertura com o texto TOPOGRAFIA / AGRIMENSURA em contorno que se preenche → hero com O PROFISSIONAL RECORTADO (SEM FUNDO) NA FRENTE DO TÍTULO GRANDE.
+- TROCAR O ENGENHEIRO GENÉRICO PELA FOTO REAL DO PROFISSIONAL DA M3T (pendente: foto em alta, fundo removido, autorização de uso de imagem).
+- Adaptar à identidade da M3T: azul-marinho + verde do logo, curvas de nível, slogan "A Medida certa para avanços precisos".
+
+## REGRAS PERMANENTES
+- Nunca inventar dados da M3T (CNPJ, CREA, equipamentos, números, clientes, prazos, preços). Pendências → perguntar.
+- Fundação Renova = cliente histórico (extinta em 2025).
+- Prazos legais e normas: usar só o que está verificado na base de conhecimento; marcar [VERIFICAR] o resto.
