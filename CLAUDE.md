@@ -34,6 +34,11 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 - TROCAR O ENGENHEIRO GENÉRICO PELA FOTO REAL DO PROFISSIONAL DA M3T (pendente: foto em alta, fundo removido, autorização de uso de imagem).
 - Adaptar à identidade da M3T: azul-marinho + verde do logo, curvas de nível, slogan "A Medida certa para avanços precisos".
 
+## DECISÃO 3 — MASCOTE FORMIGUINHA NO BOTÃO DO WHATSAPP
+- A FORMIGUINHA (chapéu de palha, camisa azul com logo M3T, calça jeans, botina) É O MASCOTE OFICIAL DA M3T. Arquivo com fundo transparente: `media-source/m3t/site-atual/assets/mascote.png` (294×609 — pedir original em alta). Referência enviada: `media-source/m3t/mascote-referencia-whatsapp.jpg`.
+- USO: JUNTO AO BOTÃO FLUTUANTE DO WHATSAPP — a formiguinha aparece com um BALÃO DE FALA em cima dela ("Fale com o Renato!", "Entre em contato com a gente", "Pede seu orçamento aqui?"...), com animação sutil (entrada, aceno/respiração), balão que pode ser fechado, sem atrapalhar no celular, respeitando prefers-reduced-motion.
+- Clique na formiguinha/balão → WhatsApp do Renato `5531998669491`.
+
 ## LOGOS (AUTORIZADO PELO DONO DO PROJETO EM 10/12/2026)
 - LOGO DA M3T: USAR A LOGO ORIGINAL DA M3T (a mesma do PDF/site atual: `media-source/m3t/site-atual/assets/logo-m3t.png`). Não redesenhar. Pedir versão vetorial (SVG/AI/PDF) para nitidez.
 - LOGOS DOS CLIENTES NA SEÇÃO "CASES": USO AUTORIZADO (COPASA, Fundação Renova — como cliente histórico, TJMG, CEMIG, CSN, Ster Engenharia, Ello Ambiental, Toledo Mineração, Imobiliária São Bernardo).
