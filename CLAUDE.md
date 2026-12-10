@@ -34,6 +34,10 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 - TROCAR O ENGENHEIRO GENÉRICO PELA FOTO REAL DO PROFISSIONAL DA M3T (pendente: foto em alta, fundo removido, autorização de uso de imagem).
 - Adaptar à identidade da M3T: azul-marinho + verde do logo, curvas de nível, slogan "A Medida certa para avanços precisos".
 
+## LOGOS (AUTORIZADO PELO DONO DO PROJETO EM 10/12/2026)
+- LOGO DA M3T: USAR A LOGO ORIGINAL DA M3T (a mesma do PDF/site atual: `media-source/m3t/site-atual/assets/logo-m3t.png`). Não redesenhar. Pedir versão vetorial (SVG/AI/PDF) para nitidez.
+- LOGOS DOS CLIENTES NA SEÇÃO "CASES": USO AUTORIZADO (COPASA, Fundação Renova — como cliente histórico, TJMG, CEMIG, CSN, Ster Engenharia, Ello Ambiental, Toledo Mineração, Imobiliária São Bernardo).
+
 ## REGRAS PERMANENTES
 - Nunca inventar dados da M3T (CNPJ, CREA, equipamentos, números, clientes, prazos, preços). Pendências → perguntar.
 - Fundação Renova = cliente histórico (extinta em 2025).
