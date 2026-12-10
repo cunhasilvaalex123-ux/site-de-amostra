@@ -27,7 +27,7 @@
 - [x] **Validação SNCR no SIGEF**: lida na fonte [7].
 - [x] **Usucapião rural e certificação**: Nota Técnica INCRA 3448/2021 lida [8].
 - [x] **Lei 10.267/2001 e Decreto 4.449/2002**: base confirmada nos manuais oficiais [2][4]; texto do decreto no Planalto não lido.
-- [ ] **Decreto 12.689/2025** (parcial): conteúdo por fontes secundárias e notícia do MDA; data exata (21/10 ou 21/11/2029) [VERIFICAR] [13][14].
+- [ ] **Decreto 12.689/2025** (parcial): conteúdo por fontes secundárias e notícia do MDA; data exata (21/10 ou 21/11/2029) [VERIFICAR] [13][14]. **No site, escrever só "até 2029".**
 - [ ] **Liminar de 07/05/2026** (parcial): existência, corte de 100/101 ha e Nota Técnica IRIB 01/2026 por trechos; **sem notícia de decisão do TRF-1 ou sentença até dez/2026** [15][16][18].
 - [x] **Dispensa de anuência dos confrontantes**: corrigida para Lei 13.838/2019 (§ 13 do art. 176); divergência de aplicação e Provimento CNJ 195/2025 registrados [21][22][23][24].
 - [x] **Retificação (art. 213)**: herdado das notas, com notificação em 15 dias [26].
@@ -388,7 +388,7 @@ Até dez/2026 **não foi encontrada norma federal que obrigue o georreferenciame
 - Responsável técnico **credenciado no INCRA**, possivelmente desde antes de 2013, se "GIX" for o código de credenciado de três caracteres [2] [CONFIRMAR COM A M3T].
 - Marcos próprios com código ("M3T – GIX – M 0208") como prova visível de método [CONFIRMAR COM A M3T].
 - Atuação rural e urbana com o mesmo time: certificação SIGEF, retificação, usucapião, desmembramento, Reurb [CONFIRMAR COM A M3T].
-- Clientes institucionais exibidos (COPASA, CEMIG, CSN, TJMG, Toledo Mineração, Ster Engenharia, Ello Ambiental, Imobiliária São Bernardo; Fundação Renova como cliente histórico, extinta em 2025). Usar como "empresas e instituições atendidas", sem afirmar que contrataram georreferenciamento [CONFIRMAR COM A M3T].
+- Clientes institucionais exibidos (COPASA, CEMIG, CSN, TJMG, Toledo Mineração, Ster Engenharia, Ello Ambiental, Imobiliária São Bernardo; Fundação Renova como cliente histórico, extinta em 2025). Usar como "empresas e instituições atendidas" (logos autorizados em 10/12/2026), sem afirmar que contrataram georreferenciamento [CONFIRMAR COM A M3T].
 - Localização na divisa MG–ES [CONFIRMAR COM A M3T se atua e tem registro profissional também no ES].
 - Uso de drone com habilitação no Ministério da Defesa e ANAC para apoio ao georreferenciamento [2] [CONFIRMAR COM A M3T].
 
@@ -530,7 +530,7 @@ Alternativa: `Certificação SIGEF/INCRA e Georreferenciamento | M3T`
 7. **Prazos típicos** e se aceita publicá-los (decisão do dono: não prometer prazo sem confirmação).
 8. **Cartórios e comarcas** com que trabalha (Mantena, Barra de São Francisco etc.) e exigências locais típicas para averbação.
 9. **Cases** publicáveis: sobreposição resolvida, inventário destravado, desmembramento familiar (sem dados pessoais).
-10. **Autorização de uso das marcas** dos clientes.
+10. ~~Autorização de uso das marcas~~: **resolvido** (logos autorizados pelo dono do projeto em 10/12/2026). Resta saber quais clientes contrataram georreferenciamento e se isso pode ser dito.
 11. **Atuação em perícia** (demarcatória, divisória, usucapião) e como descrever.
 12. **Fotos reais**: marcos com plaqueta, equipe em campo, receptor GNSS.
 

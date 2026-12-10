@@ -343,8 +343,8 @@ A redação literal e a eventual existência de itens adicionais (conclusões, r
 
 ### 9.3 Diferenciais da M3T (só publicar após confirmação)
 - Desde 2013, a empresa "nasceu com o nome Mensur" (texto do site atual) [CONFIRMAR COM A M3T: data e vínculo jurídico].
-- Clientes exibidos (COPASA, CEMIG, CSN, TJMG, Toledo Mineração, Ster Engenharia, Ello Ambiental, Imobiliária São Bernardo; Fundação Renova como cliente histórico, já extinta). Usar sob o título **"Empresas e instituições atendidas"**, com autorização de uso de marca [CONFIRMAR COM A M3T].
-- Marcos próprios codificados ("M3T – GIX – Protegido por lei – M 0208") como prova de método [CONFIRMAR COM A M3T: significado de GIX].
+- Clientes exibidos (COPASA, CEMIG, CSN, TJMG, Toledo Mineração, Ster Engenharia, Ello Ambiental, Imobiliária São Bernardo; Fundação Renova como cliente histórico, já extinta). Usar sob o título **"Empresas e instituições atendidas"** (uso dos logos autorizado pelo dono do projeto em 10/12/2026), sem afirmar que contrataram topografia [CONFIRMAR COM A M3T o serviço prestado a cada um].
+- Marcos próprios codificados ("M3T – GIX – Protegido por lei – M 0208") como prova de método. Hipótese (ver `02-georreferenciamento.md`, seção 2.6): "GIX" seria um código de credenciado INCRA de três caracteres, formato anterior ao SIGEF (antes de 23/11/2013), e "M 0208" o vértice tipo marco nº 0208 desse credenciado [CONFIRMAR COM A M3T].
 - Responsável técnico, registro no CREA-MG, ART em todo serviço [CONFIRMAR COM A M3T].
 - Equipamentos (GNSS, estação total, nível, drone, laser scanner): **não citar modelos nem quantidades** sem lista da M3T.
 - Localização na divisa MG–ES (Mantena, a cerca de 9 km de Barra de São Francisco-ES, segundo o relatório anterior) como vantagem logística para atender os dois estados [CONFIRMAR COM A M3T: se atua no ES e se o RT tem visto no CREA-ES].
@@ -377,7 +377,7 @@ Vale quando é feito por profissional habilitado, com ART (Crea) ou TRT (CRT), s
 Profissionais registrados com atribuição para a atividade: engenheiros agrimensores e cartógrafos (Confea, Res. 218/1973 art. 4º e Res. 1.095/2017), outros engenheiros e tecnólogos com atribuição reconhecida pelo Crea (Res. 1.073/2016) e técnicos em agrimensura registrados no CRT (Lei 13.639/2018) [3][6][7][9]. Para georreferenciamento rural, também é preciso credenciamento no INCRA (ver Serviço 2).
 
 **8. Quanto custa um levantamento topográfico?**
-Depende do tamanho da área, do relevo e da vegetação, do nível de detalhe, da finalidade (projeto, cartório, perícia), da precisão exigida, da distância e dos produtos pedidos (curvas de nível, volumes, as built). Envie a localização e a finalidade para receber um orçamento sem compromisso. [CONFIRMAR COM A M3T: se deseja publicar faixas de preço]
+Depende do tamanho da área, do relevo e da vegetação, do nível de detalhe, da finalidade (projeto, cartório, perícia), da precisão exigida, da distância e dos produtos pedidos (curvas de nível, volumes, as built). Envie pelo WhatsApp a localização e a finalidade: o profissional da M3T analisa e responde com o orçamento. *(Sem valores no site: decisão do projeto, ver `CLAUDE.md`.)*
 
 **9. Quanto tempo demora?**
 Lotes urbanos simples costumam ter campo rápido. Áreas grandes, com mata fechada, muitos confrontantes ou finalidade registral levam mais tempo, e os trâmites de cartório e prefeitura não dependem da empresa. O prazo é informado na proposta. [CONFIRMAR COM A M3T: prazos típicos]
@@ -490,10 +490,10 @@ Alternativa: `Levantamento Topográfico com ART | M3T Mantena-MG`
 3. **Equipamentos próprios**: marcas e modelos de GNSS (RTK? quantos?), estação total (precisão angular), nível (óptico ou digital), drone, laser scanner. Só publicar o que for confirmado.
 4. **Softwares e formatos entregues** (DWG, PDF, KMZ, LandXML, SHP, nuvem de pontos).
 5. **Uso de RBMC-IP, base própria ou rede RTK privada**, e do IBGE-PPP.
-6. **Prazos típicos** (lote urbano, gleba rural, obra) e se aceita publicar faixas.
-7. **Preços**: se publica "a partir de" ou só orçamento sob consulta.
+6. **Prazos típicos** (lote urbano, gleba rural, obra), para o profissional informar no atendimento. Não publicar prazo sem confirmação da M3T.
+7. ~~Preços~~: **resolvido na revisão cruzada** (decisão do projeto): nenhum preço, faixa ou "a partir de" no site; o orçamento é feito pelo profissional, pelo WhatsApp.
 8. **Área de atendimento** (cidades MG e ES) para landing pages locais.
-9. **Autorização de uso das marcas** dos clientes e redação aceita para Fundação Renova (cliente histórico).
+9. ~~Autorização de uso das marcas~~: **resolvido** (logos autorizados pelo dono do projeto em 10/12/2026, ver `CLAUDE.md`). Resta confirmar a redação para a Fundação Renova (cliente histórico, extinta em 2025): período e tipo de serviço.
 10. **Cases publicáveis**: tipo de serviço, cidade, ano, foto, desafio e solução, sem dados sigilosos.
 11. **Significado de "GIX" e "M 0208"** nos marcos.
 12. **Vínculo jurídico Mensur → M3T** (CNPJ, data de fundação, razão social para a política de privacidade).

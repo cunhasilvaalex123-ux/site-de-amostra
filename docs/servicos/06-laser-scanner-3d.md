@@ -42,7 +42,7 @@
 **Subtítulo:** Escaneamento a laser terrestre para as built, Scan-to-BIM, monitoramento de estruturas, volumes e patrimônio, com nuvem de pontos georreferenciada no SIRGAS2000 e responsável técnico. [CONFIRMAR COM A M3T os serviços efetivamente oferecidos e o equipamento]
 
 **Parágrafo de abertura (cerca de 80 palavras):**
-> O laser scanner 3D mede, sem tocar, milhões de pontos de uma estrutura, de um terreno ou de uma instalação, e entrega uma "cópia digital" fiel do que existe: a nuvem de pontos. A partir dela produzimos plantas, cortes e fachadas as built, modelos BIM, cálculos de volume e comparações entre o projeto e o executado. Barragens, usinas, plantas industriais, fachadas e edificações históricas são medidas com segurança, sem parar a operação e sem expor a equipe a riscos. Precisão milimétrica, decisão segura.
+> O laser scanner 3D mede, sem tocar, milhões de pontos de uma estrutura, de um terreno ou de uma instalação, e entrega uma "cópia digital" fiel do que existe: a nuvem de pontos. A partir dela produzimos plantas, cortes e fachadas as built, modelos BIM, cálculos de volume e comparações entre o projeto e o executado. Barragens, usinas, plantas industriais, fachadas e edificações históricas são medidas com segurança, sem parar a operação e sem expor a equipe a riscos. Acurácia declarada no relatório, decisão segura.
 
 *(Antes de publicar, confirmar com a M3T o equipamento, os entregáveis oferecidos e se todo trabalho sai georreferenciado e com ART.)*
 
@@ -87,7 +87,7 @@ Um pulso laser pode bater em vários alvos no caminho (folhas, grade, cabo e, at
 
 ## 3. Quando o cliente precisa
 
-> Situações concretas por perfil. As obrigações legais citadas têm fonte. O restante é prática de mercado. Os logos de clientes indicam apenas "empresas e instituições atendidas": **não afirmar que algum deles contratou laser scanner da M3T** [CONFIRMAR COM A M3T].
+> Situações concretas por perfil. As obrigações legais citadas têm fonte. O restante é prática de mercado. Os logos de clientes (uso autorizado em 10/12/2026) indicam apenas "empresas e instituições atendidas": **não afirmar que algum deles contratou laser scanner da M3T** [CONFIRMAR COM A M3T].
 
 ### 3.1 Concessionária de energia e dono de usina (ex.: CEMIG; PCHs e UHEs)
 - **As built de casa de força, tomada d'água, vertedouro e subestação** para modernização. Exemplo real: a **Itaipu concluiu em maio de 2023** o escaneamento 3D de grande parte da usina (casa de força, barragem e vertedouro), como base dos projetos executivos da modernização [50].
@@ -98,7 +98,7 @@ Um pulso laser pode bater em vários alvos no caminho (folhas, grade, cabo e, at
 - A Lei 12.334/2010 (PNSB), alterada pela **Lei 14.066/2020**, exige do empreendedor um **Plano de Segurança da Barragem** com roteiros de **inspeção e monitoramento**, relatórios de inspeção regular e especial e **revisões periódicas de segurança**. Desde 2020, o plano deve identificar as estruturas e os **equipamentos de monitoramento** da barragem [44].
 - A lei **não exige laser scanner**. Ele entra como **ferramenta** de inspeção e monitoramento geométrico, complementar à instrumentação (marcos, piezômetros, inclinômetros).
 - **Evidência brasileira:** pesquisadores da UFPR monitoraram a **face de jusante da UHE Mauá** (rio Tibagi, PR) com laser scanner terrestre em duas épocas (antes e depois do enchimento), integrando as nuvens a levantamento com estação total, e compararam com técnicas tradicionais [46][47]. Outro estudo do grupo planejou a rede de monitoramento a partir de um modelo 3D da barragem [46]. Os autores lembram que **detectar deslocamento não significa, por si só, risco** à segurança [47].
-- **Mineração:** a Res. ANM 220/2025, publicada em 16/10/2025, entra em vigor em **02/08/2027** e então revoga a Res. 95/2022 [45]. Não foi verificado se ela cita laser scanner [VERIFICAR].
+- **Mineração:** a Res. ANM 220/2025, publicada em 16/10/2025 (implementação em 2 anos), substitui a Res. 95/2022, que fica **revogada a partir de 02/08/2027** [45]. Não foi verificado se ela cita laser scanner [VERIFICAR].
 
 ### 3.3 Indústria, siderurgia e mineração (perfil CSN, Toledo Mineração)
 - **As built de plantas industriais e tubulações** para ampliação, troca de equipamento e detecção de interferências antes da obra.
@@ -264,7 +264,7 @@ Um pulso laser pode bater em vários alvos no caminho (folhas, grade, cabo e, at
 | **ABNT NBR ISO 19650-1 e -2** | Gestão da informação com BIM: conceitos (parte 1) e fase de entrega dos ativos (parte 2) | Publicadas em 27/05/2022. Parte 2 com errata em 11/2024 e **nova edição em 10/2025** [VERIFICAR] | [42] | **Não** (catálogo, por trecho) |
 | **ABNT NBR 15965** (partes 1 a 7) | Sistema de classificação da informação da construção (base para codificar objetos BIM) | Partes de 2011 a 2022 (partes 5 e 6 de 2022) | [41] | **Não** (apresentação CBIC) |
 | **Lei 12.334/2010 (PNSB), alterada pela Lei 14.066/2020** | Plano de Segurança da Barragem com roteiros de inspeção e monitoramento, relatórios, revisões periódicas; identificação dos equipamentos de monitoramento. **Não menciona laser scanner** | Vigente | [44] | **Não** (texto consolidado por trechos) |
-| **Res. ANM 220/2025** | Nova disciplina de barragens de mineração; troca "níveis de emergência" por "níveis de segurança" | Publicada em 16/10/2025; **vigência em 02/08/2027**, quando revoga a Res. 95/2022 | [45] | **Não** (escritório de advocacia) |
+| **Res. ANM 220/2025** | Nova disciplina de barragens de mineração; troca "níveis de emergência" por "níveis de segurança" | Publicada em 16/10/2025 (implementação em 2 anos); substitui a Res. 95/2022, **revogada a partir de 02/08/2027** | [45] | **Não** (escritório de advocacia) |
 | **ABNT NBR 9452:2023** | Inspeção de pontes, viadutos e passarelas (cadastral, rotineira, especial, extraordinária); IPT cita scanner na inspeção cadastral | Vigente (12/2023) | [55] | **Não** |
 | **ASTM E2807** (formato E57) | Especificação aberta de troca de dados 3D (pontos, atributos e imagens) | Vigente, reaprovada em 2026 (E2807-11(2026)) | [31][32] | **Não** (catálogo) |
 | **ISO 7507-4:2010** | Arqueação de tanques cilíndricos verticais (> 5 m de diâmetro) por medição eletro-óptica interna | Vigente (confirmada em 2021) | [65] | **Não** (catálogo) |
@@ -291,7 +291,7 @@ Um pulso laser pode bater em vários alvos no caminho (folhas, grade, cabo e, at
 - Sem rede de referência estável, campanhas de monitoramento não são comparáveis [46].
 
 ### 9.3 Diferenciais da M3T (só publicar após confirmação)
-- Atuação desde 2013 (como Mensur) e carteira com concessionárias, mineração e Judiciário [CONFIRMAR COM A M3T a autorização de uso dos logos].
+- Atuação desde 2013 (como Mensur) e carteira com concessionárias, mineração e Judiciário (logos autorizados pelo dono do projeto em 10/12/2026; não afirmar que algum cliente contratou laser scanner) [CONFIRMAR COM A M3T a data e o vínculo Mensur → M3T].
 - **Oferta integrada**: GNSS, estação total, drone, batimetria e laser scanner no mesmo referencial (ver Serviços 1, 3, 4 e 5). Laser scanner terrestre de longo alcance é raro em empresas do interior [VERIFICAR com levantamento de concorrência].
 - Localização na divisa MG–ES, perto de usinas, barragens, pedreiras de granito e cidades históricas da região [VERIFICAR demanda].
 - Equipamento **[CONFIRMAR COM A M3T]**: se for confirmado um RIEGL VZ, pode-se destacar "alcance de centenas de metros e digitalização de forma de onda" com fonte da ficha [1][4].

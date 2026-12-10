@@ -15,14 +15,14 @@
 - [x] **NBR 13133:2021 e métodos combinados**: aceita o laser scanner para levantamento de detalhes, desde que o registro das cenas seja apoiado em pontos GNSS ou de poligonal [25][26]. A norma está vigente e ganhou errata em 03/2025 [27]. Texto literal [VERIFICAR].
 - [x] **Referencial comum**: SIRGAS2000, RBMC-IP, IBGE-PPP e hgeoHNOR2020, herdados e coerentes com a ficha 01 [28][29][30][31].
 - [x] **Equipamentos "híbridos"**: Leica Nova MS60 [9][10], Trimble SX12 [11], Leica GS18 I (GNSS, IMU e câmera) [2][12], compensação de inclinação [13][14], CHCNAV ViLi i100 (GNSS, IMU, câmeras, LiDAR e SLAM) [4], solução híbrida Topcon (GNSS e robótica) [1], sensor aéreo Leica CountryMapper [3]. Tudo por trechos de busca ou por matérias do MundoGEO; as fichas oficiais não foram lidas [VERIFICAR].
-- [x] **Controle de qualidade (pontos de controle e de verificação, RMSE)**: ASPRS Edição 2 (mínimo de 30 pontos de verificação, só RMSE) [15]; PEC-PCD/ET-CQDG [39] (valores numéricos [VERIFICAR]).
+- [x] **Controle de qualidade (pontos de controle e de verificação, RMSE)**: ASPRS Edição 2 (mínimo de 30 pontos de verificação, só RMSE) [15]; PEC-PCD/ET-CQDG [39] (Classe A confirmada por fontes acadêmicas na ficha 03; classes B–D [VERIFICAR]).
 - [x] **Orçamento de erros**: exemplo real do estudo de Natal-RN, em que o erro do GNSS foi somado ao erro de cada sensor [7].
 - [x] **Quando cada técnica rende mais** (vegetação, cânions urbanos, encostas, pedreiras, rios, estradas, linhas de transmissão, cavas): com fontes [8][16][17][4][1].
 - [x] **Casos com números**: Natal-RN (82 ha; estação total com 4 pessoas por 15 dias; drone em 6 voos) [7]; Flórida, solução híbrida GNSS e robótica [1]; Suécia (−50% de tempo de campo) [24]; Ontário (240 → 12 homens-hora) [22]; Melbourne (contraponto) [23]; reservatório de Nazaré Paulista (40 dias, cerca de 200 mil pontos) [5]; Mineração Morro do Ipê (MG) [6].
 - [x] **Topobatimetria (modelo contínuo terra-água)**: conceito de MDTB e integração entre batimetria e LiDAR [19][20][21][5].
 - [x] **Entregáveis** (modelo 3D unificado, MDT, curvas, plantas, volumes, BIM): síntese de [25][15][43][44].
 - [ ] **Texto literal da NBR 13133:2021 sobre laser scanner, GNSS e tolerâncias**: exige cópia licenciada da ABNT.
-- [ ] **Tabelas oficiais do PEC-PCD (ET-CQDG)**: o host oficial foi bloqueado e os valores continuam a confirmar [VERIFICAR].
+- [ ] **Tabelas oficiais do PEC-PCD (ET-CQDG)** (parcial): host oficial bloqueado. Classe A confirmada por fontes acadêmicas (ficha 03, seção 6.3); classes B–D continuam a confirmar [VERIFICAR].
 - [ ] **Especificações oficiais de MS60, SX12 e GS18 I (fichas PDF)**: só por trechos. A acurácia do posicionamento visual do GS18 I não foi encontrada.
 - [ ] **Estudo brasileiro revisado por pares que meça ganho de tempo do "híbrido" completo** (GNSS, estação total, drone e laser no mesmo projeto): não encontrado. Os números de tempo vêm de fornecedores, de TCC/congresso ou de casos isolados.
 - [ ] **Equipamentos, softwares e casos da M3T**: dependem da empresa [CONFIRMAR COM A M3T].
@@ -200,14 +200,14 @@ O texto atual ("técnica que combina diferentes métodos e tecnologias [...] une
 | Drone com fotogrametria, controle e verificação GNSS | Estudos brasileiros: Classe A do PEC-PCD em 1:1.000; discrepância de 0,047 m nos pontos de verificação (IFES, 15 pontos de controle); PPK com 20 pontos de verificação: 0,126 m (planimetria) e 0,066 m (altimetria) | O resultado depende do GSD, da sobreposição e dos pontos de controle | [37][38] |
 | Drone LiDAR (ex.: DJI Zenmuse L2) | Fabricante: 5 cm (H) e 4 cm (V) em ambiente controlado; até 240.000 pts/s | Validação sob copa com pontos de estação total: RMSE de cerca de 0,05 m | [35][16] |
 | Laser scanner terrestre (ex.: família Leica RTC) | Precisão 3D de 4 mm a 10 m e 8 mm a 20 m; até 2 milhões de pts/s | Exige registro e georreferenciamento | [36] |
-| Batimetria monofeixe com GNSS RTK | Classificação pela S-44 da OHI (ed. 6.1.0) | Ver ficha do Serviço 4 | [48] |
+| Batimetria monofeixe com GNSS RTK | Classificação pela S-44 da OHI (ed. **6.2.0**, adotada em abril/2025; substituiu a 6.1.0) | Ver ficha do Serviço 4 | [48] |
 
 ### 6.2 Como os dados de sensores diferentes são unidos e validados
 1. **Mesmo referencial**: tudo em SIRGAS2000 e com o mesmo tipo de altitude (normal, via hgeoHNOR2020) [28][30].
 2. **Controle**: pontos medidos no campo (GNSS ou estação total) e usados para "amarrar" o drone e o scanner. No estudo de Natal foram 38 pontos de controle e 20 de verificação para 6 voos [7].
 3. **Verificação independente**: pontos que **não entram** no processamento. O erro do produto é calculado neles (RMSE). A ASPRS Edição 2 (2023/2024) adotou o RMSE como única medida, elevou o mínimo de pontos de verificação de 20 para 30 (máximo de 120) e passou a considerar a acurácia dos próprios pontos de verificação no resultado final [15].
 4. **Hierarquia de precisão**: os pontos de controle e de verificação devem ser mais precisos que o produto testado. A Edição 1 da ASPRS pedia controle cerca de 4 vezes e verificação cerca de 3 vezes melhores que o produto; a Edição 2 relaxou essa regra [15].
-5. **No Brasil**: produtos cartográficos (ortofoto, MDT, curvas) são classificados pelo **PEC-PCD** (Decreto 89.817/1984 e ET-CQDG da DSG) [39]. A regra exige que 90% dos pontos fiquem abaixo do PEC e que o erro-padrão fique abaixo do EP. Os valores por classe estão na ficha 04 a partir de memória e **não foram conferidos na ET-CQDG** [VERIFICAR antes de publicar números].
+5. **No Brasil**: produtos cartográficos (ortofoto, MDT, curvas) são classificados pelo **PEC-PCD** (Decreto 89.817/1984 e ET-CQDG da DSG) [39]. A regra exige que 90% dos pontos fiquem abaixo do PEC e que o erro-padrão fique abaixo do EP. Os valores por classe estão na **ficha 03, seção 6.3**: a Classe A (planimetria PEC 0,28 mm / EP 0,17 mm na escala; altimetria PEC 0,27 / EP 1/6 da equidistância) foi confirmada por trabalhos acadêmicos que reproduzem a tabela da ET-ADGV; as classes B, C e D **não foram conferidas na ET-CQDG** [VERIFICAR antes de publicar números].
 6. **Sobreposição entre sensores**: conferir na faixa comum (borda do voo × poligonal; margem × batimetria) se as superfícies "encostam" sem degrau.
 
 ### 6.3 Orçamento de erros (exemplo didático com caso real)
@@ -272,16 +272,16 @@ CAD (DWG/DXF), MDT (TIN/LandXML), nuvens (LAS/LAZ, E57), ortomosaico (GeoTIFF), 
 | IBGE R.PR 1/2005 (SIRGAS2000) | Referencial geodésico oficial | Vigente | [31] | Não (ibge.gov.br bloqueado) |
 | hgeoHNOR2020 (IBGE) | Modelo oficial de conversão de altitude GNSS em altitude normal (desde 05/08/2021) | Vigente | [30] | Não (trecho) |
 | RBMC-IP e IBGE-PPP | Correções RTK gratuitas e pós-processamento gratuito em SIRGAS2000 | Ativos | [28][29] | **Sim** (gov.br, lido na íntegra para a ficha 01) |
-| Decreto 89.817/1984 + **ET-CQDG** (DSG/Exército) | Padrão de Exatidão Cartográfica (PEC e PEC-PCD) para produtos cartográficos digitais | Vigentes | [39] | Não (host bloqueado; valores [VERIFICAR]) |
+| Decreto 89.817/1984 + **ET-CQDG** (DSG/Exército) | Padrão de Exatidão Cartográfica (PEC e PEC-PCD) para produtos cartográficos digitais | Vigentes | [39]; ficha 03, seção 6.3 | Não (host bloqueado; Classe A confirmada por fontes acadêmicas; B–D [VERIFICAR]) |
 | ASPRS Positional Accuracy Standards, **Edição 2** (v1 2023; v2 2024) | Referência internacional: RMSE como única medida; mínimo de 30 pontos de verificação; acurácia dos pontos de verificação considerada no resultado | Vigente (EUA; referência, **não obrigatória no Brasil**) | [15] | Não (trechos) |
 | **Res. Confea 1.137/2023 + Lei 6.496/1977** | ART obrigatória, registrada antes do início do serviço | Vigentes (atualização em 11/12/2025) | [42] | **Sim** (ficha 01) |
 | Res. Confea 218/1973, art. 4º | Atribuições do engenheiro agrimensor: levantamentos topográficos, batimétricos, geodésicos e aerofotogramétricos | Vigente | Ficha 01, [3] e [6] dela | Parcial |
 | **RBAC 100 (ANAC)** + ICA 100-40/2026 (DECEA) | Regras para voo de drone: categorias Aberta, Específica e Certificada; autorização no SARPAS | Vigentes desde 16/06/2026 e 01/07/2026 | [45] | Não (trechos; ver Serviço 3) |
-| Aerolevantamento (DL 1.177/1971; Portaria GM-MD 3.703/2021) | Regras do Ministério da Defesa para aerolevantamento | Vigentes | Notas 04 | Não (ver Serviço 3) |
+| Aerolevantamento (Decreto-Lei 1.177/1971; Decreto 2.278/1997; Portaria GM-MD 3.703/2021) | Regras do Ministério da Defesa para aerolevantamento (inscrição, AAFA ou dispensa, metadados no SisCLATEN) | Vigentes | Notas 04; ficha 03 | Não (ver Serviço 3) |
 | **Lei 14.133/2021, art. 19, § 3º** | Preferência pelo BIM em obras e serviços de engenharia "sempre que adequado" | Vigente | [44] | Não (trecho) |
 | **Decreto 11.888/2024** (Estratégia BIM BR) | Nova estratégia nacional de BIM; revogou o Decreto 9.983/2019 | Vigente. Relação com os prazos do Decreto 10.306/2020 [VERIFICAR] | [43] | Não (planalto.gov.br bloqueado) |
 | Decreto 9.310/2018 (Reurb) | Citado no estudo de Natal com limite de 8 cm de erro posicional para o levantamento da Reurb | Vigente [VERIFICAR artigo e redação] | [7] | Não (citação secundária) |
-| OHI S-44, ed. 6.1.0 | Ordens de levantamento hidrográfico (parte "água" da topobatimetria) | Vigente | [48] | Não (ver Serviço 4) |
+| OHI S-44, ed. 6.2.0 (out/2024, adotada pela OHI em abril/2025; substituiu a 6.1.0) | Ordens de levantamento hidrográfico (parte "água" da topobatimetria) | Vigente | [48]; ficha 04, [12][13] | Não (ver Serviço 4) |
 | ISO 17123-3 | Procedimento de teste de teodolitos e estações totais, usado nas especificações angulares de 1" | Vigente [VERIFICAR edição] | [9] | Não |
 
 ---
@@ -439,7 +439,7 @@ Alternativa: `Levantamento Topográfico Híbrido em Mantena-MG | M3T` (52)
 8. **Cadastro de drones e piloto** (ANAC, SISANT, SARPAS) e inscrição no Ministério da Defesa para aerolevantamento (ver Serviço 3).
 9. **Oferece SLAM, trabalho em interiores ou mina subterrânea?**
 10. **Atuação no ES** e visto do responsável técnico no CREA-ES.
-11. **Autorização de uso de marcas** dos clientes e redação para a Fundação Renova (histórico).
+11. ~~Autorização de uso de marcas~~: **resolvido** (logos autorizados em 10/12/2026). Resta a redação para a Fundação Renova (cliente histórico, extinta em 2025).
 12. **Prazos típicos** (não publicar sem confirmação). **Preços: nunca no site.**
 
 **Pendências de pesquisa (não dependem da M3T):**
@@ -503,6 +503,6 @@ Alternativa: `Levantamento Topográfico Híbrido em Mantena-MG | M3T` (52)
 45. ANAC — RBAC 100 e DECEA — ICA 100-40/2026 (via notas 04: CNN Brasil, Aeroflap, Irlen Menezes). https://www.cnnbrasil.com.br/economia/macroeconomia/anac-lanca-normas-para-flexibilizar-operacoes-com-drones-veja-o-que-muda/ — acesso 09/12/2026 (notas 04) — **trecho**.
 46. Mackenzie/LabGEO — "Levantamentos topográficos utilizando drones e GNSS" (2021; a estação total coleta dados mais precisos que o drone). https://www.mackenzie.br:443/fileadmin/ARQUIVOS/Public/1-mackenzie/universidade/laboratorios/labgeo/2021/ARTIGO_-LEVANTAMENTOS_TOPOGR%C3%81FICOS_UTILIZANDO_DRONES_E_GNSS.pdf ; sobre os critérios do INCRA: https://www.researchgate.net/publication/376336568 — acesso 10/12/2026 — **trecho**.
 47. Prefeitura de Belo Horizonte — especificação técnica de topografia (RTK em caráter auxiliar à estação total). https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/obras-e-infraestrutura/pp-sd-apej-tec-25.12.17.pdf — acesso 10/12/2026 — **trecho** (não citado no corpo; útil para a seção de exigências municipais).
-48. OHI — S-44, ed. 6.1.0. https://iho.int/en/standards-and-specifications — acesso 09/12/2026 (notas 04) — **trecho**.
+48. OHI — S-44 (ed. 6.1.0 nas notas 04; **edição vigente 6.2.0, out/2024, adotada em abril/2025**, ver ficha 04, fontes [12][13]). https://iho.int/en/standards-and-specifications — acesso 09/12/2026 (notas 04) — **trecho**.
 49. UFPel/SIIEPE 2025 — levantamento de pedreira com drone e GNSS Emlid Reach RS3 e alvos de verificação. https://anais-siiepe.ufpel.edu.br/2025/EN_04476.pdf — acesso 10/12/2026 — **trecho** (não citado no corpo; bom exemplo para post).
 50. FIG Congress 2018 — Thomas, A., TS02F (SX10 × drone eBee em cascalheira: tempos de campo e de processamento). https://fig.net/resources/proceedings/fig_proceedings/fig2018/papers/ts02f/TS02F_armin_thomas_9271.pdf — acesso 10/12/2026 — **não lido** (host bloqueado; listado como pendência).

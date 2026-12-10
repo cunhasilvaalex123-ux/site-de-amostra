@@ -147,7 +147,7 @@ O **GSD** (*ground sample distance*) é quanto terreno cada pixel da foto repres
 | Situação | Por quê | O que fazer |
 |---|---|---|
 | **Mata fechada, cafezal denso, mata ciliar** | A fotogrametria representa o topo das árvores; o MDT fica errado [46] | LiDAR embarcado ou topografia com estação total sob a copa |
-| **Georreferenciamento de imóvel rural (INCRA/SIGEF)** | O Manual Técnico do INCRA (2ª ed., Portaria 2.502/2022) admite aerofotogrametria e sensoriamento remoto, mas a norma exige precisão posicional de **0,50 m** para limites artificiais (cercas, muros, estradas) [63][64], e um ortomosaico avaliado em estudo **não atendeu** aos critérios do INCRA [38] | Vértices de cerca e marcos com GNSS; drone como apoio e para limites naturais, se o método e a precisão atenderem ao manual [VERIFICAR métodos admitidos no manual] |
+| **Georreferenciamento de imóvel rural (INCRA/SIGEF)** | O Manual Técnico do INCRA (2ª ed., Portaria 2.502/2022) admite aerofotogrametria e sensoriamento remoto, mas a norma exige precisão posicional de **0,50 m** para limites artificiais (cercas, muros, estradas) [63][64], e um ortomosaico avaliado em estudo **não atendeu** aos critérios do INCRA [38] | Vértices de cerca e marcos com GNSS. Pelo MTGIR 2ª ed. (lido na íntegra na ficha 02, seção 6.1), aerofotogrametria com drone gera só vértices tipo **V**, com avaliação de acurácia por pontos de checagem segundo o PEC-PCD, e exige habilitação no Ministério da Defesa; para limites artificiais a única observável aceita é a fase da portadora GNSS (ou topografia clássica equivalente). Drone como apoio e, se a precisão atender, em limites naturais |
 | **Pontos discretos de alta precisão** (cotas de PV, pisos, recalques, locação) | A estação total coleta dados mais precisos que o drone [54] | Estação total e nível |
 | **Áreas pequenas e simples** | Um estudo planimétrico encontrou o VANT **mais lento** que a estação total [55] | Topografia convencional |
 | **Áreas próximas de aeródromos, áreas restritas, eventos, presídios** | Exigem análise do DECEA e às vezes não são autorizadas [11][12] | Planejar com antecedência ou usar outro método |
@@ -373,7 +373,7 @@ O **GSD** (*ground sample distance*) é quanto terreno cada pixel da foto repres
 - Integração com a topografia da casa: pontos de controle com GNSS em SIRGAS2000 e estação total onde o drone não vê (levantamento híbrido, Serviço 5) [CONFIRMAR COM A M3T].
 - Equipamentos (modelo de drone, RTK/PPK, LiDAR, câmera térmica/multiespectral): **não citar sem lista da M3T**.
 - Registros: SISANT, ANATEL, seguro, pilotos aprovados na prova da ANAC, inscrição no MD (categoria): **[CONFIRMAR COM A M3T]**.
-- Clientes exibidos (COPASA, CEMIG, CSN, TJMG, Toledo Mineração, Ster Engenharia, Ello Ambiental, Imobiliária São Bernardo; Fundação Renova como cliente histórico, extinta em 2025), sob "Empresas e instituições atendidas", sem afirmar que contrataram levantamento aéreo [CONFIRMAR COM A M3T].
+- Clientes exibidos (COPASA, CEMIG, CSN, TJMG, Toledo Mineração, Ster Engenharia, Ello Ambiental, Imobiliária São Bernardo; Fundação Renova como cliente histórico, extinta em 2025), sob "Empresas e instituições atendidas" (logos autorizados em 10/12/2026), sem afirmar que contrataram levantamento aéreo [CONFIRMAR COM A M3T].
 - Localização na divisa MG–ES, perto da região de rochas ornamentais do noroeste capixaba [VERIFICAR atuação no ES].
 
 > **Ética na publicidade.** Evitar "o drone mais preciso", "precisão milimétrica" (não é o caso da fotogrametria) e promessas de prazo. Preferir "acurácia comprovada por pontos de verificação e relatório".
@@ -526,7 +526,7 @@ Alternativa: `Aerofotogrametria e LiDAR com Drone | M3T Mantena-MG` (51)
 - Ler a **ICA 100-40/2026**: prazos de antecedência no SARPAS por tipo de operação e regras para aerolevantamento.
 - Ler na íntegra os arts. 14, 17, 20 e 38 da **Portaria GM-MD 3.703/2021** (MDLegis) e verificar se houve atualização após o RBAC 100.
 - Confirmar as classes B, C e D do **PEC-PCD** na **ET-CQDG** (geoportal.eb.mil.br) e o texto oficial do **Decreto 89.817/1984**.
-- Ler o **Manual Técnico do INCRA (2ª ed.)** quanto aos métodos de sensoriamento remoto/aerofotogrametria admitidos e suas precisões.
+- ~~Ler o **Manual Técnico do INCRA (2ª ed.)** quanto aos métodos admitidos~~: **resolvido na revisão cruzada** pela ficha 02 (MTGIR lido na íntegra, seção 6.1): drone/aerofotogrametria gera vértice tipo V, com PEC-PCD e habilitação no MD.
 - Confirmar se a **CEMIG** usa LiDAR em faixas de servidão.
 - Liberar no ambiente os hosts `www.gov.br`, `pergamum.anac.gov.br`, `mdlegis.defesa.gov.br`, `geoportal.eb.mil.br` para leitura direta.
 
