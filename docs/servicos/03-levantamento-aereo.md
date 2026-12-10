@@ -22,7 +22,7 @@
 - [ ] **Antecedência no SARPAS** (parcial): 30 min para operações simples citado por imprensa; prazos para aerolevantamento e espaço aéreo controlado não confirmados [13] [VERIFICAR].
 - [x] **ANATEL**: homologação obrigatória do drone e do controle (selos separados) [15][16][17].
 - [x] **Ministério da Defesa, aerolevantamento**: DL 1.177/1971 → Decreto 2.278/1997 → Portaria GM-MD 3.703/2021; categorias A, B e C; AAFA ou dispensa (art. 38); metadados no SisCLATEN [18]–[27]. Base legal **confirmada** (dúvida das notas anteriores resolvida: é *Decreto* 2.278, não Decreto-Lei).
-- [ ] **Dispensa de inscrição no MD para drones** (parcial): art. 14 dispensa casos de uso próprio, não comercial; texto ainda usa "classes 2 e 3" do extinto RBAC-E 94 [20][25]. Interpretação para serviço a terceiros [VERIFICAR].
+- [ ] **Dispensa de inscrição no MD para drones** (parcial): art. 14 dispensa casos de uso próprio, não comercial; texto ainda usa "classes 2 e 3" do extinto RBAC-E 94 [20][25][28]. Interpretação para serviço a terceiros [VERIFICAR].
 - [x] **LGPD/privacidade**: não há guia da ANPD sobre drones; boas práticas derivadas da LGPD (finalidade, necessidade, anonimização) [30].
 - [x] **Fluxo técnico** (planejamento, GSD, sobreposição, RTK/PPK, GCPs e checkpoints, SfM, controle de qualidade) [41][42][36]–[40].
 - [x] **Produtos** (ortomosaico, MDS, MDT, curvas, nuvem, 3D, volumetria, inspeção, NDVI).
@@ -377,3 +377,226 @@ O **GSD** (*ground sample distance*) é quanto terreno cada pixel da foto repres
 - Localização na divisa MG–ES, perto da região de rochas ornamentais do noroeste capixaba [VERIFICAR atuação no ES].
 
 > **Ética na publicidade.** Evitar "o drone mais preciso", "precisão milimétrica" (não é o caso da fotogrametria) e promessas de prazo. Preferir "acurácia comprovada por pontos de verificação e relatório".
+
+---
+
+## 10. Perguntas frequentes
+
+**1. O que é levantamento aéreo com drone?**
+É medir o terreno a partir de fotos (ou de laser) tiradas por um drone em voo planejado. O computador junta as fotos e gera um mapa em escala (ortofoto), o relevo (curvas de nível e modelo 3D) e permite calcular áreas e volumes. Para ter precisão, o voo é amarrado a pontos medidos no chão com GPS geodésico [39][41].
+
+**2. Qual a precisão do drone?**
+Depende do método. Com pontos de controle bem distribuídos, estudos brasileiros chegaram à Classe A do padrão oficial (PEC-PCD) na escala 1:1.000, com erros de alguns centímetros a pouco mais de 10 cm [34][36][37][39]. A precisão de cada trabalho é provada com pontos de verificação e informada no relatório.
+
+**3. Drone substitui a topografia convencional?**
+Não; complementa. O drone cobre áreas grandes com milhões de pontos. Os pontos de controle continuam sendo medidos com GNSS, e onde é preciso precisão pontual (cotas de esgoto, pisos, locação) a estação total e o nível são melhores [54].
+
+**4. O drone enxerga o terreno embaixo da mata?**
+As fotos, não: elas mostram o topo das árvores. O LiDAR (laser) consegue chegar ao solo por entre as folhas e é o indicado para áreas com vegetação densa [46].
+
+**5. Serve para georreferenciamento no INCRA?**
+Em geral, não sozinho. O INCRA exige precisão de 0,50 m nos limites artificiais, e os vértices de cerca e os marcos são medidos com GNSS conforme o manual do INCRA. O drone ajuda como base e em limites naturais, se atender ao manual [38][63][64].
+
+**6. Precisa de autorização para voar?**
+Sim. Em 2026 valem o RBAC 100 da ANAC (cadastro da aeronave, piloto qualificado, seguro), a ICA 100-40 do DECEA (pedido no SARPAS para cada voo), a homologação ANATEL do drone e do controle e, para aerolevantamento, as regras do Ministério da Defesa [4][11][15][20].
+
+**7. O piloto precisa de prova?**
+A partir de 1º de janeiro de 2027, todo piloto remoto (exceto de drones de até 250 g) precisa de aprovação no exame teórico da ANAC [7][8].
+
+**8. Dá para medir volume de pilha de minério, brita ou areia?**
+Sim. É uma das melhores aplicações: ninguém sobe na pilha, e as campanhas mensais são comparáveis. Um estudo em pedreira encontrou 0,6% de diferença em relação à topografia [51].
+
+**9. Dá para medir a terraplenagem da minha obra?**
+Sim. Compara-se o modelo do terreno antes e depois (ou com o projeto) e saem os volumes de corte e aterro, com mapas coloridos e planilha.
+
+**10. Quanto tempo leva?**
+O voo em si é rápido; o tempo total depende da área, das autorizações, da colocação dos pontos de controle e do processamento. O prazo é informado no orçamento. [CONFIRMAR COM A M3T prazos típicos]
+
+**11. Quanto custa?**
+Depende da área, do nível de detalhe, da vegetação, dos produtos pedidos e da distância. Envie a localização e o que você precisa pelo WhatsApp; o profissional da M3T responde com o orçamento.
+
+**12. Pode voar com chuva ou vento?**
+Não é recomendado: compromete a segurança e a qualidade das fotos. O voo é remarcado.
+
+**13. E a privacidade dos vizinhos?**
+O voo tem finalidade técnica e o planejamento evita captar pessoas. Imagens com pessoas identificáveis podem ser tratadas ou desfocadas antes de qualquer divulgação, seguindo os princípios da LGPD [30]. [CONFIRMAR COM A M3T a política adotada]
+
+**14. Que arquivos eu recebo?**
+O padrão de mercado é ortofoto (GeoTIFF, KMZ), curvas de nível e planta em DWG e PDF, modelo do terreno, nuvem de pontos e relatório técnico com ART. [CONFIRMAR COM A M3T formatos entregues]
+
+---
+
+## 11. SEO
+
+> Volumes de busca **não medidos**. Validar no Google Keyword Planner ou no Search Console.
+
+**Palavra-chave principal:** levantamento com drone em Mantena (variações: aerofotogrametria Mantena MG; mapeamento com drone Mantena)
+
+**Secundárias:** levantamento aéreo; aerofotogrametria; mapeamento com drone; topografia com drone; ortofoto; ortomosaico; modelo digital de terreno; curvas de nível com drone; volumetria com drone; LiDAR com drone; aerolevantamento.
+
+**Cauda longa (por intenção):**
+- Local: "levantamento com drone Barra de São Francisco", "aerofotogrametria noroeste do Espírito Santo", "mapeamento com drone Governador Valadares", "drone topografia Vale do Rio Doce", "levantamento aéreo Mantenópolis".
+- Transacional: "orçamento levantamento com drone", "empresa de aerofotogrametria com ART", "medição de pilha com drone", "medição de terraplenagem com drone", "levantamento planialtimétrico com drone".
+- Informacional (blog): "qual a precisão do drone na topografia", "drone ou estação total", "LiDAR ou fotogrametria", "o que é ortofoto", "o que é GSD", "PEC-PCD classe A o que significa", "drone serve para georreferenciamento INCRA", "RBAC 100 o que muda", "prova da ANAC para piloto de drone 2027", "precisa de autorização do Ministério da Defesa para mapear com drone".
+- Setorial: "volumetria de pilhas de minério drone", "drone para pedreira de granito", "levantamento aéreo de linha de transmissão", "mapeamento de APP com drone", "drone para loteamento".
+
+**Title tag (≤ 60 caracteres):** `Levantamento Aéreo com Drone em Mantena-MG | M3T` (48)
+Alternativa: `Aerofotogrametria e LiDAR com Drone | M3T Mantena-MG` (51)
+
+**Meta description (≤ 155 caracteres):**
+`Aerofotogrametria e LiDAR com drone: ortofoto, curvas de nível, MDT, volumes e 3D com pontos de controle e ART. M3T, Mantena-MG e divisa MG–ES.` (≈146)
+
+**URL:** `/servicos/levantamento-aereo-drone` (coerente com a estrutura do relatório principal). Posts: `/blog/drone-ou-estacao-total`, `/blog/lidar-ou-fotogrametria`, `/blog/o-que-e-pec-pcd`, `/blog/rbac-100-drones-2026`, `/blog/volume-de-pilha-com-drone`.
+
+**Estrutura de headings sugerida para a página:**
+- H1: Levantamento aéreo com drone: o terreno inteiro, medido do alto
+- H2: O que é aerofotogrametria e LiDAR com drone
+- H2: Para que serve
+  - H3: Mineração e pedreiras
+  - H3: Obras e terraplenagem
+  - H3: Loteamentos e prefeituras
+  - H3: Agro e meio ambiente
+  - H3: Energia e saneamento
+- H2: Fotogrametria ou LiDAR?
+- H2: Quando o drone não é a melhor opção
+- H2: Como funciona: do planejamento ao relatório
+- H2: Precisão comprovada (PEC-PCD)
+- H2: O que você recebe
+- H2: Voo dentro das regras (ANAC, DECEA, ANATEL, Ministério da Defesa)
+- H2: Perguntas frequentes (com marcação `FAQPage`)
+- H2: Solicite seu orçamento
+
+**Dados estruturados:** `Service` (serviceType "Levantamento aéreo com drone / aerofotogrametria", provider → `ProfessionalService` M3T, `areaServed` com as cidades confirmadas), `FAQPage`, `BreadcrumbList`; `VideoObject` se houver vídeo real.
+
+**Texto alternativo de imagens:** descrever a cena real. Ex.: "Piloto da M3T opera drone em obra de terraplenagem" (foto do folder, só se confirmada como da M3T); "Ortofoto de pedreira com curvas de nível sobrepostas" (só com material real e autorizado).
+
+---
+
+## 12. Conteúdo extra interessante
+
+### 12.1 Curiosidades e dados que chamam atenção (com fonte)
+- **Lei de 1971 para drones de 2026.** A definição legal de aerolevantamento é de um decreto-lei de **1971**, criado para aviões e satélites, e ainda vale para o drone que mapeia uma pedreira hoje [18][19].
+- **Até 16 ecos por pulso.** O LiDAR DJI Zenmuse L3 registra até 16 retornos de um mesmo pulso laser e dispara até 2 milhões de pulsos por segundo [44]. É assim que ele "atravessa" a copa das árvores.
+- **0,28 metro.** É o erro-limite da Classe A do PEC-PCD na escala 1:1.000 para 90% dos pontos [33].
+- **Fotos 75% iguais.** Para o mapa funcionar, cada foto repete cerca de três quartos da anterior [41].
+- **CEMIG tem 99 drones** inspecionando redes e linhas em Minas Gerais [61].
+- **Rio Doce mapeado por laser.** A modelagem da cheia de 2020 usou um MDT de LiDAR aerotransportado, "considerado a melhor tecnologia existente atualmente" [49].
+- **Só 1 em cada 6.** Estimativa de consultoria sobre empresas de drone inscritas no Ministério da Defesa [25] (dado secundário; usar com cautela).
+- **Prova obrigatória em 2027.** A partir de 01/01/2027, piloto de drone sem aprovação no exame da ANAC descumpre o RBAC 100 [7].
+- **Até os minidrones pedem autorização ao DECEA.** A ICA 100-40 de 2026 passou a exigir o SARPAS também para drones de até 250 g; houve petição pública contra a regra [12].
+
+### 12.2 Ideias de posts (blog) e carrosséis
+1. **"Drone ou estação total? Quando usar cada um"** (tabela da seção 3.9) [54][55].
+2. **"Fotogrametria ou LiDAR: o drone vê embaixo da mata?"** (antes/depois MDS × MDT) [46].
+3. **"O que é PEC-PCD e por que você deve exigir no relatório"** [31][33].
+4. **"RBAC 100: o que mudou nas regras de drones em 2026"** (Aberta/Específica/Certificada) [1][4].
+5. **"Prova da ANAC para piloto de drone: obrigatória a partir de 2027"** [7][8].
+6. **"5 perguntas para fazer antes de contratar um serviço de drone"** (controle, verificação, ART, registros, LiDAR).
+7. **"Como medimos uma pilha de brita sem subir nela"** (volumetria, 0,6%) [51].
+8. **"O que é GSD e por que ele não é a precisão"** [42].
+9. **"Drone para georreferenciamento no INCRA: pode ou não pode?"** [38][63][64].
+10. **"Do alto da pedreira: drones nas rochas ornamentais do noroeste capixaba"** [62] [VERIFICAR com casos reais].
+11. **Reels**: timelapse de voo, alvo de ponto de controle sendo medido, slider ortofoto antes/depois, nuvem LiDAR girando (só com material real da M3T).
+
+### 12.3 Referências de mercado para uso interno (não publicar como dado da M3T)
+- Fontes comerciais afirmam que drones de mapeamento atuais com RTK fazem ortofotos com GSD abaixo de 3 cm a 120 m e acurácia absoluta abaixo de 5 cm sem pontos de controle; são alegações de revendedor e não substituem pontos de verificação [VERIFICAR; fonte de varejo, não listada como referência].
+
+---
+
+## 13. Pendências a confirmar com a M3T
+
+1. **Drones e sensores**: marcas e modelos; tem RTK/PPK? LiDAR? câmera térmica ou multiespectral? asa fixa? Só publicar o que for confirmado.
+2. **Cadastro SISANT** de cada aeronave (números) e **homologação ANATEL** (drone e controle).
+3. **Pilotos**: quem são; já fizeram a **prova teórica da ANAC** (obrigatória a partir de 01/01/2027)? Têm licença/habilitação para a categoria Específica, se operam fora da Aberta?
+4. **Seguro** de responsabilidade civil contra terceiros (item 100.37): seguradora e vigência.
+5. **Uso do SARPAS** e experiência com áreas próximas de aeródromos (há aeródromos na região? [VERIFICAR]).
+6. **Ministério da Defesa**: a M3T é inscrita no SisCLATEN? Em qual categoria (A, B ou C)? Como trata AAFA, dispensa e metadados? Isso é decisivo para licitações [29].
+7. **Responsável técnico** e ART para aerolevantamento (engenheiro agrimensor ou cartógrafo?).
+8. **Método padrão**: quantos pontos de controle e de verificação usa; entrega relatório de acurácia com classe PEC-PCD?
+9. **Softwares** de processamento e **formatos** entregues (GeoTIFF, KMZ, DWG, LAS, 3D).
+10. **Serviços oferecidos de fato**: volumetria recorrente? inspeção térmica? NDVI? modelos 3D? vídeos institucionais?
+11. **Cases publicáveis**: pedreiras e rochas ornamentais da região, obras de terraplenagem (a foto do folder é de obra da M3T? onde?), loteamentos, Rio Doce (com cuidado, Renova extinta).
+12. **Política de privacidade de imagens** (LGPD): desfoque de pessoas e placas em material divulgado.
+13. **Área de atendimento** e atuação no Espírito Santo.
+14. **Fotos e vídeos reais** em alta resolução, com autorização de imagem e dos clientes.
+15. **Prazos típicos** (sem preços no site).
+
+**Pendências de pesquisa (não dependem da M3T):**
+- Ler o texto oficial do **RBAC 100** (pergamum.anac.gov.br) e das **Resoluções 805 e 806**: itens 100.13, 100.37, 100.115, regras do SISANT e de identificação da aeronave.
+- Ler a **ICA 100-40/2026**: prazos de antecedência no SARPAS por tipo de operação e regras para aerolevantamento.
+- Ler na íntegra os arts. 14, 17, 20 e 38 da **Portaria GM-MD 3.703/2021** (MDLegis) e verificar se houve atualização após o RBAC 100.
+- Confirmar as classes B, C e D do **PEC-PCD** na **ET-CQDG** (geoportal.eb.mil.br) e o texto oficial do **Decreto 89.817/1984**.
+- Ler o **Manual Técnico do INCRA (2ª ed.)** quanto aos métodos de sensoriamento remoto/aerofotogrametria admitidos e suas precisões.
+- Confirmar se a **CEMIG** usa LiDAR em faixas de servidão.
+- Liberar no ambiente os hosts `www.gov.br`, `pergamum.anac.gov.br`, `mdlegis.defesa.gov.br`, `geoportal.eb.mil.br` para leitura direta.
+
+---
+
+## Fontes
+
+> Datas de acesso: **10/12/2026**. Nesta sessão **nenhuma página foi aberta diretamente** (hosts bloqueados); todas as fontes abaixo são **trecho** (resumo ou trecho devolvido pela busca, inclusive de PDFs oficiais indexados), salvo indicação "notas anteriores" (consultadas em 09/12/2026 e herdadas de `04_drones_lidar_laser_scanner.md`).
+
+1. CNN Brasil — "Anac lança normas para flexibilizar operações com drones; veja o que muda". https://www.cnnbrasil.com.br/economia/macroeconomia/anac-lanca-normas-para-flexibilizar-operacoes-com-drones-veja-o-que-muda/ — acesso 09/12/2026 (notas anteriores) — **trecho**.
+2. Aeroflap — "ANAC publica nova regulamentação para drones e adota modelo baseado em risco operacional". https://www.aeroflap.com.br/anac-publica-nova-regulamentacao-para-drones-e-adota-modelo-baseado-em-risco-operacional/ — acesso 09/12/2026 (notas anteriores) — **trecho**.
+3. ANAC — "Anac apresenta novo regulamento de drones na maior feira do segmento na América Latina" (2026). https://www.gov.br/anac/pt-br/noticias/2026/anac-apresenta-novo-regulamento-de-drones-na-maior-feira-do-segmento-na-america-latina — acesso 10/12/2026 — **trecho**.
+4. ANAC — RBAC nº 100, Emenda 00, "Requisitos gerais para aeronaves não tripuladas de uso civil". https://pergamum.anac.gov.br/arquivos/RBAC100EMD00.pdf ; https://www.anac.gov.br/assuntos/legislacao/legislacao-1/boletim-de-pessoal/2026/bps-v-21-no-24-15-a-19-06-2026/rbac-100-emd-00/visualizar_ato_normativo ; página "Pilotos": https://www.gov.br/anac/pt-br/assuntos/regulados/aviacao-geral/drones/pilotos — acesso 10/12/2026 — **trecho** (host bloqueado).
+5. ANAC — Resolução nº 805, de 15/06/2026. https://pergamum.anac.gov.br/arquivos/RA2026-0805.pdf ; Legismap: https://legismap.com.br/leis-e-normas/resolucao-anac-n-805-de-15-06-2026 ; Atlas Público: https://atlaspublico.com.br/noticias/anac-aprova-rbac-100-e-atualiza-normas-para-drones-civis-57807 — acesso 10/12/2026 — **trecho**.
+6. Resolução ANAC nº 806/2026 (até 250 g e aeromodelos): Atlas Público https://atlaspublico.com.br/noticias/anac-publica-resolucao-806-2026-que-regula-drones-de-ate-57806 ; Campo Grande News https://www.campograndenews.com.br/brasil/cidades/anac-dispensa-cadastro-para-drones-leves-mas-limita-voo-a-120-metros ; gov.br "Cadastrar drone básico" https://www.gov.br/pt-br/servicos/cadastrar-drone-basico — acesso 10/12/2026 — **trecho**.
+7. Revista Sociedade Militar — "Drone de trabalho: prova teórica da ANAC até 31 de dezembro (RBAC 100)" (out/2026). https://www.sociedademilitar.com.br/2026/10/drone-trabalho-prova-teorica-da-anac-ate-31-de-dezembro-rbac-100-ltrj.html — acesso 10/12/2026 — **trecho**.
+8. Pickdrones — "Prova da ANAC para drone: prazo termina em 31 de dezembro". https://pickdrones.com/pt/prova-teorica-anac-drone-prazo-31-dezembro/ ; Mundo Conectado https://www.mundoconectado.com.br/drones/brasil-cria-novas-regras-para-drones-e-exige-prova-de-piloto/ ; Olhar Digital https://olhardigital.com.br/2026/06/21/carros-e-tecnologia/quem-tem-drone-no-brasil-tera-de-seguir-novas-regras-veja-o-que-muda/ — acesso 10/12/2026 — **trecho** (secundárias).
+9. Irlen Menezes — categorias Aberta, Específica e Certificada (RBAC 100). https://irlenmenezes.com.br/categoria-aberta-especifica-certificada-drone-rbac-100/ ; Aerocopilot https://www.aerocopilot.ia.br/guias/regulamentacao-drones-brasil — acesso 10/12/2026 — **trecho** (secundárias).
+10. ANAC — Consulta pública "Operação de drones: inovação nos céus" (CP 09/2025; SISANT para Aberta e Específica) e quadro comparativo. https://www.gov.br/anac/pt-br/assuntos/regulados/aviacao-geral/drones/consulta-publica-operacao-de-drones-inovacao-nos-ceus-modernizacao-das-normas ; https://www.gov.br/anac/pt-br/acesso-a-informacao/participacao-social/consultas-publicas/consultas/2025/cp-09-2025/cp-09-2025-quadro-comparativo-do-rbac-no-100.pdf — acesso 10/12/2026 — **trecho**.
+11. DECEA — ICA 100-40/2026 (Portaria 2.094/DNOR8, BCA 058), PDFs hospedados pelo Ministério da Defesa. https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/ica-100-40-publicada-port-2094-dnor8-18-03-2026-bca-058-30-03-2026.pdf ; https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/ica-100-40_18_03_2026_-01_07_2026-vigencia.pdf — acesso 10/12/2026 — **trecho**.
+12. Irlen Menezes — "O que é a ICA 100-40…" https://irlenmenezes.com.br/o-que-e-a-ica-100-40-e-por-que-todo-piloto-precisa-saber/ ; Pickdrones — "ICA 100-40: DECEA exige autorização para todos os drones" https://pickdrones.com/pt/decea-ica-100-40-drones-2026/ ; petição https://pickdrones.com/pt/peticao-drones-sub-250g-decea-sarpas/ — acesso 10/12/2026 — **trecho** (secundárias).
+13. Revista Cultivar — "Disciplina no ar: nova legislação para uso de drones no Brasil" (antecedência de 30 min no SARPAS). https://revistacultivar.com.br/artigos/disciplina-no-ar-nova-legislacao-para-uso-de-drones-no-brasil ; Senado (nota técnica) https://legis.senado.leg.br/sdleg-getter/documento/download/7f0ac2c4-b54e-4552-bd73-d9c14052e025 — acesso 10/12/2026 — **trecho**.
+14. DECEA — ICA 100-48 (Regras UTM; Portaria 2.093/DNOR8). https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/ica-100-48-publicada-port-2093-dnor8-18-03-2026-bca-058-30-03-2026.pdf — acesso 10/12/2026 — **trecho**.
+15. gov.br — "Homologar produtos de telecomunicações (Anatel)". https://www.gov.br/pt-br/servicos/homologar-produtos-de-telecomunicacoes-anatel — acesso 09/12/2026 (notas anteriores) — **trecho**.
+16. Mundo Conectado — "Homologação de drone no Brasil (2026)". https://www.mundoconectado.com.br/drones/homologacao-drone-brasil-2026/ — acesso 10/12/2026 — **trecho**.
+17. Teletime — "Anatel adota novos procedimentos para a certificação de drones" (01/02/2024). https://teletime.com.br/01/02/2024/anatel-adota-novos-procedimentos-para-a-certificacao-de-drones/ — acesso 10/12/2026 — **trecho**.
+18. Decreto-Lei nº 1.177, de 21/06/1971 (aerolevantamentos). Senado: https://legis.senado.leg.br/norma/524975/publicacao/15643963 ; Câmara: https://www2.camara.leg.br/legin/fed/declei/1970-1979/decreto-lei-1177-21-junho-1971-375362-publicacaooriginal-1-pe.html — acesso 10/12/2026 — **trecho**.
+19. Decreto nº 2.278, de 17/07/1997. Planalto: https://planalto.gov.br/ccivil_03/decreto/D2278.htm ; Câmara: https://www2.camara.leg.br/legin/fed/decret/1997/decreto-2278-17-julho-1997-445084-publicacaooriginal-1-pe.html — acesso 10/12/2026 — **trecho**.
+20. Portaria GM-MD nº 3.703/2021. MDLegis: https://mdlegis.defesa.gov.br/norma_html/?NUM=3703&ANO=2021&SER=A ; PDF: https://www.gov.br/defesa/pt-br/arquivos/ajuste-01/cartografia/divcar/legislacao/portaria3703_aerolevantamento_sei_06_09_2021.pdf — acesso 10/12/2026 — **trecho** (host bloqueado).
+21. gov.br — "Inscrever entidades executantes de aerolevantamento junto ao MD (SisCLATEN)" e carta de serviço; página de aerolevantamento do MD. https://www.gov.br/pt-br/servicos/inscrever-entidades-executantes-de-aerolevantamento-junto-ao-md-sisclaten ; https://www.gov.br/defesa/pt-br/carta-de-servico/inscrever-entidades-executantes-de-aerolevantamento-sisclaten ; https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento — acesso 10/12/2026 — **trecho**.
+22. gov.br — "Obter autorização para realizar aerolevantamentos". https://www.gov.br/pt-br/servicos/obter-autorizacao-para-realizar-aerolevantamentos — acesso 10/12/2026 — **trecho**.
+23. Ministério da Defesa — Compêndio de Referências para Aerolevantamento, v9 (out/2021). https://www.gov.br/defesa/pt-br/arquivos/ajuste-01/cartografia/divcar/2021/links-uteis/compendio-de-referencias-para-aerolevantamento_v9_01-out-21.pdf — acesso 10/12/2026 — **trecho**.
+24. AGEHAB-GO — Pregão eletrônico 2025.002 (AAFA ou dispensa do art. 38 e metadados no SisCLATEN). https://static.agehab.go.gov.br/cpl/pregao.eletronico/2025.002/2025.002.p.020.pdf — acesso 10/12/2026 — **trecho**.
+25. Irlen Menezes — "Aerolevantamento com drone precisa de inscrição no Ministério da Defesa? Só 1 em cada 6 empresas…" (2026); "Drone classe 1, 2 e 3 acabou?" https://irlenmenezes.com.br/aerolevantamento-drone-inscricao-ministerio-da-defesa-2026/ ; https://irlenmenezes.com.br/drone-classe-1-2-3-acabou-rbac-100-substituiu-rbac-e-94-2026/ — acesso 10/12/2026 — **trecho** (secundária).
+26. Direto Legaliza — "Autorização para realização de aerolevantamentos no Brasil" (art. 17). https://diretolegaliza.com/autorizacao-aerolevantamento-sisclaten/ — acesso 10/12/2026 — **trecho** (secundária comercial).
+27. Ministério da Defesa — Portaria 3.648 (inscrição *ex officio*, DOU 06/07/2026) e relação de empresas de aerolevantamento categoria C (31/07/2026). https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/portaria3-648_inscricaoex-oficcio_aerolevantamento_dou-2-_06_07_2026.pdf ; https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/relacao-de-empresas-de-aerolevantamento-categoria-c-31_07_2026.pdf — acesso 10/12/2026 — **trecho**.
+28. SPU/MGI — "Legislação, Pilotagem e Aerolevantamento" (operação com drones na gestão do patrimônio da União; art. 14). https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao/fiscalizacao/operacao-com-drones-na-gestao-do-patrimonio-da-uniao.pdf — acesso 10/12/2026 — **trecho**.
+29. Editais e impugnações sobre inscrição "Categoria A": Pref. São Paulo (DO), Porto do Itaqui (2022), CIS Grão Mogol (2025). https://www.portodoitaqui.com.br/public/_files/arquivos/DECIS%C3%83O%20IMPUGNA%C3%87%C3%83O%20EDITAL%20LRE%20ELETR%C3%94NICA%20005%202022%20-%20escaneamento%203D_64417757cf246.pdf ; https://cisgraomogol.mg.gov.br/wp-content/uploads/2025/11/8-CONTRARRAZOES-RECURSO-CIS-GM.pdf — acesso 09/12/2026 (notas anteriores) — **trecho**.
+30. LGPD e drones: Lex Legal "Quando o céu vigia demais…" https://lexlegal.com.br/?p=30630 ; Convergência Digital "Os drones estão prontos para a LGPD?" https://convergenciadigital.com.br/opiniao/os-drones-esto-prontos-para-a-lei-geral-de-proteo-de-dados ; AEPD (Espanha), guia de drones https://www.aepd.es/documento/guia-drones-en.pdf — acesso 10/12/2026 — **trecho** (secundárias; nenhuma da ANPD).
+31. Decreto nº 89.817, de 20/06/1984 (PEC). Planalto: https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/D89817.htm ; Câmara: https://www2.camara.leg.br/legin/fed/decret/1980-1987/decreto-89817-20-junho-1984-439814-publicacaooriginal-1-pe.html ; cópia Geoportal EB: https://geoportal.eb.mil.br/portal/images/Documentos/2024/D89817.pdf — acesso 10/12/2026 — **trecho**.
+32. DSG/Exército — ET-CQDG (Especificação Técnica para Controle de Qualidade de Dados Geoespaciais). https://geoportal.eb.mil.br/portal/images/Documentos/2024/ETCQDG.pdf — acesso 10/12/2026 — **trecho** (host bloqueado; tabelas não extraídas).
+33. Tabela PEC-PCD reproduzida em trabalhos acadêmicos: UTFPR (Ramalho, procedimentos com sensores imageadores em VANT) https://repositorio.utfpr.edu.br/jspui/bitstream/1/30308/1/procedimentosmetodologicossensoresimageadores.pdf ; UFU (ortofoto) https://repositorio.ufu.br/server/api/core/bitstreams/1de639b0-63b7-453f-aa16-c649472c06e5/content ; ResearchGate (acurácia planimétrica RPA) https://www.researchgate.net/publication/332666389 ; ET-ADGV 2ª ed. (cópia UFPR) https://docs.ufpr.br/~deni_ern/CD2020/A1/ET_ADGV_2a_Edicao_2016_Textual_Anexo_A_Assinado.pdf — acesso 10/12/2026 — **trecho**.
+34. Acurácia altimétrica de MDE de VANT (PEC-PCD 0,27 / 1/6; Classe A em 1:1.000; caso costeiro não acurado): Caminhos de Geografia/UFU https://seer.ufu.br/index.php/caminhosdegeografia/article/download/48071/28325/220829 ; https://seer.ufu.br/index.php/caminhosdegeografia/article/download/42221/26614 — acesso 10/12/2026 — **trecho**.
+35. UFRB — TCC "Avaliação da acurácia altimétrica de mapeamento topográfico usando VANT" (Pedreira, W. J. P., 2017). https://www2.ufrb.edu.br/bcet/components/com_chronoforms5/chronoforms/uploads/tcc/20190423153959_2017.1_-_TCC_Wllace_John_Pereira_Pedreira_-_Avaliao_da_Acurcia_Altimtrica_de_Mapeamento_Topogrfico_Usando_Vant.pdf — acesso 10/12/2026 — **trecho**.
+36. IFES — TCC "Avaliação da qualidade e precisão posicional de ortofotos". https://repositorio.ifes.edu.br/xmlui/bitstream/handle/123456789/5692/TCC_Avalia%C3%A7%C3%A3o_Qualidade_Precis%C3%A3o_Posicional_Ortofotos.pdf — acesso 09/12/2026 (notas anteriores) — **trecho**.
+37. Confins — estudo com UAS de baixo custo na Amazônia. https://journals.openedition.org/confins/62062 — acesso 09/12/2026 (notas anteriores) — **trecho**.
+38. ResearchGate — "Acurácia planimétrica de ortomosaico produzida com imagens obtidas por aeronave remotamente pilotada". https://www.researchgate.net/publication/376336568 — acesso 09/12/2026 (notas anteriores) — **trecho**.
+39. Geografares/OpenEdition — drone com PPK e 20 pontos de checagem. https://journals.openedition.org/geografares/4002 — acesso 09/12/2026 (notas anteriores) — **trecho**.
+40. Redalyc — "New methodology … single GCP". https://www.redalyc.org/journal/6953/695375056051/ — acesso 09/12/2026 (notas anteriores) — **trecho**.
+41. Pix4D — recomendações de sobreposição (75% frontal / 60% lateral; 80% agrícola; 85% floresta). https://support.pix4d.com/hc/en-us/articles/202557459 ; https://support.pix4d.com/hc/best-practices-for-image-acquisition-and-photogrammetry — acesso 10/12/2026 — **trecho**.
+42. Intel — "Compute flight height for ground sampling distance" (fórmula do GSD). https://intel.com/content/www/us/en/support/articles/000028551/drones/drone-software.html — acesso 10/12/2026 — **trecho**.
+43. DJI Enterprise — Zenmuse L2. https://enterprise.dji.com/pt-br/zenmuse-l2 ; brochura PT (Embratop) https://www.embratop.com.br/wp-content/uploads/2023/11/Brochura-Zenmuse-L2-em-Portugues.pdf — acesso 09/12/2026 (notas anteriores) — **trecho**.
+44. DJI Enterprise — Zenmuse L3 (especificações e lançamento, 04/11/2025). https://enterprise.dji.com/zenmuse-l3/specs ; https://enterprise-insights.dji.com/blog/dji-zenmuse-l3-officially-released ; https://www.dji.com/enterprise/news/detail/zenmuse-l3-release — acesso 10/12/2026 — **trecho**.
+45. Fundação Renova — sobrevoos com drones em áreas de recuperação de afluentes. https://fundacaorenova.org/en/news/overflying-drones-ensures-image-recording-of-tributary-recovery-areas — acesso 09/12/2026 (notas anteriores) — **trecho**.
+46. UFCA — comparação entre fotogrametria e LiDAR com drone para MDT (Juazeiro do Norte-CE; Matrice 300 RTK + Zenmuse L1). https://repositorio.ufca.edu.br/bitstreams/7ba114c3-782c-4314-8bac-79f02c9b1706/download — acesso 10/12/2026 — **trecho**.
+47. *(reservado)*
+48. INPA — *Acta Amazonica*: densidade de pulsos LiDAR e qualidade do MDT em floresta. https://acta.inpa.gov.br/fasciculos/48-4/PDF/AA-2018-0013.pdf — acesso 10/12/2026 — **trecho**.
+49. MPF/Lactec — Caso Samarco, Tomo I, contextualização parte 2 (MDT LiDAR do Rio Doce). https://www.mpf.mp.br/grandes-casos/caso-samarco/documentos/relatorios-lactec/2021/tomo-i/volume-i/acompanhamento_tomo-i_vol-1_contextualizacao_parte2.pdf — acesso 09/12/2026 (notas anteriores) — **trecho**.
+50. COBRAC 2018/UFSC — comparação estação total, laser scanner e drone. https://ojs.sites.ufsc.br/index.php/cobrac/article/download/10750/9186/39710 — acesso 10/12/2026 — **trecho**.
+51. IFG — TCC "Avaliação da precisão de levantamentos aerofotogramétricos para cubagem de pilha de filler" (pedreira Araguaia; 0,6%). https://repositorio.ifg.edu.br/bitstream/prefix/812/1/tcc_%20Antonio%20Carlos%20Vieira_Arthur%20Rodrigues.pdf — acesso 10/12/2026 — **trecho**.
+52. IF Sul de Minas (Inconfidentes) — TCC de Doná e Melo, volumetria de pilhas de areia por drone × laser scanner (4,2%). https://portal.ifs.ifsuldeminas.edu.br/arquivos/paginas/menu_institucional/departamentos/Biblioteca/tcc/Gabriel_Guidi_Don%C3%A1_Jo%C3%A3o_Luiz_Trindade_Melo.pdf — acesso 10/12/2026 — **trecho**.
+53. UFPE — Dissertação de Silas L. D. Vasconcelos (pedreira; aéreo × convencional). https://repositorio.ufpe.br/jspui/bitstream/123456789/39004/1/DISSERTA%c3%87%c3%83O%20Silas%20Leonardo%20Dias%20Vasconcelos.pdf — acesso 10/12/2026 — **trecho**.
+54. Mackenzie/LabGeo — "Levantamentos topográficos utilizando drones e GNSS" (2021). https://www.mackenzie.br:443/fileadmin/ARQUIVOS/Public/1-mackenzie/universidade/laboratorios/labgeo/2021/ARTIGO_-LEVANTAMENTOS_TOPOGR%C3%81FICOS_UTILIZANDO_DRONES_E_GNSS.pdf — acesso 09/12/2026 (notas anteriores) — **trecho**.
+55. CONTECC 2021/Confea — "Comparação do desempenho de levantamentos topográficos planimétricos realizados sob o uso de VANT e estação total". https://confea.org.br/midias/uploads-imce/Contecc2021/Civil/COMPARA%C3%87%C3%83O%20DO%20DESEMPENHO%20DE%20LEVANTAMENTOS%20TOPOGR%C3%81FICOS%20PLANIM%C3%89TRICOS%20REALIZADOS%20SOB%20O%20USO%20DE%20VANT%20E%20ESTA%C3%87%C3%83O%20TOTAL.pdf — acesso 09/12/2026 (notas anteriores) — **trecho**.
+56. Diário do Comércio (MG) — "Drones aceleram obras e reduzem em até 80% o tempo de levantamentos na construção civil" (caso Direcional). https://diariodocomercio.com.br/negocios/drones-construcao-civil-reducao-custos/ — acesso 10/12/2026 — **trecho**.
+57. DJI Enterprise Insights — "¿Puede la fotogrametría con drones sustituir a la topografía terrestre clásica?" (caso: 58% menos tempo, 41% menos custo). https://enterprise-insights.dji.com/es/blog/fotogrametría-con-drones-para-topografía-terrestre — acesso 10/12/2026 — **trecho** (fonte de fabricante).
+58. IFPB — TCC de Roniélisson R. Pereira (drone × convencional: tempo, custo, risco). https://repositorio.ifpb.edu.br/jspui/bitstream/177683/5039/1/TCC%20Roni%c3%a9lisson%20Rodrigues%20Pereira.pdf — acesso 10/12/2026 — **trecho**.
+59. ANM — "Fiscalização de barragens com drone". https://www.gov.br/anm/pt-br/assuntos/noticias/fiscalizacao-de-barragens-com-drone — acesso 09/12/2026 (notas anteriores) — **trecho**.
+60. ANM — "Nova resolução reforça segurança de barragens no país" (Res. 220/2025). https://www.gov.br/anm/pt-br/assuntos/noticias/nova-resolucao-reforca-seguranca-de-barragens-no-pais — acesso 09/12/2026 (notas anteriores) — **trecho**.
+61. Agência Minas — CEMIG realiza inspeções na rede elétrica com drones (99 drones, jan/2026). https://www.agenciaminas.mg.gov.br/noticia/cemig-realiza-inspecoes-na-rede-eletrica-com-drones-em-todo-estado/ — acesso 10/12/2026 — **trecho**.
+62. UNIPAMPA — Dissertação de Daniel Vale (2018), reavaliação de reserva de granito ornamental, Córrego Água Preta, Nova Venécia-ES (drone para MDT). https://dspace.unipampa.edu.br/bitstream/riu/3496/1/Daniel%20Vale%202018%20Disserta%c3%a7%c3%a3o.pdf — acesso 10/12/2026 — **trecho**.
+63. INCRA — Manual Técnico para Georreferenciamento de Imóveis Rurais, 2ª ed. (Portaria 2.502/2022): Notícias Agrícolas https://www.noticiasagricolas.com.br/noticia/336964 ; página de certificação https://www.gov.br/incra/pt-br/assuntos/governanca-fundiaria/certificacao-imoveis ; UnB (limites naturais por sensoriamento remoto) https://repositorio.unb.br/bitstream/10482/34737/1/2018_WillemWilydePaulaBarbosa.pdf — acesso 10/12/2026 — **trecho**.
+64. MundoGEO — "Incra apresenta 3ª edição da norma de georreferenciamento" (precisões 0,50 m / 3,00 m / 7,50 m). https://mundogeo.com/2013/08/26/incra-apresenta-3%C2%AA-edicao-da-norma-de-georreferenciamento/ — acesso 09/12/2026 (relatório principal) — **trecho**.
