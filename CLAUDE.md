@@ -23,6 +23,11 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 - **SEM PREÇOS. NENHUM VALOR, FAIXA, ESTIMATIVA OU "A PARTIR DE" APARECE NO SITE.** QUEM DÁ O PREÇO É O PROFISSIONAL, PELO WHATSAPP. REMOVER tabela de preços, `cobranca`, faixa estimada, detalhamento do cálculo e qualquer texto que fale em "estimativa de preço". Prazos também não são prometidos sem confirmação da M3T.
 - Serviços do formulário = os 6 serviços da M3T (não os do GeoMarco).
 
+## DECISÃO 1B — O CARROSSEL DE SERVIÇOS DO GEOMARCO TAMBÉM PERMANECE
+- ORIGEM: seção `#servicos` do GeoMarco — "coverflow" (arrastar para o lado; cada card mostra o serviço e o que ele faz; tocar no card do centro abre o orçamento daquele serviço). Código: `index.html` (`#coverflow`) + `js/main.js` (bloco "COVERFLOW" e "SERVIÇOS — carrossel + cards") + `css/style.css`.
+- CONFIGURAR PARA A M3T: os 6 serviços na ordem oficial, textos da base de conhecimento (`docs/servicos/`), fotos reais da M3T, cores da marca.
+- SEM PREÇO E SEM "A PARTIR DE" nos cards; remover a nota "valores a partir de são exemplos". Toque no card → abre o orçamento já com o serviço selecionado → WhatsApp.
+
 ## DECISÃO 2 — ANIMAÇÃO DE ENTRADA DO SITE "TOPOGRAFIA E AGRIMENSURA"
 - ORIGEM: https://topografia-agrimensura.onrender.com (Next.js; código-fonte NÃO está neste repositório — reconstruir a partir da referência `media-source/referencias/topografia-agrimensura/abertura-sequencia.jpg`).
 - REAPROVEITAR: abertura com o texto TOPOGRAFIA / AGRIMENSURA em contorno que se preenche → hero com O PROFISSIONAL RECORTADO (SEM FUNDO) NA FRENTE DO TÍTULO GRANDE.
