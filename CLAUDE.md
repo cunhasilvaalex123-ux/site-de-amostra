@@ -72,3 +72,11 @@ Cada serviço tem seu estudo aprofundado em `docs/servicos/0N-*.md`.
 
 ## SITE NOVO — ONDE ESTÁ
 - Código: `m3t-site/` (Vite + React + TS + three + GSAP). Textos, serviços, perguntas do orçamento, contatos: `m3t-site/src/config/`. Cenas 3D: `m3t-site/src/scenes/`. Guia de edição: `m3t-site/README.md`. Pendências a confirmar com a M3T: `m3t-site/PENDENCIAS.md`.
+
+## ESTADO ATUAL E COMO RETOMAR (11/12/2026)
+- SITE PRONTO E APRESENTÁVEL. Todo o código está no GitHub, branch **`claude/practical-ramanujan-l7y0k7`** (o `main` ainda não tem o site novo; passar para o `main` só com ok do dono).
+- PUBLICAÇÃO NO RENDER (Static Site, sem chaves/variáveis): Branch `claude/practical-ramanujan-l7y0k7` · Root Directory `m3t-site` · Build `npm install && npm run build` · Publish `dist`. Node fixado em 22 (`m3t-site/.node-version`). Cada push no branch republica sozinho.
+- PRÓXIMO PASSO: apresentar ao cliente; ele responde as perguntas de `m3t-site/PENDENCIAS.md` (foto do Renato/autorização, logo vetorial, formiguinha em alta, "uma das poucas" na batimetria, área de atendimento, equipamentos, ART/INCRA, domínio, fotos). Com as respostas, atualizar `m3t-site/src/config/` e as imagens (`npm run imagens`).
+- A TESTAR NO CELULAR REAL depois de publicar: fluidez das cenas 3D, botões do WhatsApp, imagens de satélite do mapa do orçamento.
+- EM ABERTO: o dono disse sobre a abertura "eu só não quero que…" (frase cortada) — perguntar.
+- PRÉVIA EM ARQUIVO ÚNICO (para mostrar na conversa): build com `vite-plugin-singlefile` (instalar com `--no-save`), imagens embutidas como data URI; sai em `m3t-site/previa/` (ignorada pelo git).
