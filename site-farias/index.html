@@ -39,8 +39,8 @@
 <!-- ABERTURA: vídeo do logo em loop -->
 <section class="opening" id="inicio">
   <video class="opening-video" id="openingVideo" autoplay muted loop playsinline preload="auto" poster="/video/abertura.webp" aria-hidden="true" tabindex="-1">
-    <source src="/video/abertura.webm" type="video/webm">
     <source src="/video/abertura.mp4" type="video/mp4">
+    <source src="/video/abertura.webm" type="video/webm">
   </video>
   <div class="opening-shade"></div>
   <div class="opening-foot">
@@ -96,13 +96,9 @@
     </div>
     <div class="film">
       <div class="film-screen">
-        <img class="film-poster" src="/img/film-poster.webp" alt="Carro com o capô aberto na oficina, mostrando bateria, motor de partida e alternador" loading="lazy" decoding="async">
-        <canvas id="film3d" aria-label="Animação em 3D: um carro entra na oficina, o capô abre, o motor de partida gira o motor e o alternador recarrega a bateria" role="img"></canvas>
-        <div class="film-labels" id="filmLabels" aria-hidden="true"></div>
-        <div class="film-hud" id="filmHud" aria-hidden="true"><span>Bateria</span><b><i id="filmVolt">12,4</i> V</b></div>
-        <div class="film-fade" id="filmFade" aria-hidden="true"></div>
-        <p class="film-loading" aria-hidden="true">Carregando animação</p>
-        <button class="film-toggle" id="filmToggle" type="button" aria-pressed="false" aria-label="Pausar animação">
+        <img class="film-poster" src="/video/filme.webp" alt="Carro com o capô aberto na oficina, mostrando bateria, motor de partida e alternador" loading="lazy" decoding="async">
+        <video class="film-video" id="filmVideo" muted loop playsinline preload="none" aria-label="Animação: um carro entra na oficina, o capô abre, o motor de partida gira o motor e o alternador recarrega a bateria"></video>
+        <button class="film-toggle" id="filmToggle" type="button" aria-pressed="false" aria-label="Pausar vídeo">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="p-pause" d="M5 3h3v12H5zM10 3h3v12h-3z" fill="currentColor"/><path class="p-play" d="M5 3l10 6-10 6z" fill="currentColor"/></svg>
         </button>
       </div>

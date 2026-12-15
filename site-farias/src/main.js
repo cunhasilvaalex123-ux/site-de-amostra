@@ -6,11 +6,11 @@ import './styles.css';
 import logoSvg from './logo-farias.svg?raw';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { WA_NUMBER, waLink } from './contact.js';
 import { initHours } from './hours.js';
 import { initQuote } from './quote.js';
 import { initAltScroll } from './altscroll.js';
+import { initFilm } from './film.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,26 +26,6 @@ document.querySelectorAll('[data-wa]').forEach((a) => {
   a.rel = 'noopener';
 });
 void WA_NUMBER;
-
-// Rolagem suave (uma única instância, no relógio do GSAP)
-let lenis = null;
-if (!reduce) {
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true, syncTouch: false });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute('href');
-    if (id.length < 2) return;
-    const target = document.querySelector(id);
-    if (!target) return;
-    e.preventDefault();
-    lenis.scrollTo(target, { offset: id === '#inicio' ? 0 : -20 });
-    history.replaceState(null, '', id);
-  });
-}
 
 // Topo some ao descer e volta ao subir
 const top = document.getElementById('top');
@@ -152,16 +132,8 @@ if (bot) {
   });
 }
 
-// Filme 3D (carro na oficina): carregado quando a seção se aproxima
-const filmSec = document.getElementById('como-funciona');
-const filmObs = new IntersectionObserver((entries) => {
-  if (!entries.some((e) => e.isIntersecting)) return;
-  filmObs.disconnect();
-  import('./film3d.js')
-    .then((m) => m.initFilm3d({ reduce }))
-    .catch(() => filmSec.querySelector('.film-screen')?.classList.add('no-webgl'));
-}, { rootMargin: '120% 0px' });
-filmObs.observe(filmSec);
+// Filme da partida e da carga: vídeo leve (renderizado a partir da cena 3D)
+initFilm({ reduce });
 
 // Alternador montado pela rolagem (peças recortadas da imagem da oficina)
 initAltScroll({ reduce });

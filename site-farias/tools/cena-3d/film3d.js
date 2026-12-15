@@ -566,7 +566,7 @@ export async function initFilm3d({ reduce }) {
   };
   layout();
   // ganchos para testes visuais
-  window.__film = { tl, S, render: () => tick(0, 16), seek: (t) => { tl.seek(t, false); tick(0, 16); } };
+  window.__film = { tl, S, render: () => tick(0, 16), step: (ms) => tick(0, ms), seek: (t) => { tl.seek(t, false); tick(0, 16); } };
 
   if (reduce) {
     tl.progress(14.3 / tl.duration()).pause();
