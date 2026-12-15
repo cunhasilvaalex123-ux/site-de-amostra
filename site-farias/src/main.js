@@ -11,6 +11,7 @@ import { initHours } from './hours.js';
 import { initQuote } from './quote.js';
 import { initAltScroll } from './altscroll.js';
 import { initFilm } from './film.js';
+import { controlVideo } from './autoplay.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,13 +45,14 @@ initQuote();
 // Vídeo de abertura: roda em loop enquanto a primeira tela está à vista
 const video = document.getElementById('openingVideo');
 if (video) {
-  if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
-  else {
-    const tryPlay = () => { const p = video.play(); if (p) p.catch(() => {}); };
-    new IntersectionObserver((es) => { if (es[0].isIntersecting) tryPlay(); else video.pause(); }, { threshold: 0.05 }).observe(video);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && video.getBoundingClientRect().bottom > 0) tryPlay(); });
-    // aparelhos que bloqueiam autoplay: começa no primeiro toque
-    window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+  const ctl = controlVideo(video);
+  // vídeo é o conteúdo principal da entrada: roda mesmo com "reduzir movimento" ligado
+  // (muitos celulares ligam isso sozinhos no modo economia)
+  {
+    let onScreen = true;
+    new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) ctl.play(); else ctl.pause(); }, { threshold: 0.05 }).observe(video);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && onScreen) ctl.play(); });
+    ctl.play();
   }
 }
 
@@ -133,7 +135,8 @@ if (bot) {
 }
 
 // Filme da partida e da carga: vídeo leve (renderizado a partir da cena 3D)
-initFilm({ reduce });
+initFilm({ reduce: false });
 
 // Alternador montado pela rolagem (peças recortadas da imagem da oficina)
-initAltScroll({ reduce });
+// a montagem acompanha o dedo, então funciona também com "reduzir movimento"
+initAltScroll({ reduce: false });

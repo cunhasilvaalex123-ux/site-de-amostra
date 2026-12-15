@@ -43,6 +43,7 @@
     <source src="/video/abertura.webm" type="video/webm">
   </video>
   <div class="opening-shade"></div>
+  <button class="tap-play" type="button" data-tap-play="openingVideo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Toque para ver</span></button>
   <div class="opening-foot">
     <h1 class="opening-title"><span class="sr-only">Auto Elétrica Farias: </span>Elétrica de carros e caminhões em Mantena, MG</h1>
     <p class="opening-hours" data-status></p>
@@ -98,6 +99,7 @@
       <div class="film-screen">
         <img class="film-poster" src="/video/filme.webp" alt="Carro com o capô aberto na oficina, mostrando bateria, motor de partida e alternador" loading="lazy" decoding="async">
         <video class="film-video" id="filmVideo" muted loop playsinline preload="none" aria-label="Animação: um carro entra na oficina, o capô abre, o motor de partida gira o motor e o alternador recarrega a bateria"></video>
+        <button class="tap-play" type="button" data-tap-play="filmVideo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Toque para ver</span></button>
         <button class="film-toggle" id="filmToggle" type="button" aria-pressed="false" aria-label="Pausar vídeo">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="p-pause" d="M5 3h3v12H5zM10 3h3v12h-3z" fill="currentColor"/><path class="p-play" d="M5 3l10 6-10 6z" fill="currentColor"/></svg>
         </button>
@@ -181,7 +183,7 @@
         <h3>Como chegou</h3><p>Sujeira, desgaste e carga fraca.</p>
       </li>
       <li>
-        <figure class="ba-duo"><img src="/img/pecas-alternador-1280.webp" srcset="/img/pecas-alternador-640.webp 640w, /img/pecas-alternador-1280.webp 1280w" sizes="(max-width: 800px) 100vw, 33vw" alt="Tampas e placa retificadora do alternador desmontado" loading="lazy"><img src="/img/alternador-troca-pecas-640.webp" alt="Rolamentos e placa retificadora sendo trocados" loading="lazy"></figure>
+        <figure><img src="/img/alternador-troca-pecas-640.webp" alt="Peças trocadas no alternador: rolamentos 6202 e placa retificadora, a velha ao lado da nova" loading="lazy"></figure>
         <h3>Desmontado</h3><p>Troca do rolamento 6202, da placa retificadora e do porta-escovas.</p>
       </li>
       <li>

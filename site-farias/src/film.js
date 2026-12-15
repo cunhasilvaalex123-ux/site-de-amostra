@@ -3,6 +3,8 @@
   É um vídeo comum (renderizado da cena 3D da oficina), para rodar leve em qualquer celular.
   Os passos embaixo do vídeo acendem conforme o tempo do vídeo.
 */
+import { controlVideo } from './autoplay.js';
+
 const STEPS = [6.8, 7.9, 10.0, 11.2]; // segundos em que cada passo começa
 const END = 15.4; // depois disso a cena escurece e recomeça
 
@@ -40,6 +42,7 @@ export function initFilm({ reduce }) {
     return;
   }
 
+  const ctl = controlVideo(video);
   let loaded = false; let visible = false; let userPaused = false;
   const load = () => {
     if (loaded) return;
@@ -49,7 +52,7 @@ export function initFilm({ reduce }) {
   };
   const sync = () => {
     const run = visible && !userPaused && !document.hidden;
-    if (run) { load(); const p = video.play(); if (p) p.catch(() => {}); } else video.pause();
+    if (run) { load(); ctl.play(); } else ctl.pause();
   };
   video.addEventListener('playing', () => screen.classList.add('ready'));
   video.addEventListener('timeupdate', () => setStep(stepAt(video.currentTime)));
@@ -58,8 +61,6 @@ export function initFilm({ reduce }) {
   new IntersectionObserver((es) => { if (es[0].isIntersecting) load(); }, { rootMargin: '60% 0px' }).observe(screen);
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(screen);
   document.addEventListener('visibilitychange', sync);
-  // celulares que bloqueiam vídeo automático: tenta de novo no primeiro toque
-  window.addEventListener('touchstart', () => { if (visible && !userPaused) sync(); }, { passive: true });
 
   btn?.addEventListener('click', () => {
     userPaused = !userPaused;

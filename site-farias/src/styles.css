@@ -443,3 +443,10 @@ textarea { resize: vertical; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .foot-mark { animation: none; }
 }
+
+/* vídeo bloqueado pelo aparelho (modo economia de bateria etc.): botão próprio, sem o símbolo do sistema */
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+video::-webkit-media-controls { display: none !important; }
+.tap-play { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 16px; border: 0; border-radius: 999px; background: rgba(227,16,27,.92); color: #fff; font: 700 14px var(--f-display); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0,0,0,.7); }
+.tap-play svg { width: 24px; height: 24px; }
+.tap-play[hidden] { display: none; }
