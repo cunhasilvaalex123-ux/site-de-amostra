@@ -9,7 +9,6 @@ import Lenis from 'lenis';
 import { WA_NUMBER, waLink } from './contact.js';
 import { initHours } from './hours.js';
 import { initQuote } from './quote.js';
-import { playIntro } from './intro.js';
 import { initAltScroll } from './altscroll.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -61,8 +60,38 @@ window.addEventListener('scroll', onScroll, { passive: true });
 initHours();
 initQuote();
 
-// Intro primeiro; o resto começa logo em seguida (sem esperar a intro)
-playIntro({ logoSvg, reduce, lenis });
+// Vídeo de abertura: roda em loop enquanto a primeira tela está à vista
+const video = document.getElementById('openingVideo');
+if (video) {
+  if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+  else {
+    const tryPlay = () => { const p = video.play(); if (p) p.catch(() => {}); };
+    new IntersectionObserver((es) => { if (es[0].isIntersecting) tryPlay(); else video.pause(); }, { threshold: 0.05 }).observe(video);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && video.getBoundingClientRect().bottom > 0) tryPlay(); });
+    // aparelhos que bloqueiam autoplay: começa no primeiro toque
+    window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+  }
+}
+
+// Mascote: balão "Entre em contato com a gente!"
+const mascot = document.getElementById('mascot');
+const bubble = document.getElementById('mascotBubble');
+if (mascot && bubble) {
+  let closed = false;
+  try { closed = sessionStorage.getItem('farias-balao') === '0'; } catch { /* sem armazenamento */ }
+  if (closed) mascot.classList.add('bubble-off');
+  else if (window.matchMedia('(max-width: 760px)').matches && !reduce) {
+    // No celular o balão aparece por alguns segundos e volta de tempos em tempos,
+    // para não ficar por cima dos botões enquanto a pessoa lê.
+    const show = () => { bubble.classList.add('on'); setTimeout(() => bubble.classList.remove('on'), 6500); };
+    setTimeout(show, 2500);
+    setInterval(show, 28000);
+  } else setTimeout(() => bubble.classList.add('on'), reduce ? 0 : 2200);
+  document.getElementById('mascotClose')?.addEventListener('click', () => {
+    mascot.classList.add('bubble-off');
+    try { sessionStorage.setItem('farias-balao', '0'); } catch { /* sem armazenamento */ }
+  });
+}
 
 // Filme 3D (carro na oficina): carregado quando a seção se aproxima
 const filmSec = document.getElementById('como-funciona');

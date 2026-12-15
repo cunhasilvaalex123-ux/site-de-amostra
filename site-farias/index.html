@@ -18,14 +18,6 @@
 </head>
 <body>
 
-<!-- Intro animada do logo -->
-<div class="intro" id="intro" aria-hidden="true">
-  <svg class="intro-bolt" id="introBolt" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
-  <div class="intro-logo" id="introLogo"></div>
-  <div class="intro-flash" id="introFlash"></div>
-  <button class="intro-skip" id="introSkip" type="button">Pular</button>
-</div>
-
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
 <header class="top" id="top">
@@ -44,8 +36,29 @@
 
 <main id="conteudo">
 
+<!-- ABERTURA: vídeo do logo em loop -->
+<section class="opening" id="inicio">
+  <video class="opening-video" id="openingVideo" autoplay muted loop playsinline preload="auto" poster="/video/abertura.webp" aria-hidden="true" tabindex="-1">
+    <source src="/video/abertura.webm" type="video/webm">
+    <source src="/video/abertura.mp4" type="video/mp4">
+  </video>
+  <div class="opening-shade"></div>
+  <div class="opening-body">
+    <h1 class="opening-title"><span class="sr-only">Auto Elétrica Farias: </span>Elétrica de carros e caminhões em Mantena (MG)</h1>
+    <div class="opening-actions">
+      <a class="btn btn-wa btn-lg" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de falar sobre um serviço."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Chamar no WhatsApp</span></a>
+      <a class="btn btn-ig btn-lg" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Ver o Instagram</span></a>
+    </div>
+    <p class="opening-hours" data-status></p>
+  </div>
+  <a class="hero-notch" href="#profissional" aria-label="Rolar para a próxima seção">
+    <svg viewBox="0 0 160 48" aria-hidden="true"><path d="M0 48C26 48 32 4 80 4s54 44 80 44Z"/></svg>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+  </a>
+</section>
+
 <!-- HERO: o profissional -->
-<section class="hero" id="inicio">
+<section class="hero" id="profissional">
   <picture class="hero-photo">
     <source media="(max-width: 700px)" srcset="/img/profissional-caminhao-640.webp 640w, /img/profissional-caminhao-1280.webp 1280w" sizes="100vw">
     <img src="/img/profissional-caminhao-16x9-1920.webp" srcset="/img/profissional-caminhao-16x9-1280.webp 1280w, /img/profissional-caminhao-16x9-1920.webp 1920w" sizes="100vw" alt="Profissional da Auto Elétrica Farias, de camisa vermelha, ao lado de um caminhão Mercedes que teve o chicote elétrico trocado na oficina" fetchpriority="high">
@@ -53,23 +66,19 @@
   <div class="hero-shade"></div>
   <div class="hero-body">
     <div class="hero-logo" data-logo></div>
-    <h1>Elétrica de carros e caminhões, feita por quem você conhece.</h1>
+    <h2 class="hero-title">Elétrica de carros e caminhões, feita por quem você conhece.</h2>
     <p class="hero-sub">Alternador, motor de partida, ventoinha, lâmpadas, engate de reboque e instalação elétrica completa. Em Mantena, saída para Cachoeirinha.</p>
     <div class="hero-actions">
-      <a class="btn btn-wa" href="#" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de falar sobre um serviço.">
+      <a class="btn btn-wa" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de falar sobre um serviço.">
         <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Chamar no WhatsApp</span>
       </a>
+      <a class="btn btn-ig" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></a>
       <a class="btn btn-ghost" href="#orcamento"><span>Montar orçamento</span></a>
     </div>
   </div>
   <a class="hero-award" href="#premio">
     <img src="/img/premio-placas-640.webp" alt="" width="64" height="76" loading="lazy">
     <span><strong>Prêmio Falcão de Ouro 2025</strong>Melhores do Ano em Mantena</span>
-  </a>
-  <p class="hero-hours" data-status></p>
-  <a class="hero-notch" href="#como-funciona" aria-label="Rolar para a próxima seção">
-    <svg viewBox="0 0 160 48" aria-hidden="true"><path d="M0 48C26 48 32 4 80 4s54 44 80 44Z"/></svg>
-    <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
   </a>
 </section>
 
@@ -124,6 +133,16 @@
   </div>
 </section>
 
+<aside class="cta-strip" aria-label="Contato">
+  <div class="wrap cta-in">
+    <p><b>Seu alternador está dando problema?</b>Luz da bateria acesa, carro descarregando ou barulho na frente do motor? Chama a gente.</p>
+    <div class="cta-actions">
+      <a class="btn btn-wa" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site. Acho que meu alternador está com problema."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <a class="btn btn-ig" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></a>
+    </div>
+  </div>
+</aside>
+
 <!-- SERVIÇOS -->
 <section class="services" id="servicos">
   <div class="wrap">
@@ -135,12 +154,12 @@
       <article class="svc svc-photo svc-a">
         <img src="/img/alternador-revisado-logo-1280.webp" srcset="/img/alternador-revisado-logo-640.webp 640w, /img/alternador-revisado-logo-1280.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="Alternador revisado na frente do banner da Auto Elétrica Farias" loading="lazy">
         <div class="svc-text"><h3>Alternador</h3><p>Revisão e recondicionamento: rolamento, placa retificadora e porta-escovas. Temos alternadores em estoque.</p>
-          <a class="btn btn-wa btn-sm" href="#" data-wa="Olá! Vim pelo site e quero um orçamento para o alternador."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Orçar alternador</span></a></div>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site e quero um orçamento para o alternador."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Orçar alternador</span></a></div>
       </article>
       <article class="svc svc-photo svc-b">
         <img src="/img/motor-de-partida-1280.webp" srcset="/img/motor-de-partida-640.webp 640w, /img/motor-de-partida-1280.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" alt="Motor de partida" loading="lazy">
         <div class="svc-text"><h3>Motor de partida</h3><p>O arranque. Revisão preventiva e conserto quando o carro demora ou não quer pegar.</p>
-          <a class="btn btn-wa btn-sm" href="#" data-wa="Olá! Vim pelo site e quero um orçamento para o motor de partida (arranque)."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Orçar arranque</span></a></div>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site e quero um orçamento para o motor de partida (arranque)."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Orçar arranque</span></a></div>
       </article>
       <article class="svc svc-c"><svg class="svc-ico" aria-hidden="true"><use href="#i-chicote"/></svg><h3>Instalação elétrica e chicote</h3><p>Instalação geral e troca de chicote completo, até de caminhão para caminhão, como o da foto lá em cima.</p></article>
       <article class="svc"><svg class="svc-ico" aria-hidden="true"><use href="#i-fan"/></svg><h3>Ventoinha</h3><p>O sistema de arrefecimento que segura a temperatura do motor.</p></article>
@@ -177,6 +196,16 @@
   </div>
 </section>
 
+<aside class="cta-strip" aria-label="Contato">
+  <div class="wrap cta-in">
+    <p><b>Quer ver mais serviços prontos?</b>No Instagram tem os trabalhos da semana. No WhatsApp a gente responde o seu orçamento.</p>
+    <div class="cta-actions">
+      <a class="btn btn-wa" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de um orçamento."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <a class="btn btn-ig" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></a>
+    </div>
+  </div>
+</aside>
+
 <!-- PRÊMIO -->
 <section class="award" id="premio">
   <div class="wrap award-grid">
@@ -189,6 +218,16 @@
     </div>
   </div>
 </section>
+
+<aside class="cta-strip" aria-label="Contato">
+  <div class="wrap cta-in">
+    <p><b>Fale direto com a oficina</b>Mande uma mensagem com o modelo do carro e o que está acontecendo.</p>
+    <div class="cta-actions">
+      <a class="btn btn-wa" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <a class="btn btn-ig" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></a>
+    </div>
+  </div>
+</aside>
 
 <!-- ORÇAMENTO -->
 <section class="quote" id="orcamento">
@@ -260,7 +299,7 @@
       <p class="hours-status" data-status></p>
     </div>
     <div class="contact-btns">
-      <a class="btn btn-wa btn-lg" href="#" data-wa="Olá! Vim pelo site da Auto Elétrica Farias."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>(33) 99929-5189</span></a>
+      <a class="btn btn-wa btn-lg" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>(33) 99929-5189</span></a>
       <a class="btn btn-ig btn-lg" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>@auto.eletricafarias</span></a>
     </div>
   </div>
@@ -272,13 +311,45 @@
   <div class="wrap foot-in">
     <div class="foot-logo" data-logo></div>
     <p>Auto Elétrica Farias, Mantena, MG. Prêmio Falcão de Ouro 2025, Melhores do Ano.</p>
+    <div class="foot-actions">
+      <a class="btn btn-wa btn-sm" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <a class="btn btn-ig btn-sm" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>@auto.eletricafarias</span></a>
+    </div>
   </div>
 </footer>
+
+<!-- Botões na beirada (computador) -->
+<nav class="edge" aria-label="Redes da oficina">
+  <a class="edge-btn edge-wa" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="edge-btn edge-ig" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></a>
+</nav>
+
+<!-- Mascote -->
+<div class="mascot" id="mascot">
+  <div class="mascot-bubble" id="mascotBubble" role="status">
+    <a href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de falar com vocês.">Entre em contato com a gente!<small><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Resposta pelo WhatsApp</small></a>
+    <button type="button" class="mascot-close" id="mascotClose" aria-label="Fechar mensagem">×</button>
+  </div>
+  <a class="mascot-body" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de falar com vocês." aria-label="Mascote da Farias: entre em contato pelo WhatsApp">
+    <svg viewBox="0 0 120 160" aria-hidden="true">
+      <defs><linearGradient id="mBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a52"/><stop offset="1" stop-color="#b80c15"/></linearGradient></defs>
+      <ellipse cx="58" cy="154" rx="26" ry="5" fill="rgba(0,0,0,.25)"/>
+      <path d="M30 82 L14 96" stroke="#b80c15" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="13" cy="97" r="7" fill="#fff" stroke="#b80c15" stroke-width="3"/>
+      <path d="M62 8 L24 84 L54 84 L42 146 L96 62 L66 62 L84 8 Z" fill="url(#mBody)" stroke="url(#mBody)" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M64 14 L36 70" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>
+      <g class="mascot-arm"><path d="M90 66 L106 46" stroke="#b80c15" stroke-width="7" stroke-linecap="round"/><circle cx="108" cy="43" r="7.5" fill="#fff" stroke="#b80c15" stroke-width="3"/></g>
+      <g class="mascot-eyes"><ellipse cx="50" cy="47" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="66" cy="47" rx="6" ry="7" fill="#fff"/><circle cx="51.5" cy="48.5" r="3.3" fill="#111"/><circle cx="67" cy="48.5" r="3.1" fill="#111"/><circle cx="52.6" cy="47.2" r="1.1" fill="#fff"/><circle cx="68" cy="47.2" r="1" fill="#fff"/></g>
+      <path d="M47 61 Q57 70 66 60" fill="#5c0408" stroke="#5c0408" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="42" cy="60" r="3.5" fill="#ff8a8f" opacity=".7"/>
+    </svg>
+  </a>
+</div>
 
 <!-- Botões flutuantes -->
 <div class="float" aria-label="Contato rápido">
   <a class="float-btn float-ig" href="https://www.instagram.com/auto.eletricafarias/" target="_blank" rel="noopener" aria-label="Instagram da Auto Elétrica Farias"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a>
-  <a class="float-btn float-wa" href="#" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de um orçamento." aria-label="Chamar a Auto Elétrica Farias no WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="float-btn float-wa" href="https://wa.me/5533999295189" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Auto Elétrica Farias e gostaria de um orçamento." aria-label="Chamar a Auto Elétrica Farias no WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 </div>
 
 <!-- Ícones -->
