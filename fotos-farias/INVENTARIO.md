@@ -14,7 +14,7 @@ Informações da empresa e serviços: ver `EMPRESA.md`.
 |---|---|---|---|
 | `profissional-caminhao` | 08 | Profissional de polo vermelha, braços cruzados, ao lado de caminhão Mercedes revisado (troca de chicote completo), dentro do galpão | **Fundo de seção de destaque** (o rosto de quem faz o serviço). Texto à direita sobre o caminhão ou à esquerda com degradê |
 | `premio-donos` | 01 | Os dois donos com a placa Falcão de Ouro 2025, fundo zigue-zague P&B | "Sobre nós" / prêmio |
-| `premio-trio` | 02 | Os donos com placa e certificado, painel roxo do prêmio | Seção do prêmio |
+| `premio-placas` | 02 | Os donos com o certificado e a placa, painel roxo do prêmio. **Recortado para tirar a 3ª pessoa (prefeito), a pedido do cliente** | Seção do prêmio |
 | `alternador-revisado-logo` | 04 | Alternador revisado diante do banner com o logo | Card do serviço de alternador / hero de produto |
 | `pecas-alternador` | 05 | Tampas e placa retificadora de alternador desmontado | "Por dentro do alternador" |
 | `alternador-estoque-1/2/3` | 03 | Alternadores da grade do post "em estoque" | Galeria de estoque |
@@ -24,6 +24,7 @@ Informações da empresa e serviços: ver `EMPRESA.md`.
 | `fachada-parcial` | 02 | Topo da fachada com a faixa | Só provisório: **pedir a foto inteira da fachada** |
 
 ## Limitações
+- Foto 02 original tem 3 pessoas: **não usar a versão com o prefeito no site**. Só `premio-placas`.
 - Tudo vem de prints de redes sociais já comprimidas. A IA recupera nitidez, mas texturas finas podem ficar com aspecto "pintado". Para o topo do site o ideal ainda é a foto original da galeria do celular.
 - `premio-donos`: o lado direito foi cortado para tirar os ícones do Instagram que ficavam por cima da foto.
 - Logo: usar o vetor/arquivo da arte quando houver; a versão ampliada serve como provisória.
