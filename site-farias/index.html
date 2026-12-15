@@ -89,7 +89,12 @@
     </div>
     <div class="film">
       <div class="film-screen">
-        <svg id="film" viewBox="0 0 1600 900" role="img" aria-label="Animação: um carro chega, o capô abre, o motor de partida gira o motor e o alternador recarrega a bateria"></svg>
+        <img class="film-poster" src="/img/film-poster.webp" alt="Carro com o capô aberto na oficina, mostrando bateria, motor de partida e alternador" loading="lazy" decoding="async">
+        <canvas id="film3d" aria-label="Animação em 3D: um carro entra na oficina, o capô abre, o motor de partida gira o motor e o alternador recarrega a bateria" role="img"></canvas>
+        <div class="film-labels" id="filmLabels" aria-hidden="true"></div>
+        <div class="film-hud" id="filmHud" aria-hidden="true"><span>Bateria</span><b><i id="filmVolt">12,4</i> V</b></div>
+        <div class="film-fade" id="filmFade" aria-hidden="true"></div>
+        <p class="film-loading" aria-hidden="true">Carregando animação</p>
         <button class="film-toggle" id="filmToggle" type="button" aria-pressed="false" aria-label="Pausar animação">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="p-pause" d="M5 3h3v12H5zM10 3h3v12h-3z" fill="currentColor"/><path class="p-play" d="M5 3l10 6-10 6z" fill="currentColor"/></svg>
         </button>

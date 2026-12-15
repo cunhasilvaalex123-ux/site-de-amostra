@@ -10,7 +10,6 @@ import { WA_NUMBER, waLink } from './contact.js';
 import { initHours } from './hours.js';
 import { initQuote } from './quote.js';
 import { playIntro } from './intro.js';
-import { initFilm } from './film.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,7 +62,17 @@ initQuote();
 
 // Intro primeiro; o resto começa logo em seguida (sem esperar a intro)
 playIntro({ logoSvg, reduce, lenis });
-initFilm({ reduce });
+
+// Filme 3D (carro na oficina): carregado quando a seção se aproxima
+const filmSec = document.getElementById('como-funciona');
+const filmObs = new IntersectionObserver((entries) => {
+  if (!entries.some((e) => e.isIntersecting)) return;
+  filmObs.disconnect();
+  import('./film3d.js')
+    .then((m) => m.initFilm3d({ reduce }))
+    .catch(() => filmSec.querySelector('.film-screen')?.classList.add('no-webgl'));
+}, { rootMargin: '120% 0px' });
+filmObs.observe(filmSec);
 
 // O alternador 3D (three.js) só é carregado quando a seção se aproxima
 const altSec = document.getElementById('alternador');
