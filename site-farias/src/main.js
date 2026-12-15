@@ -10,6 +10,7 @@ import { WA_NUMBER, waLink } from './contact.js';
 import { initHours } from './hours.js';
 import { initQuote } from './quote.js';
 import { playIntro } from './intro.js';
+import { initAltScroll } from './altscroll.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,13 +75,5 @@ const filmObs = new IntersectionObserver((entries) => {
 }, { rootMargin: '120% 0px' });
 filmObs.observe(filmSec);
 
-// O alternador 3D (three.js) só é carregado quando a seção se aproxima
-const altSec = document.getElementById('alternador');
-const altObs = new IntersectionObserver((entries) => {
-  if (!entries.some((e) => e.isIntersecting)) return;
-  altObs.disconnect();
-  import('./alternator3d.js')
-    .then((m) => m.initAlternator({ reduce }))
-    .catch(() => altSec.classList.add('no-webgl'));
-}, { rootMargin: '150% 0px' });
-altObs.observe(altSec);
+// Alternador montado pela rolagem (peças recortadas da imagem da oficina)
+initAltScroll({ reduce });

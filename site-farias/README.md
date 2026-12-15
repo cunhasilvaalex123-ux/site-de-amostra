@@ -1,6 +1,6 @@
 # Site Auto Elétrica Farias
 
-Site de uma página: intro animada do logo, filme 3D em loop da partida e da carga (three.js, renderizado em tempo real), alternador 3D que desmonta com a rolagem (three.js), serviços, antes e depois, prêmio, orçamento pelo WhatsApp e contato.
+Site de uma página: intro animada do logo, filme 3D em loop da partida e da carga (three.js, renderizado em tempo real), alternador que se monta com a rolagem (peças recortadas da imagem da oficina), serviços, antes e depois, prêmio, orçamento pelo WhatsApp e contato.
 
 ## Rodar
 

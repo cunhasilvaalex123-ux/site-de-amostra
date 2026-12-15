@@ -109,18 +109,18 @@
   </div>
 </section>
 
-<!-- ALTERNADOR 3D (rolagem) -->
-<section class="alt3d" id="alternador" aria-label="Alternador desmontado peça por peça conforme a rolagem">
-  <div class="alt3d-pin">
-    <canvas id="alt3d" aria-hidden="true"></canvas>
-    <div class="alt3d-labels" id="alt3dLabels" aria-hidden="true"></div>
-    <div class="alt3d-copy">
+<!-- ALTERNADOR: montado pela rolagem (imagem da oficina) -->
+<section class="alts" id="alternador" aria-label="Alternador montado peça por peça conforme a rolagem">
+  <div class="alts-pin">
+    <div class="alts-copy">
       <h2>Por dentro do alternador</h2>
-      <div class="alt3d-captions" id="alt3dCaptions" aria-live="polite"></div>
+      <div class="alts-captions" id="altCaptions" aria-live="polite"></div>
     </div>
-    <div class="alt3d-progress" aria-hidden="true"><i id="alt3dBar"></i></div>
-    <p class="alt3d-hint" id="alt3dHint">Role para desmontar. Volte para montar.</p>
-    <img class="alt3d-fallback" src="/img/alternador-revisado-logo-1280.webp" alt="Alternador revisado pela Auto Elétrica Farias" loading="lazy">
+    <div class="alts-stage" id="altStage" role="img" aria-label="Peças do alternador: polia, tampa dianteira, rotor, estator, tampa traseira, retificador, regulador e capa traseira">
+      <span class="alts-chip" id="altChip" aria-hidden="true"></span>
+    </div>
+    <div class="alts-progress" aria-hidden="true"><i id="altBar"></i></div>
+    <p class="alts-hint" id="altHint">Role para montar. Volte para desmontar.</p>
   </div>
 </section>
 
