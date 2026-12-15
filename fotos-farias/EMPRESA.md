@@ -7,12 +7,15 @@ Fonte: o que o cliente informou na conversa + o que dá para ler nos prints. **S
 |---|---|---|
 | Nome | Auto Elétrica Farias | logo, posts |
 | Cidade | Mantena — MG | localização dos posts |
-| Endereço | Rua Manuel Amâncio Pereira, 03 — Bairro Operários, saída para Cachoeir… | artes de post. **Confirmar** o final ("saída para Cachoeirinha"?) |
-| WhatsApp / telefone 1 | (33) 99929-5189 | arte do logo (com ícone de WhatsApp). **Confirmar** |
-| Telefone 2 | (33) 99125-5029 | arte do logo e artes de post ("Faça já o seu agendamento") |
+| Endereço | Rua Manuel Amâncio Pereira, 03 — Bairro Operários, saída para Cachoeirinha — Mantena/MG | artes de post + confirmado pelo cliente |
+| WhatsApp / telefone | **(33) 99929-5189** — único número no site | arte do logo; cliente pediu só o primeiro número |
+| ~~(33) 99125-5029~~ | **não usar** no site (aparece nas artes antigas) | cliente |
 | Instagram / Facebook | @auto.eletricafarias | arte do logo |
 | Atende | carros e caminhões | faixa da fachada, foto do caminhão |
-| Horário | — | **falta informar** |
+| Horário | Segunda a sexta, 7h30–17h30 | cliente |
+| Sábado | 7h30–11h **somente até 31/12/2026**. A partir de 01/01/2027 **não abre aos sábados** | cliente |
+
+> Site: como ele deve ir ao ar perto da virada do ano, mostrar **só segunda a sexta** (ou programar o sábado para sumir sozinho em 01/01/2027).
 
 > Correção: no inventário anterior eu tinha lido os telefones da faixa da fachada (print pequeno) de forma errada. Os números acima vêm da arte do logo, que está nítida.
 
