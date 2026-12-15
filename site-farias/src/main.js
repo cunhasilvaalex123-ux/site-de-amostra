@@ -1,5 +1,6 @@
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/archivo/wdth-italic.css';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/inter-tight';
 import './styles.css';
 import logoSvg from './logo-farias.svg?raw';
@@ -73,22 +74,80 @@ if (video) {
   }
 }
 
-// Mascote: balão "Entre em contato com a gente!"
-const mascot = document.getElementById('mascot');
-const bubble = document.getElementById('mascotBubble');
-if (mascot && bubble) {
-  let closed = false;
-  try { closed = sessionStorage.getItem('farias-balao') === '0'; } catch { /* sem armazenamento */ }
-  if (closed) mascot.classList.add('bubble-off');
-  else if (window.matchMedia('(max-width: 760px)').matches && !reduce) {
-    // No celular o balão aparece por alguns segundos e volta de tempos em tempos,
-    // para não ficar por cima dos botões enquanto a pessoa lê.
-    const show = () => { bubble.classList.add('on'); setTimeout(() => bubble.classList.remove('on'), 6500); };
-    setTimeout(show, 2500);
-    setInterval(show, 28000);
-  } else setTimeout(() => bubble.classList.add('on'), reduce ? 0 : 2200);
-  document.getElementById('mascotClose')?.addEventListener('click', () => {
-    mascot.classList.add('bubble-off');
+// Mascote: robô da Farias que muda de canto conforme a seção da página
+const bot = document.getElementById('bot');
+if (bot) {
+  const small = matchMedia('(max-width: 760px)');
+  const body = bot.querySelector('.bot-body');
+  let quiet = false;
+  try { quiet = sessionStorage.getItem('farias-balao') === '0'; } catch { /* sem armazenamento */ }
+  if (quiet) bot.classList.add('quiet');
+
+  // Sequência de cantos: no celular só os de baixo, para não cobrir os títulos
+  const ROUTE_WIDE = ['br', 'tr', 'bl', 'tl', 'br', 'bl', 'tr', 'tl', 'br'];
+  const ROUTE_SMALL = ['br', 'bl', 'br', 'bl', 'br', 'bl', 'br', 'bl', 'br'];
+  const sections = ['inicio', 'profissional', 'como-funciona', 'alternador', 'servicos', 'antes-e-depois', 'premio', 'orcamento', 'contato']
+    .map((id) => document.getElementById(id)).filter(Boolean);
+
+  let corner = null; let x = 0; let timer = 0; let hush = 0;
+  // No celular o balão fala por alguns segundos em cada canto e some, para não tampar o texto
+  const say = () => {
+    bot.classList.add('talk');
+    clearTimeout(hush);
+    if (small.matches) hush = setTimeout(() => bot.classList.remove('talk'), 5500);
+  };
+  const target = (c) => {
+    const vw = document.documentElement.clientWidth; const vh = window.innerHeight;
+    const w = bot.offsetWidth; const h = body.offsetHeight;
+    const m = small.matches ? 10 : 22;
+    const left = c[1] === 'l';
+    const nx = left ? m + (small.matches ? 0 : 6) : vw - w - m;
+    let ny;
+    if (c[0] === 't') ny = (small.matches ? 70 : 92) + 70;
+    else ny = vh - h - m - (left ? 0 : 56 * 2 + 10 + 16);
+    return [Math.round(nx), Math.round(ny), left];
+  };
+  const go = (c, animate) => {
+    const [nx, ny, left] = target(c);
+    bot.dataset.side = left ? 'left' : 'right';
+    bot.classList.toggle('no-anim', !animate || reduce);
+    if (animate && !reduce && corner && c !== corner) {
+      bot.classList.remove('talk');
+      bot.classList.add('flying');
+      bot.classList.toggle('to-left', nx < x);
+      bot.classList.toggle('to-right', nx >= x);
+      clearTimeout(timer);
+      timer = setTimeout(() => { bot.classList.remove('flying'); say(); }, 1300);
+    } else say();
+    bot.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+    corner = c; x = nx;
+  };
+  const route = () => (small.matches ? ROUTE_SMALL : ROUTE_WIDE);
+  let current = 0;
+  go(route()[0], false);
+  requestAnimationFrame(() => bot.classList.add('ready'));
+  const secObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const i = sections.indexOf(e.target);
+      if (i !== current) { current = i; go(route()[i], true); }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sections.forEach((s) => secObs.observe(s));
+  // Barra de endereço do celular muda a altura ao rolar: só reposiciona, sem cortar o voo
+  let rz = 0; let lastW = document.documentElement.clientWidth;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(rz);
+    rz = requestAnimationFrame(() => {
+      const w = document.documentElement.clientWidth;
+      if (w !== lastW) { lastW = w; go(route()[current], false); return; }
+      const [nx, ny] = target(corner);
+      bot.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+    });
+  });
+
+  document.getElementById('botClose')?.addEventListener('click', () => {
+    bot.classList.add('quiet');
     try { sessionStorage.setItem('farias-balao', '0'); } catch { /* sem armazenamento */ }
   });
 }
