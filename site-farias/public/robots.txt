@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://auto-eletrica-farias.onrender.com/sitemap.xml
