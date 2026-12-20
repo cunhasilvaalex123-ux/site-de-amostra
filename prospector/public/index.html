@@ -40,8 +40,9 @@
   .t-sem_site { background: #ff6b6b22; color: var(--red); }
   .t-fora_do_ar { background: #f5b94222; color: var(--amber); }
   .t-so_rede_social { background: #b18cff22; color: var(--violet); }
+  .t-sem_sistema { background: #3ddc9722; color: var(--accent); }
   .t-site_fraco { background: #6aa8ff22; color: var(--blue); }
-  .t-ok { background: #3ddc9722; color: var(--accent); }
+  .t-ok { background: #8a92a322; color: var(--muted); }
   ul.issues { margin: 4px 0 0; padding-left: 16px; color: var(--muted); font-size: 12px; }
   a { color: var(--blue); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -89,14 +90,14 @@
   </table>
 </main>
 <script>
-const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social', site_fraco: 'Site fraco / sem sistema', ok: 'Site ok' };
+const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social', sem_sistema: 'Tem site, mas sem sistema', site_fraco: 'Site só desatualizado', ok: 'Site ok' };
 const PIPE = ['novo', 'contatado', 'respondeu', 'reunião', 'fechado', 'descartado'];
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const crm = JSON.parse(localStorage.getItem('prospector-crm') || '{}');
 const saveCrm = () => localStorage.setItem('prospector-crm', JSON.stringify(crm));
 let results = [];
-const hidden = new Set(['ok']);
+const hidden = new Set(['ok', 'site_fraco']); // foco: quem NÃO tem site ou sistema
 
 fetch('/api/status').then((r) => r.json()).then((s) => {
   $('#keynote').textContent = s.hasKey ? '✓ Chave do Google Places configurada' : '⚠ Sem chave do Google Places — configure o .env (veja o README) ou use o modo demonstração';

@@ -68,11 +68,12 @@ export async function analyzeBusiness(biz) {
       if (!WHATSAPP.test(html)) { issues.push('Sem botão de WhatsApp'); score += 8; }
       if (wantsBooking && !BOOKING_SIGNS.test(html)) { issues.push('Sem agendamento online'); score += 22; }
       if (wantsMenu && !MENU_SIGNS.test(html)) { issues.push('Sem cardápio digital / pedido online'); score += 18; }
-      if (issues.length === 0) { status = 'ok'; score = 5; }
+      if (issues.some((i) => i.startsWith('Sem agendamento') || i.startsWith('Sem cardápio'))) status = 'sem_sistema';
+      else if (issues.length === 0) { status = 'ok'; score = 5; }
     }
   }
 
-  if (status !== 'site_fraco' && status !== 'ok') {
+  if (!['site_fraco', 'sem_sistema', 'ok'].includes(status)) {
     if (wantsBooking) issues.push('Nicho que pede agendamento online');
     if (wantsMenu) issues.push('Nicho que pede cardápio digital');
   }
@@ -104,6 +105,7 @@ function pitch(biz, status, issues) {
       return `${intro}${nota}. Vi que hoje vocês usam só o Instagram/link na bio como site. Um site próprio passa mais confiança e aparece no Google para quem ainda não segue vocês. Posso te mandar um modelo de como ficaria?`;
     case 'fora_do_ar':
       return `${intro}${nota}. Tentei acessar o site de vocês (${biz.website}) e ele não está abrindo — quem procura vocês no Google pode estar desistindo. Eu consigo colocar um site novo e rápido no ar. Quer que eu te mostre?`;
+    case 'sem_sistema':
     case 'site_fraco':
       return `${intro}${nota}. Dei uma olhada no site e notei alguns pontos que podem estar custando clientes: ${issues.slice(0, 3).join('; ').toLowerCase()}. Eu faço uma versão moderna${issues.some((i) => i.includes('agendamento')) ? ' com agendamento online' : ''}. Posso te mandar uma prévia?`;
     default:

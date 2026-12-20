@@ -8,7 +8,8 @@ Ferramenta pessoal de prospecção. Você escolhe **nichos** (dentista, barbeari
 | **Sem site** | Não tem site cadastrado no Google |
 | **Site fora do ar** | Site dá erro, não abre, está "em construção" ou com domínio parado |
 | **Só rede social** | O "site" é Instagram, Facebook, Linktree, wa.me… |
-| **Site fraco / sem sistema** | Sem HTTPS, não funciona no celular, plataforma gratuita, rodapé antigo, sem botão de WhatsApp, **sem agendamento online** (clínicas, salões, barbearias…) ou **sem cardápio digital** (restaurantes) |
+| **Tem site, mas sem sistema** | Site sem agendamento online (clínicas, salões, barbearias…) ou sem cardápio digital (restaurantes) |
+| *Site só desatualizado* | Tem site e sistema, só está velho (sem HTTPS, ruim no celular…). Escondido por padrão |
 
 Cada comércio ganha uma **nota de oportunidade (0–100)**, um botão de **WhatsApp com a mensagem
 pronta**, link do Maps e um mini-CRM (novo → contatado → respondeu → reunião → fechado), salvo no navegador.
