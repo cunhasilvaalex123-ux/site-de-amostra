@@ -48,6 +48,14 @@
   a:hover { text-decoration: underline; }
   .actions { display: flex; flex-direction: column; gap: 6px; min-width: 150px; }
   .actions a, .actions button { font-size: 12px; padding: 6px 10px; text-align: center; }
+  .direct { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-top: 12px; }
+  .direct h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+  .direct .combo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 4px 0; }
+  .direct .combo span { min-width: 220px; color: var(--muted); }
+  .btn { display: inline-block; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+  .btn.maps { background: #4285f4; color: #fff; }
+  .btn.insta { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); color: #fff; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
   .wa { background: #25d366; color: #052e16; border-radius: 6px; font-weight: 600; }
   select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px; font: inherit; font-size: 12px; }
   tr.done td { opacity: .45; }
@@ -72,6 +80,11 @@
     </label>
     <button id="go" type="submit">Buscar</button>
   </form>
+  <div class="direct" id="direct">
+    <h2>Pesquisar direto no Google Maps e no Instagram</h2>
+    <div class="note" style="margin-bottom:6px">Abre a pesquisa pronta numa aba nova, usando os nichos e regiões digitados acima.</div>
+    <div id="combos"></div>
+  </div>
   <div class="row">
     <label class="chk">Fonte:
       <select id="source">
@@ -99,6 +112,17 @@
 const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social / diretório', sem_sistema: 'Tem site, mas sem sistema', site_fraco: 'Site velho / design ruim', ok: 'Site ok' };
 const PIPE = ['novo', 'contatado', 'respondeu', 'reunião', 'fechado', 'descartado'];
 const $ = (s) => document.querySelector(s);
+const mapsSearch = (q) => `https://www.google.com/maps/search/${encodeURIComponent(q)}`;
+const instaSearch = (q) => `https://www.google.com/search?q=${encodeURIComponent(`site:instagram.com ${q}`)}`;
+function renderCombos() {
+  const niches = $('#niches').value.split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+  const regions = $('#regions').value.split(/[;\n]/).map((x) => x.trim()).filter(Boolean);
+  const combos = niches.flatMap((n) => regions.map((r) => `${n} em ${r}`)).slice(0, 30);
+  $('#combos').innerHTML = combos.length ? combos.map((q) => `<div class="combo"><span>${esc(q)}</span>
+    <a class="btn maps" href="${mapsSearch(q)}" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    <a class="btn insta" href="${instaSearch(q)}" target="_blank" rel="noopener">Procurar no Instagram</a></div>`).join('')
+    : '<span class="note">Digite um nicho e uma região acima.</span>';
+}
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const crm = JSON.parse(localStorage.getItem('prospector-crm') || '{}');
 const saveCrm = () => localStorage.setItem('prospector-crm', JSON.stringify(crm));
@@ -115,6 +139,7 @@ for (const k of ['niches', 'regions']) {
   const v = localStorage.getItem('prospector-' + k);
   if (v) $('#' + k).value = v;
 }
+renderCombos();
 
 function syncMax() {
   const google = $('#source').value === 'google';
@@ -123,6 +148,9 @@ function syncMax() {
   if (!google && +$('#max').value === 60) $('#max').value = 200;
 }
 $('#source').addEventListener('change', () => { localStorage.setItem('prospector-source', $('#source').value); syncMax(); });
+
+$('#niches').addEventListener('input', renderCombos);
+$('#regions').addEventListener('input', renderCombos);
 
 $('#f').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -176,6 +204,7 @@ function render() {
         <button class="ghost" data-copy="${esc(b.id)}" type="button">Copiar mensagem</button>
         <a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener">Ver no Maps</a>
         ${b.googleUrl ? `<a href="${esc(b.googleUrl)}" target="_blank" rel="noopener">Conferir no Google</a>` : ''}
+        <a href="${instaSearch(`${b.name} ${b.region}`)}" target="_blank" rel="noopener">Procurar no Instagram</a>
         <select data-crm="${esc(b.id)}">${PIPE.map((p) => `<option ${p === st ? 'selected' : ''}>${p}</option>`).join('')}</select>
       </div></td></tr>`;
   }).join('');

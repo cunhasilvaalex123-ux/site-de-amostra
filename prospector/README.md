@@ -48,5 +48,6 @@ Para usar o Google, crie a chave (abaixo), copie `.env.example` para `.env` e co
 
 - No Google, cada combinação nicho × região traz no máximo 60 resultados. Para cobrir uma cidade,
   liste vários bairros, um por linha.
+- O painel "Pesquisar direto" abre o Google Maps e o Instagram já com a pesquisa pronta (ex.: "barbearia em Governador Valadares, MG"), para achar mais comércios na mão.
 - Filtre "Só celular" para ficar só com números que provavelmente têm WhatsApp.
 - Leia a mensagem antes de enviar e personalize — mensagem genérica em massa vira bloqueio no WhatsApp.
