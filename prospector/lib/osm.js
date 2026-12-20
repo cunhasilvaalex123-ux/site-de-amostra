@@ -122,7 +122,7 @@ async function overpass(query) {
       lastErr = e;
     }
   }
-  throw lastErr;
+  throw new Error(`Os servidores do OpenStreetMap não responderam (${lastErr?.cause?.code || lastErr?.message}). Eles ficam ocupados às vezes: espere 1 minuto e busque de novo.`);
 }
 
 function normUrl(u) {
