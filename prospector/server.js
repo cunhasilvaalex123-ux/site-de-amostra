@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { searchPlaces } from './lib/places.js';
+import { searchOsm } from './lib/osm.js';
 import { analyzeBusiness, mapLimit } from './lib/analyze.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -33,14 +34,16 @@ function demoPlaces(niche, region) {
   }));
 }
 
-async function runSearch({ niches, regions, max, demo }) {
-  if (!demo && !API_KEY) throw new Error('Configure GOOGLE_PLACES_API_KEY no arquivo prospector/.env (veja o README) ou marque "modo demonstração".');
+async function runSearch({ niches, regions, max, source }) {
+  if (source === 'google' && !API_KEY) throw new Error('Sem chave do Google: escolha a fonte "OpenStreetMap (grátis)" ou configure GOOGLE_PLACES_API_KEY no prospector/.env.');
   const seen = new Map();
   const errors = [];
   for (const niche of niches) {
     for (const region of regions) {
       try {
-        const list = demo ? demoPlaces(niche, region) : await searchPlaces({ apiKey: API_KEY, niche, region, max });
+        const list = source === 'demo' ? demoPlaces(niche, region)
+          : source === 'osm' ? await searchOsm({ niche, region, max })
+          : await searchPlaces({ apiKey: API_KEY, niche, region, max });
         for (const p of list) if (!seen.has(p.id)) seen.set(p.id, p);
       } catch (e) {
         errors.push(`${niche} / ${region}: ${e.message}`);
@@ -51,7 +54,7 @@ async function runSearch({ niches, regions, max, demo }) {
   analyzed.sort((a, b) => b.score - a.score);
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const file = path.join(DATA_DIR, `busca-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
-  fs.writeFileSync(file, JSON.stringify({ niches, regions, results: analyzed }, null, 2));
+  fs.writeFileSync(file, JSON.stringify({ source, niches, regions, results: analyzed }, null, 2));
   return { results: analyzed, errors, savedTo: path.relative(DIR, file) };
 }
 
@@ -72,8 +75,10 @@ const server = http.createServer(async (req, res) => {
       const niches = split(body.niches, /[,;\n]/);
       const regions = split(body.regions, /[;\n]/); // vírgula faz parte do nome: "Moema, São Paulo"
       if (!niches.length || !regions.length) throw new Error('Informe pelo menos um nicho e uma região.');
-      const max = Math.min(60, Math.max(1, Number(body.max) || 60));
-      const out = await runSearch({ niches, regions, max, demo: Boolean(body.demo) });
+      const source = body.demo ? 'demo' : ['google', 'osm', 'demo'].includes(body.source) ? body.source : (API_KEY ? 'google' : 'osm');
+      const limit = source === 'google' ? 60 : 500; // o Google entrega no máximo 60 por busca
+      const max = Math.min(limit, Math.max(1, Number(body.max) || limit));
+      const out = await runSearch({ niches, regions, max, source });
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify(out));
     }
@@ -84,7 +89,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+server.requestTimeout = 0; // buscas grandes podem levar vários minutos
 server.listen(PORT, () => {
   console.log(`\n  Prospector rodando em http://localhost:${PORT}`);
-  console.log(API_KEY ? '  Chave do Google Places: OK\n' : '  ⚠ Sem GOOGLE_PLACES_API_KEY — só o modo demonstração vai funcionar.\n');
+  console.log(API_KEY ? '  Chave do Google Places: OK\n' : '  Sem chave do Google — usando OpenStreetMap (grátis).\n');
 });

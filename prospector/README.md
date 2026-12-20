@@ -16,20 +16,25 @@ Cada comércio ganha uma **nota de oportunidade (0–100)**, um botão de **What
 pronta**, link do Maps e um mini-CRM (novo → contatado → respondeu → reunião → fechado), salvo no navegador.
 Dá para exportar tudo em CSV (abre no Excel). Cada busca também fica salva em `data/`.
 
+## De onde vêm os comércios
+
+| Fonte | Precisa de | Prós e contras |
+|---|---|---|
+| **OpenStreetMap** (padrão) | Nada — sem cadastro, sem cartão | Grátis e sem limite de 60, mas no Brasil tem menos comércios e muitos sem telefone. "Sem site" aqui quer dizer "sem site no mapa": use o link **Conferir no Google** antes de abordar |
+| **Google Maps** | Chave da Places API (pede cartão; tem cota grátis) | Bem mais completo, com telefone e avaliações. Máximo de 60 por busca |
+| **Demonstração** | Nada | Dados fictícios, só para ver a tela |
+
 ## Como rodar (no seu computador)
 
-1. Instale o [Node.js](https://nodejs.org) 20.12 ou mais novo.
-2. Crie a chave do Google (passo abaixo) e copie `.env.example` para `.env` com ela:
-   ```
-   GOOGLE_PLACES_API_KEY=sua_chave_aqui
-   ```
-3. Na pasta `prospector`, rode:
+1. Instale o [Node.js](https://nodejs.org) (versão LTS).
+2. Na pasta `prospector`, rode:
    ```
    node server.js
    ```
-4. Abra http://localhost:3333
+3. Abra http://localhost:3333, escolha a fonte e busque.
 
-Sem chave, marque **Modo demonstração** para ver a tela funcionando com dados fictícios.
+Para usar o Google, crie a chave (abaixo), copie `.env.example` para `.env` e cole a chave em
+`GOOGLE_PLACES_API_KEY=`.
 
 ## Chave da Google Places API
 
@@ -42,7 +47,7 @@ Sem chave, marque **Modo demonstração** para ver a tela funcionando com dados 
 
 ## Dicas de uso
 
-- Cada combinação nicho × região traz no máximo 60 resultados (limite do Google). Para cobrir uma cidade,
+- No Google, cada combinação nicho × região traz no máximo 60 resultados. Para cobrir uma cidade,
   liste vários bairros, um por linha.
 - Filtre "Só celular" para ficar só com números que provavelmente têm WhatsApp.
 - Leia a mensagem antes de enviar e personalize — mensagem genérica em massa vira bloqueio no WhatsApp.

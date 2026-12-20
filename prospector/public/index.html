@@ -68,12 +68,18 @@
       <textarea id="regions" rows="1">Moema, São Paulo</textarea>
     </label>
     <label>Máx. por busca
-      <input id="max" type="number" min="1" max="60" value="60">
+      <input id="max" type="number" min="1" max="500" value="60">
     </label>
     <button id="go" type="submit">Buscar</button>
   </form>
   <div class="row">
-    <label class="chk"><input type="checkbox" id="demo"> Modo demonstração (dados fictícios, sem chave)</label>
+    <label class="chk">Fonte:
+      <select id="source">
+        <option value="osm">OpenStreetMap (grátis, sem cartão)</option>
+        <option value="google">Google Maps (precisa de chave)</option>
+        <option value="demo">Demonstração (dados fictícios)</option>
+      </select>
+    </label>
     <span class="note" id="keynote"></span>
   </div>
   <div id="msg" class="row"></div>
@@ -100,14 +106,23 @@ let results = [];
 const hidden = new Set(['ok']); // só esconde quem já tem site bom e com sistema
 
 fetch('/api/status').then((r) => r.json()).then((s) => {
-  $('#keynote').textContent = s.hasKey ? '✓ Chave do Google Places configurada' : '⚠ Sem chave do Google Places — configure o .env (veja o README) ou use o modo demonstração';
-  if (!s.hasKey) $('#demo').checked = true;
+  $('#keynote').textContent = s.hasKey ? '✓ Chave do Google configurada' : 'Sem chave do Google — o OpenStreetMap funciona sem nada';
+  $('#source').value = localStorage.getItem('prospector-source') || (s.hasKey ? 'google' : 'osm');
+  syncMax();
 });
 
 for (const k of ['niches', 'regions']) {
   const v = localStorage.getItem('prospector-' + k);
   if (v) $('#' + k).value = v;
 }
+
+function syncMax() {
+  const google = $('#source').value === 'google';
+  $('#max').max = google ? 60 : 500;
+  if (google && +$('#max').value > 60) $('#max').value = 60;
+  if (!google && +$('#max').value === 60) $('#max').value = 200;
+}
+$('#source').addEventListener('change', () => { localStorage.setItem('prospector-source', $('#source').value); syncMax(); });
 
 $('#f').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -117,7 +132,7 @@ $('#f').addEventListener('submit', async (e) => {
   $('#msg').innerHTML = '<span class="note">Buscando no Google Maps e testando cada site… isso leva de 20s a 2 min.</span>';
   try {
     const r = await fetch('/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ niches: $('#niches').value, regions: $('#regions').value, max: $('#max').value, demo: $('#demo').checked }) });
+      body: JSON.stringify({ niches: $('#niches').value, regions: $('#regions').value, max: $('#max').value, source: $('#source').value }) });
     const data = await r.json();
     if (data.error) throw new Error(data.error);
     results = data.results;
@@ -149,7 +164,7 @@ function render() {
     return `<tr class="${['fechado', 'descartado'].includes(st) ? 'done' : ''}">
       <td class="score">${b.score}</td>
       <td><div class="name">${esc(b.name)}</div>
-        <div class="sub">${esc(b.category)} · ${b.rating ? `${b.rating}★ (${b.reviews})` : 'sem avaliações'}</div>
+        <div class="sub">${esc(b.category)}${b.rating ? ` · ${b.rating}★ (${b.reviews})` : ''}</div>
         <div class="sub">${esc(b.address)}</div></td>
       <td><span class="tag t-${b.status}">${LABEL[b.status]}</span>
         ${b.website ? `<div class="sub"><a href="${esc(b.website)}" target="_blank" rel="noopener">${esc(b.website.replace(/^https?:\/\//, '').slice(0, 40))}</a></div>` : ''}
@@ -160,6 +175,7 @@ function render() {
         ${wa ? `<a class="wa" href="${wa}" target="_blank" rel="noopener">WhatsApp c/ mensagem</a>` : ''}
         <button class="ghost" data-copy="${esc(b.id)}" type="button">Copiar mensagem</button>
         <a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener">Ver no Maps</a>
+        ${b.googleUrl ? `<a href="${esc(b.googleUrl)}" target="_blank" rel="noopener">Conferir no Google</a>` : ''}
         <select data-crm="${esc(b.id)}">${PIPE.map((p) => `<option ${p === st ? 'selected' : ''}>${p}</option>`).join('')}</select>
       </div></td></tr>`;
   }).join('');

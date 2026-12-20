@@ -39,7 +39,7 @@ export async function analyzeBusiness(biz) {
 
   if (!biz.website) {
     status = 'sem_site';
-    issues.push('Não tem site no Google');
+    issues.push(biz.source === 'osm' ? 'Nenhum site no mapa — confira no Google antes de abordar' : 'Não tem site no Google');
     score = 85;
   } else if (SOCIAL.test(biz.website)) {
     status = 'so_rede_social';
@@ -104,7 +104,7 @@ function toWhatsApp(phone) {
 
 function pitch(biz, status, issues) {
   const nome = biz.name;
-  const intro = `Olá! Tudo bem? Encontrei a ${nome} no Google Maps`;
+  const intro = `Olá! Tudo bem? Encontrei a ${nome} pesquisando negócios da região`;
   const nota = biz.rating ? ` e vi que vocês têm ótimas avaliações (${biz.rating}★)` : '';
   switch (status) {
     case 'sem_site':
