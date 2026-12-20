@@ -1,9 +1,0 @@
-{
-  "name": "prospector",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "description": "Ferramenta pessoal de prospecção: comércios sem site, com site fora do ar ou sem sistema.",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20.12" }
-}
