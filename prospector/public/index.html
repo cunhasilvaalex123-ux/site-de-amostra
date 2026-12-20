@@ -53,6 +53,12 @@
   .direct .combo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 4px 0; }
   .direct .combo span { min-width: 220px; color: var(--muted); }
   .btn { display: inline-block; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+  form.add { background: none; border: 0; padding: 0; border-radius: 0; }
+  .add { display: grid; grid-template-columns: 2fr 1.3fr 1.6fr 1.2fr 1.4fr auto; gap: 8px; align-items: end; margin-top: 4px; }
+  .add input { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; font: inherit; }
+  .direct hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0 12px; }
+  .mine { display: inline-block; font-size: 11px; color: var(--accent); border: 1px solid #3ddc9755; border-radius: 99px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
+  @media (max-width: 820px) { .add { grid-template-columns: 1fr; } }
   .btn.maps { background: #4285f4; color: #fff; }
   .btn.insta { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); color: #fff; }
   .btn:hover { text-decoration: none; filter: brightness(1.1); }
@@ -84,6 +90,18 @@
     <h2>Pesquisar direto no Google Maps e no Instagram</h2>
     <div class="note" style="margin-bottom:6px">Abre a pesquisa pronta numa aba nova, usando os nichos e regiões digitados acima.</div>
     <div id="combos"></div>
+    <hr>
+    <h2>Achou um comércio no Maps ou no Instagram? Adicione à lista</h2>
+    <div class="note" style="margin-bottom:6px">O Prospector testa o site, dá a nota e monta a mensagem igual aos outros. Fica salvo neste navegador.</div>
+    <form class="add" id="addForm">
+      <label>Nome do comércio *<input id="aName" required placeholder="Barbearia do Zé"></label>
+      <label>Telefone / WhatsApp<input id="aPhone" placeholder="(33) 99999-9999"></label>
+      <label>Site ou @Instagram<input id="aSite" placeholder="deixe vazio se não tiver"></label>
+      <label>Nicho<input id="aNiche" placeholder="barbearia"></label>
+      <label>Cidade<input id="aRegion" placeholder="Governador Valadares, MG"></label>
+      <button id="aGo" type="submit">Adicionar</button>
+    </form>
+    <div id="aMsg" class="note" style="margin-top:6px"></div>
   </div>
   <div class="row">
     <label class="chk">Fonte:
@@ -126,7 +144,14 @@ function renderCombos() {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const crm = JSON.parse(localStorage.getItem('prospector-crm') || '{}');
 const saveCrm = () => localStorage.setItem('prospector-crm', JSON.stringify(crm));
+let searchResults = [];
+let manual = JSON.parse(localStorage.getItem('prospector-manual') || '[]');
 let results = [];
+function mergeResults() {
+  const ids = new Set(manual.map((b) => b.id));
+  results = [...manual, ...searchResults.filter((b) => !ids.has(b.id))].sort((a, b) => b.score - a.score);
+}
+mergeResults();
 const hidden = new Set(['ok']); // só esconde quem já tem site bom e com sistema
 
 fetch('/api/status').then((r) => r.json()).then((s) => {
@@ -149,6 +174,39 @@ function syncMax() {
 }
 $('#source').addEventListener('change', () => { localStorage.setItem('prospector-source', $('#source').value); syncMax(); });
 
+function fillAddDefaults() {
+  if (!$('#aNiche').value) $('#aNiche').placeholder = $('#niches').value.split(/[,;\n]/)[0].trim() || 'barbearia';
+  if (!$('#aRegion').value) $('#aRegion').placeholder = $('#regions').value.split(/[;\n]/)[0].trim() || 'Cidade, UF';
+}
+fillAddDefaults();
+$('#niches').addEventListener('input', fillAddDefaults);
+$('#regions').addEventListener('input', fillAddDefaults);
+
+$('#addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#aGo').disabled = true;
+  $('#aMsg').textContent = 'Analisando…';
+  try {
+    const r = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: $('#aName').value, phone: $('#aPhone').value, website: $('#aSite').value,
+        niche: $('#aNiche').value || $('#aNiche').placeholder, region: $('#aRegion').value || $('#aRegion').placeholder }) });
+    const b = await r.json();
+    if (b.error) throw new Error(b.error);
+    b.manual = true;
+    manual.push(b);
+    localStorage.setItem('prospector-manual', JSON.stringify(manual));
+    mergeResults();
+    render();
+    $('#aMsg').textContent = `✓ ${b.name} adicionado — nota ${b.score} (${LABEL[b.status]}).`;
+    for (const id of ['aName', 'aPhone', 'aSite']) $('#' + id).value = '';
+    $('#aName').focus();
+  } catch (err) {
+    $('#aMsg').innerHTML = `<span class="err">${esc(err.message)}</span>`;
+  } finally {
+    $('#aGo').disabled = false;
+  }
+});
+
 $('#niches').addEventListener('input', renderCombos);
 $('#regions').addEventListener('input', renderCombos);
 
@@ -163,8 +221,9 @@ $('#f').addEventListener('submit', async (e) => {
       body: JSON.stringify({ niches: $('#niches').value, regions: $('#regions').value, max: $('#max').value, source: $('#source').value }) });
     const data = await r.json();
     if (data.error) throw new Error(data.error);
-    results = data.results;
-    $('#msg').innerHTML = `<span class="note">${results.length} comércios analisados · salvo em ${esc(data.savedTo)}</span>` +
+    searchResults = data.results;
+    mergeResults();
+    $('#msg').innerHTML = `<span class="note">${searchResults.length} comércios analisados · salvo em ${esc(data.savedTo)}</span>` +
       (data.errors.length ? `<div class="err">${esc(data.errors.join('\n'))}</div>` : '');
     render();
   } catch (err) {
@@ -191,7 +250,7 @@ function render() {
     const wa = b.whatsapp ? `https://wa.me/${b.whatsapp.number}?text=${encodeURIComponent(b.pitch)}` : null;
     return `<tr class="${['fechado', 'descartado'].includes(st) ? 'done' : ''}">
       <td class="score">${b.score}</td>
-      <td><div class="name">${esc(b.name)}</div>
+      <td><div class="name">${esc(b.name)}${b.manual ? '<span class="mine">adicionado por você</span>' : ''}</div>
         <div class="sub">${esc(b.category)}${b.rating ? ` · ${b.rating}★ (${b.reviews})` : ''}</div>
         <div class="sub">${esc(b.address)}</div></td>
       <td><span class="tag t-${b.status}">${LABEL[b.status]}</span>
@@ -205,6 +264,7 @@ function render() {
         <a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener">Ver no Maps</a>
         ${b.googleUrl ? `<a href="${esc(b.googleUrl)}" target="_blank" rel="noopener">Conferir no Google</a>` : ''}
         <a href="${instaSearch(`${b.name} ${b.region}`)}" target="_blank" rel="noopener">Procurar no Instagram</a>
+        ${b.manual ? `<button class="ghost" data-remove="${esc(b.id)}" type="button">Remover</button>` : ''}
         <select data-crm="${esc(b.id)}">${PIPE.map((p) => `<option ${p === st ? 'selected' : ''}>${p}</option>`).join('')}</select>
       </div></td></tr>`;
   }).join('');
@@ -213,6 +273,12 @@ function render() {
 document.addEventListener('click', (e) => {
   const k = e.target.closest('.stat')?.dataset.k;
   if (k) { hidden.has(k) ? hidden.delete(k) : hidden.add(k); render(); }
+  const rm = e.target.dataset.remove;
+  if (rm && confirm('Remover este comércio da lista?')) {
+    manual = manual.filter((b) => b.id !== rm);
+    localStorage.setItem('prospector-manual', JSON.stringify(manual));
+    mergeResults(); render();
+  }
   const id = e.target.dataset.copy;
   if (id) {
     navigator.clipboard.writeText(results.find((b) => b.id === id).pitch);
@@ -233,6 +299,7 @@ $('#csv').addEventListener('click', () => {
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `prospeccao-${new Date().toISOString().slice(0, 10)}.csv` });
   a.click();
 });
+if (results.length) render();
 </script>
 </body>
 </html>

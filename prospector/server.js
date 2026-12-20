@@ -69,6 +69,37 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ hasKey: Boolean(API_KEY) }));
     }
+    if (req.method === 'POST' && req.url === '/api/analyze') {
+      // Comércio adicionado à mão (achado no Google Maps / Instagram)
+      let raw = '';
+      for await (const chunk of req) raw += chunk;
+      const b = JSON.parse(raw || '{}');
+      const name = String(b.name || '').trim();
+      if (!name) throw new Error('Informe pelo menos o nome do comércio.');
+      const region = String(b.region || '').trim();
+      let website = String(b.website || '').trim();
+      if (/^@[\w.]+$/.test(website)) website = `https://instagram.com/${website.slice(1)}`;
+      else if (website && !/^https?:\/\//i.test(website)) website = `http://${website}`;
+      const q = encodeURIComponent(`${name} ${region}`.trim());
+      const biz = {
+        id: `manual-${Date.now()}`,
+        name,
+        address: region,
+        phone: String(b.phone || '').trim(),
+        phoneIntl: String(b.phone || '').trim(),
+        website,
+        rating: null,
+        reviews: 0,
+        mapsUrl: `https://www.google.com/maps/search/${q}`,
+        googleUrl: `https://www.google.com/search?q=${q}`,
+        category: String(b.niche || '').trim() || 'comércio',
+        niche: String(b.niche || '').trim(),
+        region,
+        source: 'manual',
+      };
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify(await analyzeBusiness(biz)));
+    }
     if (req.method === 'POST' && req.url === '/api/search') {
       let raw = '';
       for await (const chunk of req) raw += chunk;
