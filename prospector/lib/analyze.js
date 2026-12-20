@@ -1,6 +1,8 @@
 // Analisa a presença digital de um comércio e calcula a "nota de oportunidade".
 
 const SOCIAL = /(instagram\.com|facebook\.com|fb\.com|linktr\.ee|linktree|wa\.me|whatsapp\.com|tiktok\.com|bio\.link|beacons\.ai|taplink)/i;
+// Páginas de diretório/marketplace: o comércio aparece lá, mas não tem site próprio
+const DIRECTORY = /(zomato\.com|ifood\.com|tripadvisor\.|guiamais\.|apontador\.|pizzariaweb\.|doctoralia\.|boaconsulta\.|yelp\.|foursquare\.|telelistas\.|encontra[a-z]*\.com|solutudo\.|cylex|hotfrog|guiadacidade|google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl|booksy\.com|trinks\.com|anota\.ai|goomer\.app|ubereats|rappi\.|aiqfome)/i;
 const FREE_BUILDER = /(wixsite\.com|blogspot\.|wordpress\.com|webnode\.|site123\.|negocio\.site|business\.site|godaddysites\.com|ueniweb|yolasite)/i;
 const PARKED = /(domain (is )?for sale|dom[ií]nio (est[aá] )?(à|a) venda|este dom[ií]nio|parked domain|index of \/|site em constru[cç][aã]o|em manuten[cç][aã]o|coming soon|account suspended|conta suspensa|default web site page|hostgator|it works!)/i;
 const WHATSAPP = /(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|whatsapp)/i;
@@ -25,7 +27,7 @@ async function fetchSite(url) {
     const html = (await res.text()).slice(0, 400_000);
     return { ok: res.ok, status: res.status, finalUrl: res.url || url, html };
   } catch (err) {
-    return { ok: false, status: 0, finalUrl: url, html: '', error: err?.cause?.code || err?.name || 'erro' };
+    return { ok: false, status: 0, finalUrl: url, html: '', error: err?.cause?.code || (err?.name === 'TimeoutError' ? 'demorou demais' : err?.cause?.message || err?.message || 'erro') };
   }
 }
 
@@ -44,6 +46,10 @@ export async function analyzeBusiness(biz) {
   } else if (SOCIAL.test(biz.website)) {
     status = 'so_rede_social';
     issues.push('O "site" é só rede social / link na bio');
+    score = 75;
+  } else if (DIRECTORY.test(biz.website)) {
+    status = 'so_rede_social';
+    issues.push(`Sem site próprio — só aparece em diretório (${new URL(biz.website).hostname.replace(/^www\./, '')})`);
     score = 75;
   } else {
     const site = await fetchSite(biz.website);
@@ -110,7 +116,7 @@ function pitch(biz, status, issues) {
     case 'sem_site':
       return `${intro}${nota}, mas reparei que vocês ainda não têm um site. Eu crio sites profissionais${issues.some((i) => i.includes('agendamento')) ? ' com agendamento online automático' : ''} que ajudam a aparecer mais no Google e a receber clientes direto pelo WhatsApp. Posso te mostrar um exemplo sem compromisso?`;
     case 'so_rede_social':
-      return `${intro}${nota}. Vi que hoje vocês usam só o Instagram/link na bio como site. Um site próprio passa mais confiança e aparece no Google para quem ainda não segue vocês. Posso te mandar um modelo de como ficaria?`;
+      return `${intro}${nota}. Vi que hoje vocês não têm um site próprio — só redes sociais ou páginas de terceiros. Um site próprio passa mais confiança e aparece no Google para quem ainda não segue vocês. Posso te mandar um modelo de como ficaria?`;
     case 'fora_do_ar':
       return `${intro}${nota}. Tentei acessar o site de vocês (${biz.website}) e ele não está abrindo — quem procura vocês no Google pode estar desistindo. Eu consigo colocar um site novo e rápido no ar. Quer que eu te mostre?`;
     case 'sem_sistema':

@@ -96,7 +96,7 @@
   </table>
 </main>
 <script>
-const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social', sem_sistema: 'Tem site, mas sem sistema', site_fraco: 'Site velho / design ruim', ok: 'Site ok' };
+const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social / diretório', sem_sistema: 'Tem site, mas sem sistema', site_fraco: 'Site velho / design ruim', ok: 'Site ok' };
 const PIPE = ['novo', 'contatado', 'respondeu', 'reunião', 'fechado', 'descartado'];
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -4,7 +4,11 @@
 
 const UA = 'Prospector/1.0 (ferramenta pessoal de prospeccao)';
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+];
 
 // Nicho em português → etiquetas do OpenStreetMap. Quem não estiver aqui é buscado pelo nome.
 const NICHES = [
@@ -106,23 +110,32 @@ function buildQuery(niche, area) {
   return `[out:json][timeout:90];${area.setup}(${parts.join('')});out center tags;`;
 }
 
-async function overpass(query) {
+/** Pergunta ao Overpass. Se estiver lotado, espera e tenta de novo (até ~2 min). */
+async function overpass(query, onWait = () => {}) {
+  const waits = [0, 8000, 15000, 30000, 60000];
   let lastErr;
-  for (const url of OVERPASS) {
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'data=' + encodeURIComponent(query),
-        signal: AbortSignal.timeout(120000),
-      });
-      if (res.ok) return await res.json();
-      lastErr = new Error(`OpenStreetMap (Overpass) respondeu ${res.status}`);
-    } catch (e) {
-      lastErr = e;
+  for (const wait of waits) {
+    if (wait) { onWait(wait); await sleep(wait); }
+    for (const url of OVERPASS) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'data=' + encodeURIComponent(query),
+          signal: AbortSignal.timeout(120000),
+        });
+        const text = await res.text();
+        if (res.ok && text.trimStart().startsWith('{')) return JSON.parse(text);
+        // Espelho com defeito ou servidor lotado devolvem HTML/XML no lugar de JSON
+        const why = text.replace(/<[^>]+>/g, ' ').match(/(Error[^.]*|at capacity|rate_limited|Too Many Requests|timeout)/i)?.[0];
+        lastErr = new Error(`${new URL(url).host} respondeu ${res.status}${why ? ` (${why.trim().slice(0, 80)})` : ''}`);
+      } catch (e) {
+        lastErr = new Error(`${new URL(url).host}: ${e.cause?.code || e.message}`);
+      }
     }
   }
-  throw new Error(`Os servidores do OpenStreetMap não responderam (${lastErr?.cause?.code || lastErr?.message}). Eles ficam ocupados às vezes: espere 1 minuto e busque de novo.`);
+  console.error('  Overpass:', lastErr?.message);
+  throw new Error('O servidor gratuito do OpenStreetMap está lotado agora. Busque esse item de novo em alguns minutos.');
 }
 
 function normUrl(u) {

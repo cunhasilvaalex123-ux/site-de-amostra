@@ -7,7 +7,7 @@ Ferramenta pessoal de prospecção. Você escolhe **nichos** (dentista, barbeari
 |---|---|
 | **Sem site** | Não tem site cadastrado no Google |
 | **Site fora do ar** | Site dá erro, não abre, está "em construção" ou com domínio parado |
-| **Só rede social** | O "site" é Instagram, Facebook, Linktree, wa.me… |
+| **Só rede social / diretório** | O "site" é Instagram, Facebook, Linktree, ou só uma página em diretório (iFood, Zomato, Doctoralia…) |
 | **Tem site, mas sem sistema** | Site sem agendamento online (clínicas, salões, barbearias…) ou sem cardápio digital (restaurantes) |
 | **Site velho / design ruim** | Sem HTTPS, ruim no celular, rodapé com ano antigo, plataforma gratuita, tecnologia ultrapassada (Flash, layout em tabelas, jQuery/Bootstrap antigos), sem botão de WhatsApp |
 | *Site ok* | Site moderno e com sistema — o único grupo escondido por padrão |
@@ -26,12 +26,11 @@ Dá para exportar tudo em CSV (abre no Excel). Cada busca também fica salva em 
 
 ## Como rodar (no seu computador)
 
-1. Instale o [Node.js](https://nodejs.org) (versão LTS).
-2. Na pasta `prospector`, rode:
-   ```
-   node server.js
-   ```
-3. Abra http://localhost:3333, escolha a fonte e busque.
+1. Instale o [Node.js](https://nodejs.org) (versão LTS) — uma vez só.
+2. Abra a pasta `prospector` e dê **dois cliques em `INICIAR-PROSPECTOR.bat`** (no Mac: `INICIAR-PROSPECTOR-mac.command`).
+3. O navegador abre sozinho em http://localhost:3333. Deixe a janela preta aberta enquanto usa.
+
+Se o OpenStreetMap disser que está lotado, é o servidor gratuito dele: espere alguns minutos e busque de novo.
 
 Para usar o Google, crie a chave (abaixo), copie `.env.example` para `.env` e cole a chave em
 `GOOGLE_PLACES_API_KEY=`.

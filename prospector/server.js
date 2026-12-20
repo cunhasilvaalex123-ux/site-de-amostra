@@ -1,5 +1,6 @@
 // Prospector — servidor local. Rode com:  node server.js   e abra http://localhost:3333
 import http from 'node:http';
+import { exec } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -90,7 +91,17 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.requestTimeout = 0; // buscas grandes podem levar vários minutos
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') console.log(`\n  O Prospector já está aberto: acesse http://localhost:${PORT}\n`);
+  else console.error(e);
+});
 server.listen(PORT, () => {
   console.log(`\n  Prospector rodando em http://localhost:${PORT}`);
   console.log(API_KEY ? '  Chave do Google Places: OK\n' : '  Sem chave do Google — usando OpenStreetMap (grátis).\n');
+  console.log('  Deixe esta janela aberta enquanto usa. Para desligar, feche-a.\n');
+  if (process.env.OPEN_BROWSER) {
+    const url = `http://localhost:${PORT}`;
+    const cmd = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`;
+    exec(cmd);
+  }
 });
