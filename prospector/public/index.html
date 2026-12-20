@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospector — comércios sem site</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e7e9ee; --muted: #8a92a3;
+    --accent: #3ddc97; --red: #ff6b6b; --amber: #f5b942; --blue: #6aa8ff; --violet: #b18cff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 20px 28px 8px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--muted); }
+  main { padding: 12px 28px 40px; }
+  form { display: grid; grid-template-columns: 2fr 2fr 110px auto; gap: 12px; align-items: end; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 12px; }
+  input[type=text], input[type=number], textarea { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 9px 10px; font: inherit; }
+  textarea { resize: vertical; min-height: 40px; }
+  button { background: var(--accent); color: #062417; border: 0; border-radius: 7px; padding: 10px 18px; font: 600 14px/1 inherit; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+  .chk { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text); }
+  .note { color: var(--muted); font-size: 12px; }
+  .err { color: var(--red); white-space: pre-line; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; user-select: none; }
+  .stat b { font-size: 18px; margin-right: 6px; }
+  .stat.off { opacity: .35; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; position: sticky; top: 0; background: var(--bg); }
+  td .name { font-weight: 600; }
+  td .sub { color: var(--muted); font-size: 12px; }
+  .score { font: 700 16px/1 ui-monospace, monospace; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .t-sem_site { background: #ff6b6b22; color: var(--red); }
+  .t-fora_do_ar { background: #f5b94222; color: var(--amber); }
+  .t-so_rede_social { background: #b18cff22; color: var(--violet); }
+  .t-site_fraco { background: #6aa8ff22; color: var(--blue); }
+  .t-ok { background: #3ddc9722; color: var(--accent); }
+  ul.issues { margin: 4px 0 0; padding-left: 16px; color: var(--muted); font-size: 12px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .actions { display: flex; flex-direction: column; gap: 6px; min-width: 150px; }
+  .actions a, .actions button { font-size: 12px; padding: 6px 10px; text-align: center; }
+  .wa { background: #25d366; color: #052e16; border-radius: 6px; font-weight: 600; }
+  select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px; font: inherit; font-size: 12px; }
+  tr.done td { opacity: .45; }
+  @media (max-width: 820px) { form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prospector</h1>
+  <p>Encontra comércios sem site, com site fora do ar ou sem sistema — e já monta a mensagem.</p>
+</header>
+<main>
+  <form id="f">
+    <label>Nichos (separe por vírgula)
+      <textarea id="niches" rows="1">dentista, barbearia, clínica de estética</textarea>
+    </label>
+    <label>Regiões / bairros (uma por linha ou separe com ;)
+      <textarea id="regions" rows="1">Moema, São Paulo</textarea>
+    </label>
+    <label>Máx. por busca
+      <input id="max" type="number" min="1" max="60" value="60">
+    </label>
+    <button id="go" type="submit">Buscar</button>
+  </form>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="demo"> Modo demonstração (dados fictícios, sem chave)</label>
+    <span class="note" id="keynote"></span>
+  </div>
+  <div id="msg" class="row"></div>
+  <div class="row" id="toolbar" hidden>
+    <div class="stats" id="stats"></div>
+    <span style="flex:1"></span>
+    <label class="chk"><input type="checkbox" id="onlyMobile"> Só celular (WhatsApp)</label>
+    <label class="chk"><input type="checkbox" id="hideDone"> Esconder já contatados</label>
+    <button class="ghost" id="csv" type="button">Exportar CSV</button>
+  </div>
+  <table id="tbl" hidden>
+    <thead><tr><th>Nota</th><th>Comércio</th><th>Situação</th><th>Contato</th><th>Ações</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script>
+const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social', site_fraco: 'Site fraco / sem sistema', ok: 'Site ok' };
+const PIPE = ['novo', 'contatado', 'respondeu', 'reunião', 'fechado', 'descartado'];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const crm = JSON.parse(localStorage.getItem('prospector-crm') || '{}');
+const saveCrm = () => localStorage.setItem('prospector-crm', JSON.stringify(crm));
+let results = [];
+const hidden = new Set(['ok']);
+
+fetch('/api/status').then((r) => r.json()).then((s) => {
+  $('#keynote').textContent = s.hasKey ? '✓ Chave do Google Places configurada' : '⚠ Sem chave do Google Places — configure o .env (veja o README) ou use o modo demonstração';
+  if (!s.hasKey) $('#demo').checked = true;
+});
+
+for (const k of ['niches', 'regions']) {
+  const v = localStorage.getItem('prospector-' + k);
+  if (v) $('#' + k).value = v;
+}
+
+$('#f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  localStorage.setItem('prospector-niches', $('#niches').value);
+  localStorage.setItem('prospector-regions', $('#regions').value);
+  $('#go').disabled = true;
+  $('#msg').innerHTML = '<span class="note">Buscando no Google Maps e testando cada site… isso leva de 20s a 2 min.</span>';
+  try {
+    const r = await fetch('/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ niches: $('#niches').value, regions: $('#regions').value, max: $('#max').value, demo: $('#demo').checked }) });
+    const data = await r.json();
+    if (data.error) throw new Error(data.error);
+    results = data.results;
+    $('#msg').innerHTML = `<span class="note">${results.length} comércios analisados · salvo em ${esc(data.savedTo)}</span>` +
+      (data.errors.length ? `<div class="err">${esc(data.errors.join('\n'))}</div>` : '');
+    render();
+  } catch (err) {
+    $('#msg').innerHTML = `<span class="err">${esc(err.message)}</span>`;
+  } finally {
+    $('#go').disabled = false;
+  }
+});
+
+function visible() {
+  return results.filter((b) => !hidden.has(b.status)
+    && (!$('#onlyMobile').checked || b.whatsapp?.mobile)
+    && (!$('#hideDone').checked || !crm[b.id] || crm[b.id] === 'novo'));
+}
+
+function render() {
+  const counts = {};
+  for (const b of results) counts[b.status] = (counts[b.status] || 0) + 1;
+  $('#stats').innerHTML = Object.keys(LABEL).map((k) =>
+    `<span class="stat ${hidden.has(k) ? 'off' : ''}" data-k="${k}"><b>${counts[k] || 0}</b><span class="tag t-${k}">${LABEL[k]}</span></span>`).join('');
+  $('#toolbar').hidden = $('#tbl').hidden = !results.length;
+  $('#tbl tbody').innerHTML = visible().map((b) => {
+    const st = crm[b.id] || 'novo';
+    const wa = b.whatsapp ? `https://wa.me/${b.whatsapp.number}?text=${encodeURIComponent(b.pitch)}` : null;
+    return `<tr class="${['fechado', 'descartado'].includes(st) ? 'done' : ''}">
+      <td class="score">${b.score}</td>
+      <td><div class="name">${esc(b.name)}</div>
+        <div class="sub">${esc(b.category)} · ${b.rating ? `${b.rating}★ (${b.reviews})` : 'sem avaliações'}</div>
+        <div class="sub">${esc(b.address)}</div></td>
+      <td><span class="tag t-${b.status}">${LABEL[b.status]}</span>
+        ${b.website ? `<div class="sub"><a href="${esc(b.website)}" target="_blank" rel="noopener">${esc(b.website.replace(/^https?:\/\//, '').slice(0, 40))}</a></div>` : ''}
+        <ul class="issues">${b.issues.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></td>
+      <td>${esc(b.phone) || '<span class="sub">sem telefone</span>'}
+        ${b.whatsapp ? `<div class="sub">${b.whatsapp.mobile ? 'celular' : 'fixo (talvez sem WhatsApp)'}</div>` : ''}</td>
+      <td><div class="actions">
+        ${wa ? `<a class="wa" href="${wa}" target="_blank" rel="noopener">WhatsApp c/ mensagem</a>` : ''}
+        <button class="ghost" data-copy="${esc(b.id)}" type="button">Copiar mensagem</button>
+        <a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener">Ver no Maps</a>
+        <select data-crm="${esc(b.id)}">${PIPE.map((p) => `<option ${p === st ? 'selected' : ''}>${p}</option>`).join('')}</select>
+      </div></td></tr>`;
+  }).join('');
+}
+
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('.stat')?.dataset.k;
+  if (k) { hidden.has(k) ? hidden.delete(k) : hidden.add(k); render(); }
+  const id = e.target.dataset.copy;
+  if (id) {
+    navigator.clipboard.writeText(results.find((b) => b.id === id).pitch);
+    e.target.textContent = 'Copiada ✓';
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.crm) { crm[e.target.dataset.crm] = e.target.value; saveCrm(); render(); }
+  if (e.target.id === 'onlyMobile' || e.target.id === 'hideDone') render();
+});
+
+$('#csv').addEventListener('click', () => {
+  const cols = ['score', 'name', 'category', 'status', 'issues', 'phone', 'website', 'address', 'rating', 'reviews', 'mapsUrl', 'crm', 'pitch'];
+  const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = visible().map((b) => cols.map((c) =>
+    cell(c === 'issues' ? b.issues.join(' | ') : c === 'status' ? LABEL[b.status] : c === 'crm' ? (crm[b.id] || 'novo') : b[c])).join(';'));
+  const blob = new Blob(['\ufeff' + cols.join(';') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `prospeccao-${new Date().toISOString().slice(0, 10)}.csv` });
+  a.click();
+});
+</script>
+</body>
+</html>
