@@ -19,11 +19,4 @@ foreach ($pasta in $lugares) {
   $s.Description = 'Prospector - comercios sem site'
   $s.Save()
 }
-Write-Host ''
-Write-Host '  Pronto! O atalho Prospector foi criado na Area de Trabalho e no Menu Iniciar.' -ForegroundColor Green
-Write-Host ''
-Write-Host '  Para colocar na barra de tarefas (la embaixo):'
-Write-Host '    1. Aperte a tecla Windows e digite: Prospector'
-Write-Host '    2. Clique com o botao direito nele'
-Write-Host '    3. Clique em "Fixar na barra de tarefas"'
-Write-Host ''
+Write-Host '  Icone Prospector criado na Area de Trabalho.' -ForegroundColor Green

@@ -3,6 +3,8 @@ chcp 65001 >nul
 title Prospector
 cd /d "%~dp0"
 where node >nul 2>nul
+if errorlevel 1 if exist "%ProgramFiles%\nodejs\node.exe" set "PATH=%ProgramFiles%\nodejs;%PATH%"
+where node >nul 2>nul
 if errorlevel 1 (
   echo.
   echo   O Node.js nao esta instalado.
