@@ -122,17 +122,21 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.requestTimeout = 0; // buscas grandes podem levar vários minutos
+function openBrowser() {
+  const url = `http://localhost:${PORT}`;
+  const cmd = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`;
+  exec(cmd);
+}
+
 server.on('error', (e) => {
-  if (e.code === 'EADDRINUSE') console.log(`\n  O Prospector já está aberto: acesse http://localhost:${PORT}\n`);
-  else console.error(e);
+  if (e.code !== 'EADDRINUSE') return console.error(e);
+  // Já está rodando (ex.: clicou no ícone de novo): só abre o navegador e sai
+  console.log(`\n  O Prospector já está aberto: http://localhost:${PORT}\n`);
+  if (process.env.OPEN_BROWSER) { openBrowser(); setTimeout(() => process.exit(0), 1500); }
 });
 server.listen(PORT, () => {
   console.log(`\n  Prospector rodando em http://localhost:${PORT}`);
   console.log(API_KEY ? '  Chave do Google Places: OK\n' : '  Sem chave do Google — usando OpenStreetMap (grátis).\n');
   console.log('  Deixe esta janela aberta enquanto usa. Para desligar, feche-a.\n');
-  if (process.env.OPEN_BROWSER) {
-    const url = `http://localhost:${PORT}`;
-    const cmd = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`;
-    exec(cmd);
-  }
+  if (process.env.OPEN_BROWSER) openBrowser();
 });

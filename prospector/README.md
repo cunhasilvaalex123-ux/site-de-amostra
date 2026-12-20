@@ -30,6 +30,10 @@ Dá para exportar tudo em CSV (abre no Excel). Cada busca também fica salva em 
 2. Abra a pasta `prospector` e dê **dois cliques em `INICIAR-PROSPECTOR.bat`** (no Mac: `INICIAR-PROSPECTOR-mac.command`).
 3. O navegador abre sozinho em http://localhost:3333. Deixe a janela preta aberta enquanto usa.
 
+**Atalho na barra de tarefas (Windows):** dê dois cliques em `CRIAR-ATALHO.bat`. Ele cria o atalho
+**Prospector** (com ícone) na Área de Trabalho e no Menu Iniciar. Depois aperte a tecla Windows, digite
+`Prospector`, clique com o botão direito → **Fixar na barra de tarefas**. A janela preta abre minimizada.
+
 Se o OpenStreetMap disser que está lotado, é o servidor gratuito dele: espere alguns minutos e busque de novo.
 
 Para usar o Google, crie a chave (abaixo), copie `.env.example` para `.env` e cole a chave em

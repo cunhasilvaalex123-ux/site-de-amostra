@@ -14,4 +14,4 @@ if errorlevel 1 (
 )
 set OPEN_BROWSER=1
 node server.js
-pause
+if errorlevel 1 pause
