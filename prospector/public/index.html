@@ -90,14 +90,14 @@
   </table>
 </main>
 <script>
-const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social', sem_sistema: 'Tem site, mas sem sistema', site_fraco: 'Site só desatualizado', ok: 'Site ok' };
+const LABEL = { sem_site: 'Sem site', fora_do_ar: 'Site fora do ar', so_rede_social: 'Só rede social', sem_sistema: 'Tem site, mas sem sistema', site_fraco: 'Site velho / design ruim', ok: 'Site ok' };
 const PIPE = ['novo', 'contatado', 'respondeu', 'reunião', 'fechado', 'descartado'];
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const crm = JSON.parse(localStorage.getItem('prospector-crm') || '{}');
 const saveCrm = () => localStorage.setItem('prospector-crm', JSON.stringify(crm));
 let results = [];
-const hidden = new Set(['ok', 'site_fraco']); // foco: quem NÃO tem site ou sistema
+const hidden = new Set(['ok']); // só esconde quem já tem site bom e com sistema
 
 fetch('/api/status').then((r) => r.json()).then((s) => {
   $('#keynote').textContent = s.hasKey ? '✓ Chave do Google Places configurada' : '⚠ Sem chave do Google Places — configure o .env (veja o README) ou use o modo demonstração';

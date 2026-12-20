@@ -65,6 +65,14 @@ export async function analyzeBusiness(biz) {
       const years = [...html.matchAll(/(?:©|&copy;|copyright)\s*(?:[^<]{0,20}?)((?:19|20)\d{2})/gi)].map((m) => +m[1]);
       const last = years.length ? Math.max(...years) : null;
       if (last && last <= new Date().getFullYear() - 3) { issues.push(`Rodapé desatualizado (© ${last})`); score += 10; }
+      const oldTech = [
+        [/<(font|center|marquee|frameset)\b/i, 'tags de HTML antigas'],
+        [/\.swf\b|shockwave-flash/i, 'Flash'],
+        [/jquery[.-]1\.\d/i, 'jQuery muito antigo'],
+        [/bootstrap(\.min)?\.css\?v?=?[23]\.|bootstrap\/[23]\./i, 'Bootstrap antigo'],
+        [/<table[^>]+(width|bgcolor)=/i, 'layout em tabelas'],
+      ].filter(([re]) => re.test(html)).map(([, t]) => t);
+      if (oldTech.length) { issues.push(`Design/tecnologia ultrapassada (${oldTech.join(', ')})`); score += 15; }
       if (!WHATSAPP.test(html)) { issues.push('Sem botão de WhatsApp'); score += 8; }
       if (wantsBooking && !BOOKING_SIGNS.test(html)) { issues.push('Sem agendamento online'); score += 22; }
       if (wantsMenu && !MENU_SIGNS.test(html)) { issues.push('Sem cardápio digital / pedido online'); score += 18; }
